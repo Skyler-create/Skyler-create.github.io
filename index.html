@@ -39,6 +39,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet">
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 
   <style>
     :root {
@@ -50,7 +51,8 @@
       --line2: #2a3648;
       --text: #dce5f0;
       --muted: #8b9bb0;
-      --faint: #5c6b80;
+      --faint: #5c6b80;       /* decoration only: fails AA as text */
+      --faint-text: #8291a6;
       --accent: #57e6a9;
       --accent-dim: rgba(87, 230, 169, 0.12);
       --amber: #ffc857;
@@ -117,7 +119,7 @@
     }
     nav.links a:hover { color: var(--text); text-decoration: none; }
     nav.links a.active { color: var(--accent); }
-    nav.links a .idx { color: var(--faint); font-size: 11px; margin-right: 3px; }
+    nav.links a .idx { color: var(--faint-text); font-size: 11px; margin-right: 3px; }
     nav.links a.active .idx { color: var(--accent); }
 
     .resume-btn {
@@ -132,10 +134,15 @@
       color: var(--text); font-size: 22px; line-height: 1;
     }
 
+    .progress {
+      position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; pointer-events: none;
+      background: var(--accent); transform: scaleX(0); transform-origin: 0 50%;
+    }
+
     /* ---------- Hero ---------- */
     .hero {
       min-height: 100svh; display: flex; align-items: center;
-      position: relative; overflow: hidden; padding-top: 64px;
+      position: relative; overflow: hidden; padding: 64px 0 0;
     }
 
     #fabric {
@@ -145,7 +152,7 @@
       mask-image: linear-gradient(to right, transparent, black 30%);
     }
 
-    .hero-inner { position: relative; z-index: 2; max-width: 1060px; margin: 0 auto; padding: 60px 28px; width: 100%; }
+    .hero-inner { position: relative; z-index: 2; max-width: 1060px; margin: 0 auto; padding: 34px 28px 52px; width: 100%; }
 
     .kicker {
       font-family: var(--mono); font-size: 14px; color: var(--muted); margin-bottom: 22px;
@@ -156,7 +163,7 @@
     h1 {
       font-family: var(--disp); font-size: clamp(38px, 6vw, 62px);
       font-weight: 700; line-height: 1.08; letter-spacing: -0.02em;
-      max-width: 700px; margin-bottom: 24px;
+      max-width: 760px; margin-bottom: 24px;
     }
     h1 .hl { color: var(--accent); }
 
@@ -179,7 +186,7 @@
       padding: 8px 16px; border-radius: 999px; margin-bottom: 34px;
     }
     .status-pill .dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+      width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--accent);
       box-shadow: 0 0 8px var(--accent); animation: pulse 2.2s ease-in-out infinite;
     }
 
@@ -204,6 +211,28 @@
     .icon-link:hover { color: var(--accent); background: var(--accent-dim); text-decoration: none; }
     .icon-link svg { width: 21px; height: 21px; fill: currentColor; }
 
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+      margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line2);
+    }
+    .stat-tile {
+      position: relative; display: block; padding: 14px 34px 14px 16px; color: var(--text);
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      transition: transform .2s, border-color .2s;
+    }
+    .stat-tile:hover { text-decoration: none; transform: translateY(-3px); border-color: rgba(87, 230, 169, 0.4); }
+    .stat-tile:focus-visible { border-radius: 12px; }
+    .stat-tile .fig { display: block; font-family: var(--disp); font-size: 23px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+    .stat-tile .lab { display: block; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--muted); margin-top: 4px; }
+    .stat-tile .go { position: absolute; top: 16px; right: 14px; font-family: var(--mono); font-size: 14px; line-height: 1.5; color: var(--accent); transition: transform .2s; }
+    .stat-tile:hover .go { transform: translateX(3px); }
+
+    .scroll-cue {
+      position: absolute; z-index: 2; bottom: 12px; left: 50%; transform: translateX(-50%);
+      font-family: var(--mono); font-size: 12.5px; color: var(--faint-text); padding: 6px 12px;
+    }
+    .scroll-cue:hover { color: var(--text); text-decoration: none; }
+
     /* ---------- Sections ---------- */
     section { padding: 96px 0; }
     section .wrap > * { position: relative; }
@@ -215,7 +244,7 @@
       letter-spacing: -0.01em;
     }
     .sec-line { flex: 1; height: 1px; background: var(--line); align-self: center; min-width: 40px; }
-    .sec-sub { font-family: var(--mono); font-size: 13.5px; color: var(--faint); margin-bottom: 44px; }
+    .sec-sub { font-family: var(--mono); font-size: 13.5px; color: var(--faint-text); margin-bottom: 44px; }
 
     /* reveal on scroll */
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
@@ -227,8 +256,15 @@
     }
 
     /* ---------- About ---------- */
-    .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
-    .about-text p { color: var(--muted); margin-bottom: 18px; }
+    .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: auto 1fr; gap: 20px 48px; align-items: start; }
+    .about-text { grid-row: 1 / span 2; }
+    .about-photo-card { grid-area: 1 / 2; }
+    .about-text p { color: var(--muted); margin-bottom: 18px; max-width: 64ch; }
+    .about-text .lead { font-size: 19px; line-height: 1.6; color: #b9c6d6; margin-bottom: 22px; }
+    .about-text .pull {
+      font-family: var(--disp); font-size: 25px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;
+      color: var(--text); border-left: 3px solid var(--accent); padding: 3px 0 3px 16px; margin: 30px 0 16px;
+    }
     .about-text b { color: var(--text); font-weight: 600; }
 
     .about-photo-card {
@@ -237,29 +273,36 @@
     }
     .about-photo-card img { width: 100%; display: block; filter: saturate(0.92); }
     .about-photo-card .caption {
-      font-family: var(--mono); font-size: 12.5px; color: var(--faint);
+      font-family: var(--mono); font-size: 12.5px; color: var(--faint-text);
       padding: 12px 16px; border-top: 1px solid var(--line);
     }
     .about-photo-card .caption .cm { color: var(--accent); }
 
     .edu-line {
-      margin-top: 20px; padding: 16px 18px; background: var(--surface);
+      padding: 16px 18px; background: var(--surface);
       border: 1px solid var(--line); border-radius: 12px;
       font-size: 15px; color: var(--muted);
     }
     .edu-line .deg { color: var(--text); font-weight: 600; }
     .edu-line .mono { color: var(--accent); font-size: 13px; }
+    .edu-line .chips { list-style: none; margin-top: 8px; }
+    .edu-line .chip { font-size: 12px; }
 
     .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 44px; }
     .pillar {
       background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      padding: 24px 22px; transition: transform .2s, border-color .2s;
+      padding: 24px 22px; display: flex; flex-direction: column;
+      transition: transform .2s, border-color .2s;
     }
     .pillar:hover { transform: translateY(-4px); border-color: var(--line2); }
-    .pillar .p-icon { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 12px; }
+    .pillar .p-icon { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+    .pillar:hover .glyph, .beyond-card:hover .glyph { color: var(--text); }
     .pillar h3 { font-family: var(--disp); font-size: 18.5px; margin-bottom: 10px; }
     .pillar p { font-size: 14.5px; color: var(--muted); margin-bottom: 14px; }
-    .pillar .tools { font-family: var(--mono); font-size: 12px; color: var(--faint); line-height: 1.8; }
+    .pillar .tools { font-family: var(--mono); font-size: 12px; color: var(--faint-text); line-height: 1.8; }
+    .more-link { font-family: var(--mono); font-size: 13.5px; font-weight: 600; align-self: flex-start; padding: 6px 0; }
+    .pillar .tools { margin-bottom: 10px; }
+    .pillar .more-link { margin-top: auto; }
 
     /* ---------- Experience ---------- */
     .timeline { position: relative; padding-left: 34px; }
@@ -270,19 +313,51 @@
 
     .job { position: relative; margin-bottom: 44px; }
     .job:last-child { margin-bottom: 0; }
+    /* past = hollow dashed ring, current = solid disc */
     .job::before {
-      content: ""; position: absolute; left: -30px; top: 8px;
-      width: 9px; height: 9px; border-radius: 50%;
-      background: var(--bg); border: 2px solid var(--accent);
+      content: ""; position: absolute; left: -33px; top: 4px; width: 15px; height: 15px; border-radius: 50%;
+      background:
+        radial-gradient(circle, var(--bg) 5px, transparent 5.5px),
+        repeating-conic-gradient(var(--muted) 0 32deg, var(--bg) 32deg 60deg);
     }
-    .job.past::before { border-color: var(--faint); }
+    .job.current::before { background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+    .job.carded::before { top: 30px; }
+    .job:not(.carded) { padding: 0 28px; }
+
+    .job-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px 28px 24px;
+      transition: border-color .2s;
+    }
+    .job-card:hover { border-color: var(--line2); }
+    .now-tag {
+      display: inline-block; margin-left: 10px; font-size: 11.5px; line-height: 1.5; font-weight: 600; color: var(--text);
+      border: 1px solid var(--muted); border-radius: 6px; padding: 1px 8px;
+    }
+    .job-stats {
+      display: grid; grid-template-columns: 1.5fr 1.1fr .8fr 1.1fr; gap: 10px; margin: 18px 0 20px;
+    }
+    .job-stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .job-stat { background: var(--surface2); border: 1px solid var(--line2); border-radius: 10px; padding: 11px 14px 12px; }
+    .job-stat b { display: block; font-family: var(--disp); font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--text); }
+    .job-stat span { display: block; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; color: var(--muted); margin-top: 3px; }
+
+    .more-bullets ul { margin-top: 0; }
+    .more-bullets summary {
+      font-family: var(--mono); font-size: 13px; color: var(--muted); cursor: pointer; list-style: none;
+      padding: 9px 0; width: max-content;
+    }
+    .more-bullets summary::-webkit-details-marker { display: none; }
+    .more-bullets summary:hover { color: var(--text); }
+    .more-bullets[open] .when-closed, .more-bullets:not([open]) .when-open { display: none; }
+    @media (min-width: 941px) { .more-bullets summary { display: none; } }
+    .job-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 14px; }
 
     .job-date { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 5px; }
-    .job.past .job-date { color: var(--faint); }
+    .job.past .job-date { color: var(--faint-text); }
     .job h3 { font-family: var(--disp); font-size: 21px; font-weight: 600; }
     .job h3 .co { color: var(--text); }
     .job h3 .role { color: var(--muted); font-weight: 500; }
-    .job .loc { font-family: var(--mono); font-size: 12.5px; color: var(--faint); margin-bottom: 12px; }
+    .job .loc { font-family: var(--mono); font-size: 12.5px; color: var(--faint-text); margin-bottom: 12px; }
 
     .job ul { list-style: none; margin-top: 10px; }
     .job li {
@@ -299,14 +374,14 @@
     }
 
     .earlier { margin-top: 52px; }
-    .earlier-title { font-family: var(--mono); font-size: 13px; color: var(--faint); margin-bottom: 18px; }
+    .earlier-title { font-family: var(--mono); font-size: 13px; color: var(--faint-text); margin-bottom: 18px; }
     .earlier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .mini-job {
       background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px;
     }
     .mini-job .mj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
     .mini-job h4 { font-family: var(--disp); font-size: 16px; font-weight: 600; }
-    .mini-job .mj-date { font-family: var(--mono); font-size: 11.5px; color: var(--faint); white-space: nowrap; }
+    .mini-job .mj-date { font-family: var(--mono); font-size: 11.5px; color: var(--faint-text); white-space: nowrap; }
     .mini-job p { font-size: 13.5px; color: var(--muted); }
 
     /* ---------- Projects ---------- */
@@ -334,7 +409,7 @@
     .proof { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .proof .chip { border-color: rgba(87, 230, 169, 0.3); color: var(--accent); background: var(--accent-dim); }
 
-    .feat-note { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+    .feat-note { font-family: var(--mono); font-size: 12px; color: var(--faint-text); }
 
     .feat-diagram { position: relative; z-index: 1; }
     .feat-diagram svg { width: 100%; height: auto; display: block; }
@@ -350,7 +425,7 @@
     .proj-folder { font-family: var(--mono); font-size: 13px; color: var(--accent); }
     .proj-links { display: flex; gap: 4px; }
     .proj-links a {
-      color: var(--faint); width: 32px; height: 32px; display: inline-flex;
+      color: var(--faint-text); width: 32px; height: 32px; display: inline-flex;
       align-items: center; justify-content: center; border-radius: 8px;
       transition: color .15s, background .15s;
     }
@@ -359,7 +434,7 @@
     .proj h4 { font-family: var(--disp); font-size: 18px; font-weight: 600; margin-bottom: 9px; }
     .proj p { font-size: 14px; color: var(--muted); flex: 1; }
     .proj .win { color: var(--accent); font-family: var(--mono); font-size: 12.5px; margin-top: 12px; }
-    .proj .tools { font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin-top: 12px; line-height: 1.8; }
+    .proj .tools { font-family: var(--mono); font-size: 11.5px; color: var(--faint-text); margin-top: 12px; line-height: 1.8; }
 
     .proj[hidden] { display: none; }
     .proj .status {
@@ -374,7 +449,7 @@
       margin: 54px 0 8px;
     }
     .grid-head h3 { font-family: var(--disp); font-size: 22px; font-weight: 700; }
-    .grid-head .gh-note { font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
+    .grid-head .gh-note { font-family: var(--mono); font-size: 12.5px; color: var(--faint-text); }
     .grid-sub { color: var(--muted); font-size: 15px; max-width: 720px; margin-bottom: 22px; }
 
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
@@ -393,7 +468,7 @@
       color: var(--text); font-weight: 600; background: var(--surface2);
       border-color: var(--text); border-style: solid;
     }
-    .filter-count { font-family: var(--mono); font-size: 12.5px; color: var(--faint); margin-bottom: 20px; }
+    .filter-count { font-family: var(--mono); font-size: 12.5px; color: var(--faint-text); margin-bottom: 20px; }
 
     .featured.system { border-color: var(--line2); }
     .featured.system .eco-list { list-style: none; margin: 0 0 18px; }
@@ -410,10 +485,22 @@
     .beyond-card {
       background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px 26px;
     }
-    .beyond-card .b-icon { font-size: 26px; margin-bottom: 12px; }
+    .beyond-card { display: flex; flex-direction: column; }
+    .beyond-card .glyph { margin: 0 0 14px; }
     .beyond-card h4 { font-family: var(--disp); font-size: 18.5px; margin-bottom: 10px; }
     .beyond-card p { font-size: 14.5px; color: var(--muted); }
-    .beyond-card .stat { font-family: var(--mono); font-size: 12.5px; color: var(--amber); margin-top: 12px; display: block; }
+    .beyond-card .stat { font-family: var(--mono); font-size: 12.5px; color: var(--amber); margin-top: auto; padding-top: 14px; display: block; }
+    .beyond-card .draw { margin-top: 20px; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--muted); }
+    .dist-row { display: flex; justify-content: space-between; gap: 12px; }
+    .dist-row b { color: var(--text); font-weight: 600; }
+    .dist .tl-bar { margin: 5px 0 6px; }
+    .dist-swim { position: relative; padding-left: 18px; }
+    .dist-swim::before {
+      content: ""; position: absolute; left: 2px; top: 9px; bottom: -5px; width: 11px;
+      border: solid var(--faint); border-width: 1px 0 0 1px;
+    }
+    .geo-t { fill: var(--text); }
+    .geo svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; }
     .beyond-card .stat a { color: var(--amber); }
 
     /* linked org names + featured variants */
@@ -438,14 +525,21 @@
     .contact .sec-head { justify-content: center; }
     .contact h2 { font-family: var(--disp); font-size: clamp(30px, 4.5vw, 46px); font-weight: 700; margin-bottom: 18px; }
     .contact p { max-width: 560px; margin: 0 auto 34px; color: var(--muted); }
+    button.btn { background: none; cursor: pointer; line-height: inherit; }
+    #copy-email { min-width: 142px; }
+    #copy-email[hidden] { display: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .contact-ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
 
     footer {
       border-top: 1px solid var(--line); padding: 28px 0;
-      font-family: var(--mono); font-size: 12.5px; color: var(--faint); text-align: center;
+      font-family: var(--mono); font-size: 12.5px; color: var(--faint-text); text-align: center;
     }
     footer a { color: var(--muted); }
     footer .src { margin-top: 6px; }
+    .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 8px; margin-bottom: 16px; }
+    .foot-links a { padding: 6px 8px; }
+    .foot-links a:hover { color: var(--text); }
 
     @keyframes blink { 50% { opacity: 0; } }
     @keyframes pulse { 50% { opacity: 0.45; } }
@@ -453,13 +547,23 @@
     /* ---------- Responsive ---------- */
     @media (max-width: 940px) {
       #fabric { display: none; }
-      .about-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; grid-template-rows: none; gap: 26px; }
+      .about-text, .about-photo-card { grid-area: auto; }
       .about-photo-card { max-width: 380px; }
       .pillars { grid-template-columns: 1fr; }
       .proj-grid { grid-template-columns: 1fr 1fr; }
       .featured { grid-template-columns: 1fr; padding: 30px 26px; }
       .beyond-grid { grid-template-columns: 1fr; }
       .earlier-grid { grid-template-columns: 1fr; }
+      .job-stats { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 940px) { .hero-stats { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px), (max-height: 800px) { .scroll-cue { display: none; } }
+    @media (max-height: 800px) and (min-width: 641px) {
+      .hero-inner { padding-top: 26px; padding-bottom: 28px; }
+      .kicker, .typeline { margin-bottom: 16px; }
+      h1, .hero-sub, .status-pill { margin-bottom: 20px; }
+      .hero-stats { margin-top: 24px; padding-top: 20px; }
     }
 
     @media (max-width: 640px) {
@@ -467,13 +571,30 @@
         position: fixed; top: 64px; right: 0; left: 0;
         background: rgba(11, 15, 20, 0.97); border-bottom: 1px solid var(--line);
         flex-direction: column; align-items: flex-start; padding: 18px 28px; gap: 18px;
-        transform: translateY(-130%); transition: transform .25s ease; z-index: 40;
+        transform: translateY(-130%); visibility: hidden; z-index: 40;
+        transition: transform .25s ease, visibility 0s .25s;
       }
-      nav.links.open { transform: translateY(0); }
+      nav.links.open { transform: translateY(0); visibility: visible; transition: transform .25s ease; }
       .hamburger { display: block; }
       .proj-grid { grid-template-columns: 1fr; }
       section { padding: 72px 0; }
       .hero-sub { font-size: 16px; }
+      .hero-stats { gap: 10px; }
+      .stat-tile { padding: 12px 10px 12px 12px; }
+      .stat-tile .fig { font-size: 16px; }
+      .stat-tile .lab { font-size: 11.5px; }
+      .stat-tile .go { position: static; float: right; font-size: 13px; }
+      .about-text .lead { font-size: 18px; }
+      .timeline { padding-left: 24px; }
+      .timeline::before { left: 6px; }
+      .job::before { left: -25px; }
+      .job:not(.carded) { padding: 0 0 0 6px; }
+      .job-card { padding: 22px 16px 18px; }
+      .job.carded::before { top: 26px; }
+      .job-stats.three { grid-template-columns: 1fr; }
+      .job-stat { padding: 10px 12px; }
+      .job-stat b { font-size: 16.5px; }
+      .beyond-card { padding: 24px 18px; }
     }
 
     /* ---------- Focus + skip link ---------- */
@@ -782,6 +903,37 @@
       .paper.flash, .mock-svg .sig, .typeline .caret, .logo .cursor-block { animation: none; }
       .bot .body, .key, .proj, .exhibit { transition: none; }
       .proj:hover { transform: none; }
+      .progress { display: none; }
+      .stat-tile, .stat-tile .go, .pillar, .btn, nav.links, nav.links.open { transition: none; }
+      .stat-tile:hover, .stat-tile:hover .go, .pillar:hover, .btn:hover { transform: none; }
+    }
+
+    /* ---------- Print ---------- */
+    @media print {
+      :root {
+        --bg: #fff; --bg2: #fff; --surface: #fff; --surface2: #fff; --line: #ccc; --line2: #bbb;
+        --text: #111; --muted: #333; --faint-text: #444; --accent: #0a5c3b; --accent-dim: transparent; --amber: #6b4700;
+      }
+      body { background: #fff; font-size: 11pt; }
+      header, #fabric, .scroll-cue, .skip-link, .caret, #lifeos-demo, .filters, .filter-count, .ktoggle, .anchor,
+      .more-bullets summary, .foot-links, #copy-email { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .hero { min-height: 0; padding-top: 0; }
+      section { padding: 22px 0; }
+      .contact { padding-bottom: 22px; }
+      .about-text .lead { color: var(--text); }
+      .btn-primary { background: none; color: var(--text); border: 1px solid var(--line2); }
+      .job-card, .proj, .pillar, .exhibit, .featured, .beyond-card, .mini-job { break-inside: avoid; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; font-weight: 400; overflow-wrap: anywhere; }
+      .icon-link { width: auto; }
+      /* the drawings are inked for a dark page: keep their colours, then invert the lot */
+      .mock, .feat-diagram {
+        --bg: #0b0f14; --surface: #121924; --line2: #2a3648; --text: #dce5f0; --muted: #8b9bb0; --accent: #57e6a9; --amber: #ffc857;
+        filter: invert(1) hue-rotate(180deg);
+      }
+      .mock .kindle, .dist .tl-bar { filter: invert(1) hue-rotate(180deg); }
+      .tl-bar, .mock { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     }
   </style>
 </head>
@@ -808,6 +960,7 @@
         <a class="resume-btn" href="/assets/resume/Skyler_Lang_Resume.pdf" target="_blank" rel="noopener">resume.pdf</a>
       </nav>
     </div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
@@ -850,7 +1003,31 @@
             </a>
           </div>
         </div>
+
+        <div class="hero-stats">
+          <a class="stat-tile" href="#twin">
+            <span class="go" aria-hidden="true">→</span>
+            <span class="fig">~5 min</span>
+            <span class="lab">design → routed twin</span>
+          </a>
+          <a class="stat-tile" href="#solder-inspect">
+            <span class="go" aria-hidden="true">→</span>
+            <span class="fig">99% mAP@0.5</span>
+            <span class="lab">solder inspection, on the production line</span>
+          </a>
+          <a class="stat-tile" href="#arcvision">
+            <span class="go" aria-hidden="true">→</span>
+            <span class="fig">73% → 91%</span>
+            <span class="lab">ArcVision AI, end to end</span>
+          </a>
+          <a class="stat-tile" href="#projects">
+            <span class="go" aria-hidden="true">→</span>
+            <span class="fig"><span id="hero-count">20</span> builds</span>
+            <span class="lab">on this page</span>
+          </a>
+        </div>
       </div>
+      <a class="scroll-cue" href="#about">↓ scroll</a>
     </section>
 
     <!-- ================= ABOUT ================= -->
@@ -865,7 +1042,7 @@
 
         <div class="about-grid">
           <div class="about-text reveal">
-            <p>
+            <p class="lead">
               I'm a <b>Computer Engineering student at the University of Illinois Urbana-Champaign</b> who likes
               working at the boundaries — where a Python script has to convince a switch to route packets, where a
               vision model has to catch a bad solder joint on a factory line, where an analog circuit has to
@@ -880,19 +1057,27 @@
               <a href="https://arcvisionai.com" target="_blank" rel="noopener"><b>ArcVision AI</b></a>, my
               computer-vision basketball shot tracker.
             </p>
+            <p class="pull" aria-hidden="true">proof over polish</p>
             <p>
               I care about <b>proof over polish</b>: LLDP tables, converged BGP sessions, TTL-verified pings,
               oscilloscope traces. If I claim something works, I can show you the evidence. That extends to how I
               work — I use AI tools aggressively in my workflow, and verify everything they produce, because I've
               watched them be confidently wrong.
             </p>
-            <div class="edu-line">
-              <span class="mono">$ cat education.txt</span><br>
-              <span class="deg">B.S. Computer Engineering</span> — University of Illinois Urbana-Champaign,
-              expected May 2027<br>
-              Coursework: Operating Systems, Distributed Systems, Algorithms, Artificial Intelligence,
-              Digital Systems Lab
-            </div>
+          </div>
+
+          <div class="edu-line reveal">
+            <span class="mono">$ cat education.txt</span><br>
+            <span class="deg">B.S. Computer Engineering</span> — University of Illinois Urbana-Champaign,
+            expected May 2027<br>
+            Coursework:
+            <ul class="chips">
+              <li class="chip">Operating Systems</li>
+              <li class="chip">Distributed Systems</li>
+              <li class="chip">Algorithms</li>
+              <li class="chip">Artificial Intelligence</li>
+              <li class="chip">Digital Systems Lab</li>
+            </ul>
           </div>
 
           <div class="about-photo-card reveal">
@@ -903,32 +1088,48 @@
 
         <div class="pillars">
           <div class="pillar reveal">
-            <div class="p-icon">[01] networks &amp; infra</div>
+            <div class="proj-top">
+              <span class="p-icon">[01] networks &amp; infra</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><path d="M10 14 8 30M10 14 22 30M10 14 36 30M34 14 22 30"/><path class="hot" d="M8 30 34 14l2 16"/><rect x="5" y="8" width="10" height="6" rx="1.5"/><rect x="29" y="8" width="10" height="6" rx="1.5"/><rect x="3" y="30" width="10" height="6" rx="1.5"/><rect x="17" y="30" width="10" height="6" rx="1.5"/><rect x="31" y="30" width="10" height="6" rx="1.5"/></svg>
+            </div>
             <h3>Network Automation</h3>
             <p>Digital twins of datacenter fabrics, eBGP and addressing design, config generation, and layered
               verification from wiring up to live traffic.</p>
             <div class="tools">Python · containerlab · SONiC · BGP · NetBox · Django · Docker · Linux</div>
+            <a class="more-link" href="#twin" aria-label="see the builds: Network Automation">see the builds →</a>
           </div>
           <div class="pillar reveal">
-            <div class="p-icon">[02] embedded &amp; hardware</div>
+            <div class="proj-top">
+              <span class="p-icon">[02] embedded &amp; hardware</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="28" rx="2.5"/><rect x="16" y="16" width="12" height="12" rx="1.5"/><path d="M16 19.5h-5v-5M16 24.5h-5v5M28 19.5h3M22 16v-4h8"/><path class="hot" d="M28 24.5h5v6H22V28"/><circle class="dot" cx="11" cy="13.5" r="1.5"/><circle class="dot" cx="11" cy="30.5" r="1.5"/><circle class="dot" cx="33" cy="19.5" r="1.5"/><circle class="dot" cx="32" cy="12" r="1.5"/></svg>
+            </div>
             <h3>Embedded Systems</h3>
             <p>PCB design through firmware: device drivers, microcontrollers, FPGAs, motor control, and
               debugging with real test equipment.</p>
             <div class="tools">C · SystemVerilog · RISC-V · KiCad · Vivado · Arduino · ESP32 · SPI · UART</div>
+            <a class="more-link" href="#proj-index" aria-label="see the builds: Embedded Systems">see the builds →</a>
           </div>
           <div class="pillar reveal">
-            <div class="p-icon">[03] applied ml</div>
+            <div class="proj-top">
+              <span class="p-icon">[03] applied ml</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><path class="hot" d="M5 13V7h6M33 7h6v6M39 31v6h-6M11 37H5v-6"/><path d="M9 22q13-14 26 0-13 14-26 0Z"/><circle cx="22" cy="22" r="4.5"/><circle class="dot" cx="22" cy="22" r="1.5"/></svg>
+            </div>
             <h3>Applied ML</h3>
             <p>ML that ships: YOLO detectors trained on data I collected and labeled, vision pipelines debugged
               end to end, and RAG over private documents.</p>
             <div class="tools">PyTorch · YOLO · OpenCV · Roboflow · LangChain · ChromaDB · Ollama</div>
+            <a class="more-link" href="#arcvision" aria-label="see the builds: Applied ML">see the builds →</a>
           </div>
           <div class="pillar reveal">
-            <div class="p-icon">[04] agents &amp; personal tooling</div>
+            <div class="proj-top">
+              <span class="p-icon">[04] agents &amp; personal tooling</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><ellipse cx="22" cy="13" rx="8" ry="3"/><path d="M14 13v17c0 1.7 3.6 3 8 3s8-1.3 8-3V13M14 21.5c0 1.7 3.6 3 8 3s8-1.3 8-3"/><rect x="2.5" y="6" width="6" height="6" rx="1"/><rect x="35.5" y="6" width="6" height="6" rx="1"/><rect x="2.5" y="32" width="6" height="6" rx="1"/><rect x="35.5" y="32" width="6" height="6" rx="1"/><path class="hot" d="m8.5 11.5 5.5 4M35.5 11.5l-5.5 4M8.5 32.5l5.5-4M35.5 32.5l-5.5-4"/></svg>
+            </div>
             <h3>Systems I Actually Live In</h3>
             <p>A Postgres-backed personal OS with AI agents on top and real hardware around it: an e-ink desk
               display, a Stream Deck voice assistant, a Raspberry Pi focus camera. Built for one very picky user.</p>
             <div class="tools">Supabase · PostgreSQL · TypeScript · three.js · Raspberry Pi · MediaPipe · Claude Code</div>
+            <a class="more-link" href="#lifeos" aria-label="see the builds: Systems I Actually Live In">see the builds →</a>
           </div>
         </div>
       </div>
@@ -946,11 +1147,18 @@
 
         <div class="timeline">
           <!-- Lenovo -->
-          <div class="job reveal">
-            <div class="job-date">Jun 2026 — Jul 2026</div>
+          <div class="job current carded reveal">
+          <div class="job-card">
+            <div class="job-date">Jun 2026 — Jul 2026 <span class="now-tag">most recent</span></div>
             <h3><span class="co"><a href="https://www.lenovo.com/us/en/servers-storage/" target="_blank"
                   rel="noopener">Lenovo</a></span> <span class="role">— Network Automation Intern</span></h3>
             <div class="loc">Morrisville, NC · AI cluster design &amp; verification</div>
+            <div class="job-stats">
+              <div class="job-stat"><b>about 5 minutes</b> <span>from a design to a fully routed, traffic-passing fabric</span></div>
+              <div class="job-stat"><b>75% (8 → 2 min)</b> <span>fabric configuration time</span></div>
+              <div class="job-stat"><b>four-layer</b> <span>verification</span></div>
+              <div class="job-stat"><b>7 design-tool bugs</b> <span>root-caused</span></div>
+            </div>
             <ul>
               <li>Built a Python tool that converts <b>AI-cluster network designs into deployable containerlab
                   digital twins</b> running virtual SONiC switches — about <b>5 minutes</b> from a design to a
@@ -958,6 +1166,10 @@
               <li>Designed <b>numbered eBGP across five networks</b> with a 4-byte ASN scheme keyed on switch
                 identity, plus a position-encoded /31 IP allocator that is the single source of truth for both
                 config patching and routing.</li>
+            </ul>
+            <details class="more-bullets" open>
+              <summary><span class="when-closed">[+] 3 more</span><span class="when-open">[-] less</span></summary>
+              <ul>
               <li>Cut fabric configuration time <b>75% (8 → 2 min)</b> with a bounded thread pool, and added a
                 byte-identical dry-run gate that caught a real regression on its first run.</li>
               <li>Built <b>four-layer verification</b> (LLDP wiring, BGP session state, route tables, TTL-checked
@@ -966,40 +1178,61 @@
                 proportional scale-down is impossible for real designs and built a structural-fidelity
                 scale-down instead, root-caused 7 design-tool bugs with file/line citations, fixed 4+, and
                 finished the tool's incomplete actualization module.</li>
-            </ul>
+              </ul>
+            </details>
             <div class="chips">
               <span class="chip">Python</span><span class="chip">containerlab</span><span class="chip">SONiC</span>
               <span class="chip">BGP</span><span class="chip">NetBox</span><span class="chip">Django</span>
               <span class="chip">Docker</span><span class="chip">Linux</span><span class="chip">GitLab</span>
             </div>
+            <div class="job-links">
+              <a class="more-link" href="#twin">→ see the project</a>
+            </div>
+          </div>
           </div>
 
           <!-- JPC -->
-          <div class="job reveal">
+          <div class="job past carded reveal">
+          <div class="job-card">
             <div class="job-date">Jun 2025 — Aug 2025</div>
             <h3><span class="co"><a href="https://www.jpcco.com/" target="_blank" rel="noopener">JPC — Jess-Link
                   Products</a></span> <span class="role">— AI Engineer Intern</span></h3>
             <div class="loc">Taiwan</div>
+            <div class="job-stats three">
+              <div class="job-stat"><b>99%</b> <span>mAP@0.5</span></div>
+              <div class="job-stat"><b>stayed in production</b> <span>after the internship</span></div>
+              <div class="job-stat"><b>company's first</b> <span>AI optical-inspection system</span></div>
+            </div>
             <ul>
               <li><b>Proposed and built the company's first AI optical-inspection system</b>: a YOLO detector,
                 trained on images I labeled myself, that flags insufficient-solder joints before UV cure, while
                 rework is still possible. It reached <b>99% mAP@0.5</b>.</li>
               <li>Ran it on a GPU workstation at the assembly line, where it <b>stayed in production after the
                   internship</b> and was extended to PCB defect inspection.</li>
+            </ul>
+            <details class="more-bullets" open>
+              <summary><span class="when-closed">[+] 2 more</span><span class="when-open">[-] less</span></summary>
+              <ul>
               <li>Built a <b>RAG tool</b> (LangChain, ChromaDB, Ollama) over spec sheets and datasheets so
                 engineers could query part specs in plain English.</li>
               <li>Joined as a signal-integrity intern: fixtured cables and connectors for SI test runs, and
                 learned CST Studio and Cadence Allegro along the way.</li>
-            </ul>
+              </ul>
+            </details>
             <div class="chips">
               <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">YOLO</span>
               <span class="chip">Roboflow</span><span class="chip">OpenCV</span><span class="chip">LangChain</span>
               <span class="chip">ChromaDB</span><span class="chip">Ollama</span>
             </div>
+            <div class="job-links">
+              <a class="more-link" href="#solder-inspect">→ see the project: solder inspection</a>
+              <a class="more-link" href="#rag-search">→ see the project: RAG search</a>
+            </div>
+          </div>
           </div>
 
           <!-- Micromouse -->
-          <div class="job reveal">
+          <div class="job past reveal">
             <div class="job-date">2024 — 2025</div>
             <h3><span class="co"><a href="http://micromouseusa.com/?page_id=23" target="_blank"
                   rel="noopener">iRobotics (Micromouse)</a></span> <span class="role">— Hardware &amp; Firmware</span></h3>
@@ -1163,9 +1396,9 @@
                 <rect x="256" y="212" width="28" height="18" rx="4" fill="#121924" stroke="#8b9bb0" stroke-width="1.2"/>
                 <rect x="336" y="212" width="28" height="18" rx="4" fill="#121924" stroke="#8b9bb0" stroke-width="1.2"/>
               </g>
-              <text x="110" y="258" fill="#5c6b80" font-size="10" text-anchor="middle">leaf</text>
-              <text x="231" y="132" fill="#5c6b80" font-size="10" text-anchor="middle">core / spine</text>
-              <text x="350" y="258" fill="#5c6b80" font-size="10" text-anchor="middle">leaf</text>
+              <text x="110" y="258" fill="#8291a6" font-size="10" text-anchor="middle">leaf</text>
+              <text x="231" y="132" fill="#8291a6" font-size="10" text-anchor="middle">core / spine</text>
+              <text x="350" y="258" fill="#8291a6" font-size="10" text-anchor="middle">leaf</text>
               <text x="231" y="285" fill="#ffc857" font-size="10.5" text-anchor="middle">ping ttl=61 ✓  (leaf → core → leaf, proven live)</text>
               <defs>
                 <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
@@ -1205,7 +1438,7 @@
               <!-- camera on sideline -->
               <rect x="30" y="200" width="26" height="46" rx="5" fill="#121924" stroke="#ffc857" stroke-width="1.4" transform="rotate(-12 43 223)"/>
               <circle cx="43" cy="212" r="2.5" fill="#ffc857" transform="rotate(-12 43 223)"/>
-              <text x="43" y="272" fill="#5c6b80" font-size="10" text-anchor="middle">camera</text>
+              <text x="43" y="272" fill="#8291a6" font-size="10" text-anchor="middle">camera</text>
               <!-- shot arc -->
               <path d="M120 240 Q 240 60 352 178" fill="none" stroke="#ffc857" stroke-width="1.8" stroke-dasharray="6 5">
                 <animate attributeName="stroke-dashoffset" from="44" to="0" dur="1.8s" repeatCount="indefinite"/>
@@ -1217,7 +1450,7 @@
               <line x1="344" y1="182" x2="374" y2="182" stroke="#57e6a9" stroke-width="2.5"/>
               <path d="M348 184 L352 206 L368 206 L372 184" fill="none" stroke="#2a3648" stroke-width="1.2"/>
               <line x1="374" y1="196" x2="374" y2="250" stroke="#8b9bb0" stroke-width="2"/>
-              <text x="360" y="272" fill="#5c6b80" font-size="10" text-anchor="middle">rim</text>
+              <text x="360" y="272" fill="#8291a6" font-size="10" text-anchor="middle">rim</text>
               <!-- detection box around ball flight -->
               <rect x="205" y="95" width="70" height="52" fill="none" stroke="#57e6a9" stroke-width="1.1" stroke-dasharray="4 3"/>
               <text x="240" y="88" fill="#57e6a9" font-size="10" text-anchor="middle">ball 0.97</text>
@@ -1225,7 +1458,7 @@
               <rect x="22" y="20" width="150" height="58" rx="8" fill="rgba(87,230,169,0.05)" stroke="#1e2836" stroke-width="1.2"/>
               <text x="36" y="44" fill="#57e6a9" font-size="12">MAKES   7 ✓</text>
               <text x="36" y="64" fill="#8b9bb0" font-size="12">MISSES  3 ✗</text>
-              <text x="240" y="30" fill="#5c6b80" font-size="10.5" text-anchor="middle">one camera · no sensors</text>
+              <text x="240" y="30" fill="#8291a6" font-size="10.5" text-anchor="middle">one camera · no sensors</text>
             </svg>
           </div>
         </div>
@@ -1289,7 +1522,7 @@
                 <text x="210" y="272" fill="#dce5f0">Agent Office</text>
               </g>
               <text x="210" y="20" fill="#ffc857" font-size="10.5" text-anchor="middle">key press → task done ✓</text>
-              <text x="210" y="312" fill="#5c6b80" font-size="10" text-anchor="middle">every client goes through the same database rules</text>
+              <text x="210" y="312" fill="#8291a6" font-size="10" text-anchor="middle">every client goes through the same database rules</text>
             </svg>
           </div>
         </div>
@@ -1882,15 +2115,20 @@
 
         <div class="beyond-grid">
           <div class="beyond-card reveal">
-            <div class="b-icon">🏊</div>
+            <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><path class="hot" d="M6 8q4-4 8 0t8 0 8 0 8 0"/><circle cx="12.5" cy="25" r="6"/><circle cx="31.5" cy="25" r="6"/><path d="M12.5 25l5-9h10l4 9M17.5 16l4.5 9h-9.5M22 25l5.5-9M15.5 14h4M27.5 16l-1-3h4"/><path stroke-dasharray="5 4" d="M6 38h33"/></svg>
             <h4>I've finished a half-Ironman</h4>
             <p>113 kilometers: 1.9 km swim, 90 km bike, 21.1 km run. Months of training for one race day taught me
               the skill I use most in engineering — showing up every day for a goal that's still months away.
               Race day is just the deploy.</p>
+            <div class="draw dist" role="img" aria-label="Distance bar, to scale: 1.9 km swim, 90 km bike, 21.1 km run. 113 km in total.">
+              <div class="dist-row"><span class="dist-swim">1.9 km swim</span><b>113 km</b></div>
+              <div class="tl-bar"><i class="pat-desk" style="width:1.68%"></i><i class="pat-phone" style="width:79.65%"></i><i class="pat-look" style="width:18.67%"></i></div>
+              <div class="dist-row"><span>90 km bike</span><span>21.1 km run</span></div>
+            </div>
             <span class="stat">70.3 finisher · 1.9 swim / 90 bike / 21.1 run (km)</span>
           </div>
           <div class="beyond-card reveal">
-            <div class="b-icon">🏀</div>
+            <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="10.5"/><path d="M22 11.5v21M11.5 22h21M14.7 14.5q5 7.5 0 15M29.3 14.5q-5 7.5 0 15"/><path class="hot" d="m7 14-5 8 5 8M37 14l5 8-5 8"/></svg>
             <h4>I teach — code, and jump shots</h4>
             <p>I cofounded a coding club in Taipei and taught a year-long Python curriculum to about 30 students, ran
               Scratch camps at underprivileged elementary schools, and published a basketball course that 1,500+
@@ -1900,7 +2138,7 @@
                 rel="noopener">1,500+ students on Udemy · 4.4★</a></span>
           </div>
           <div class="beyond-card reveal">
-            <div class="b-icon">🎸</div>
+            <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><rect x="21" y="6" width="19" height="32" rx="3"/><circle cx="26.5" cy="13" r="2.5"/><circle cx="34.5" cy="13" r="2.5"/><path d="M26.5 13v-2.5M34.5 13l1.8-1.8"/><circle cx="30.5" cy="30" r="3.5"/><path class="hot" d="M21 21h-4M17 17.5v7h-7v-7zM10 21H7.5Q4 21 4 25v8q0 4 4 4h7"/></svg>
             <h4>I build the gear I play through</h4>
             <p>Three of the projects above exist because I play guitar and got curious about what was inside my
               pedals. Now my signal chain is increasingly things I soldered myself — which means when it hums,
@@ -1908,11 +2146,20 @@
             <span class="stat">analog + digital, all in one signal chain</span>
           </div>
           <div class="beyond-card reveal">
-            <div class="b-icon">🌏</div>
+            <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><path d="M10 37q-6-7.5-6-12a6 6 0 0 1 12 0q0 4.5-6 12ZM34 37q-6-7.5-6-12a6 6 0 0 1 12 0q0 4.5-6 12Z"/><circle class="dot" cx="10" cy="25" r="1.7"/><circle class="dot" cx="34" cy="25" r="1.7"/><path class="hot" stroke-dasharray="3 3" d="M10 15q12-14 24 0"/></svg>
             <h4>Taipei ⇄ Urbana-Champaign</h4>
             <p>I grew up in Taipei and study in Illinois, so I default to building for more than one audience —
               the ArcVision AI site is live in English, 繁體中文, and 简体中文. Comfortable being the bridge between
               teams, languages, and time zones.</p>
+            <div class="draw geo">
+              <svg viewBox="0 0 320 72" role="img" aria-label="An arc joining Taipei and Urbana-Champaign" font-family="JetBrains Mono, monospace">
+                <defs><marker id="geo-a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3 L0,6 Z" fill="#57e6a9"/></marker></defs>
+                <path d="M47 36Q147-20 247 36" fill="none" stroke="#57e6a9" stroke-width="1.5" stroke-dasharray="5 4" marker-start="url(#geo-a)" marker-end="url(#geo-a)"/>
+                <g fill="none" stroke="#8b9bb0" stroke-width="1.5"><circle cx="40" cy="43" r="5.5"/><circle cx="254" cy="43" r="5.5"/></g>
+                <g fill="#dce5f0"><circle cx="40" cy="43" r="2"/><circle cx="254" cy="43" r="2"/></g>
+                <g class="geo-t" font-size="12.5" text-anchor="middle"><text x="40" y="67">Taipei</text><text x="254" y="67">Urbana-Champaign</text></g>
+              </svg>
+            </div>
             <span class="stat">bilingual · products ship in three scripts</span>
           </div>
         </div>
@@ -1930,6 +2177,8 @@
         </p>
         <div class="contact-ctas reveal">
           <a class="btn btn-primary" href="mailto:skylerlang17@gmail.com">skylerlang17@gmail.com</a>
+          <button class="btn btn-ghost" type="button" id="copy-email" hidden>copy email</button>
+          <span class="sr-only" id="copy-status" aria-live="polite"></span>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/skyler-lang/" target="_blank"
             rel="noopener">LinkedIn</a>
           <a class="btn btn-ghost" href="https://github.com/Skyler-create" target="_blank" rel="noopener">GitHub</a>
@@ -1942,6 +2191,15 @@
 
   <footer>
     <div class="wrap">
+      <nav class="foot-links" aria-label="Footer navigation">
+        <a href="#about">about</a>
+        <a href="#experience">experience</a>
+        <a href="#projects">projects</a>
+        <a href="#beyond">beyond</a>
+        <a href="#contact">contact</a>
+        <a href="/assets/resume/Skyler_Lang_Resume.pdf" target="_blank" rel="noopener">resume.pdf</a>
+        <a href="#top">↑ top</a>
+      </nav>
       <div>© 2026 Skyler Lang · Urbana-Champaign ⇄ Taipei</div>
       <div class="src">Hand-built with vanilla HTML/CSS/JS — no framework, no template.
         <a href="https://github.com/Skyler-create/Skyler-create.github.io" target="_blank" rel="noopener">view
@@ -2077,6 +2335,8 @@
       var more = document.querySelectorAll("#more-grid .proj").length;
       line.textContent = (deep + life + more) + " builds on this page · " + deep + " deep dives · " +
         life + " lifeOS pieces · " + more + " more";
+      var hero = document.getElementById("hero-count");
+      if (hero) hero.textContent = deep + life + more;
       box.querySelectorAll("a").forEach(function (a) {
         if (!document.getElementById(a.getAttribute("href").slice(1))) a.hidden = true;
       });
@@ -2293,22 +2553,66 @@
       })();
     })();
 
+    /* ---------- experience: long bullet lists fold on small screens only ---------- */
+    (function () {
+      var lists = document.querySelectorAll(".more-bullets");
+      if (!lists.length || !window.matchMedia) return;
+      var mq = window.matchMedia("screen and (max-width: 940px)");
+      function set(open) { lists.forEach(function (d) { d.open = open; }); }
+      function sync() { set(!mq.matches); }
+      sync();
+      if (mq.addEventListener) mq.addEventListener("change", sync);
+      window.addEventListener("beforeprint", function () { set(true); });
+      window.addEventListener("afterprint", sync);
+    })();
+
+    /* ---------- copy email (the button only shows where the Clipboard API exists) ---------- */
+    (function () {
+      var btn = document.getElementById("copy-email"), live = document.getElementById("copy-status"), timer;
+      if (!btn || !navigator.clipboard || !navigator.clipboard.writeText) return;
+      btn.hidden = false;
+      btn.addEventListener("click", function () {
+        navigator.clipboard.writeText("skylerlang17@gmail.com").then(function () {
+          btn.textContent = live.textContent = "copied ✓";
+          clearTimeout(timer);
+          timer = setTimeout(function () { btn.textContent = "copy email"; live.textContent = ""; }, 2000);
+        }, function () { });
+      });
+    })();
+
+    /* ---------- reading progress ---------- */
+    (function () {
+      var bar = document.getElementById("progress"), queued = false;
+      if (!bar) return;
+      function draw() {
+        queued = false;
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) + ")";
+      }
+      function queue() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+      window.addEventListener("scroll", queue, { passive: true });
+      window.addEventListener("resize", queue);
+      draw();
+    })();
+
     /* ---------- mobile nav ---------- */
     (function () {
       var btn = document.querySelector(".hamburger");
       var nav = document.querySelector("nav.links");
       if (!btn || !nav) return;
-      btn.addEventListener("click", function () {
-        var open = nav.classList.toggle("open");
+      function set(open) {
+        nav.classList.toggle("open", open);
         btn.setAttribute("aria-expanded", open ? "true" : "false");
         btn.textContent = open ? "✕" : "☰";
-      });
+      }
+      btn.addEventListener("click", function () { set(!nav.classList.contains("open")); });
       nav.querySelectorAll("a").forEach(function (a) {
-        a.addEventListener("click", function () {
-          nav.classList.remove("open");
-          btn.setAttribute("aria-expanded", "false");
-          btn.textContent = "☰";
-        });
+        a.addEventListener("click", function () { set(false); });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape" || !nav.classList.contains("open")) return;
+        set(false);
+        btn.focus();
       });
     })();
 
@@ -2316,10 +2620,11 @@
     (function () {
       var canvas = document.getElementById("fabric");
       if (!canvas) return;
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var ctx = canvas.getContext("2d");
       var W, H, dpr;
       var spines = [], leaves = [], packets = [];
+      var target = -1; /* index of the leaf nearest the pointer, or -1 */
 
       function layout() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2331,28 +2636,40 @@
         spines = []; leaves = [];
         var sn = 3, ln = 5;
         for (var i = 0; i < sn; i++)
-          spines.push({ x: W * (0.28 + 0.44 * i / (sn - 1)), y: H * 0.30, r: 5 });
+          spines.push({ x: W * (0.38 + 0.40 * i / (sn - 1)), y: H * 0.36, r: 5 });
         for (var j = 0; j < ln; j++)
-          leaves.push({ x: W * (0.14 + 0.72 * j / (ln - 1)), y: H * 0.62, r: 4 });
+          leaves.push({ x: W * (0.26 + 0.64 * j / (ln - 1)), y: H * 0.64, r: 4 });
       }
 
       function spawnPacket() {
-        if (leaves.length === 0) return;
+        if (leaves.length === 0 || packets.length > 11) return;
         var a = Math.floor(Math.random() * leaves.length);
         var b = Math.floor(Math.random() * leaves.length);
-        if (b === a) b = (a + 1 + Math.floor(Math.random() * (leaves.length - 1))) % leaves.length;
+        if (target !== -1) b = target;
+        if (b === a) a = (b + 1 + Math.floor(Math.random() * (leaves.length - 1))) % leaves.length;
         var s = Math.floor(Math.random() * spines.length);
         packets.push({ path: [leaves[a], spines[s], leaves[b]], t: 0, speed: 0.006 + Math.random() * 0.004 });
       }
 
       function lerp(p, q, t) { return { x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t }; }
 
+      function aim(e) {
+        var x = e.clientX - canvas.getBoundingClientRect().left, best = -1;
+        leaves.forEach(function (l, i) {
+          if (best === -1 || Math.abs(l.x - x) < Math.abs(leaves[best].x - x)) best = i;
+        });
+        if (best === target) return;
+        target = best;
+        /* packets still on the way up change course at the spine */
+        packets.forEach(function (p) { if (p.t < 0.5 && p.path[0] !== leaves[best]) p.path[2] = leaves[best]; });
+      }
+
       function frame() {
-        if (W === 0) { requestAnimationFrame(frame); return; }
+        if (W === 0) { if (!still) requestAnimationFrame(frame); return; }
         ctx.clearRect(0, 0, W, H);
 
         // links
-        ctx.strokeStyle = "rgba(87,230,169,0.10)";
+        ctx.strokeStyle = "rgba(87,230,169,0.28)";
         ctx.lineWidth = 1;
         spines.forEach(function (s) {
           leaves.forEach(function (l) {
@@ -2366,12 +2683,22 @@
           ctx.rect(n.x - 7, n.y - 4, 14, 8);
           ctx.fillStyle = "#0e141b";
           ctx.fill();
-          ctx.strokeStyle = bright ? "rgba(87,230,169,0.75)" : "rgba(139,155,176,0.45)";
+          ctx.strokeStyle = bright ? "rgba(87,230,169,0.95)" : "rgba(139,155,176,0.8)";
           ctx.lineWidth = 1.2;
           ctx.stroke();
         }
         spines.forEach(function (s) { node(s, true); });
-        leaves.forEach(function (l) { node(l, false); });
+        leaves.forEach(function (l, i) {
+          node(l, false);
+          if (i === target) ctx.strokeRect(l.x - 11, l.y - 8, 22, 16);
+        });
+
+        // tier labels
+        ctx.font = '11px "JetBrains Mono", monospace';
+        ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(139,155,176,0.95)";
+        ctx.fillText("core / spine", spines[1].x, spines[1].y - 18);
+        ctx.fillText("leaf", leaves[2].x, leaves[2].y + 27);
 
         // packets
         for (var i = packets.length - 1; i >= 0; i--) {
@@ -2388,10 +2715,19 @@
           ctx.beginPath(); ctx.arc(pos.x, pos.y, 7, 0, Math.PI * 2); ctx.fill();
         }
 
-        requestAnimationFrame(frame);
+        if (!still) requestAnimationFrame(frame);
       }
 
       layout();
+      if (still) { /* one drawn frame, nothing moving */
+        frame();
+        window.addEventListener("resize", function () { layout(); frame(); });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(frame);
+        return;
+      }
+      var hero = document.getElementById("intro");
+      hero.addEventListener("mousemove", aim);
+      hero.addEventListener("mouseleave", function () { target = -1; });
       window.addEventListener("resize", layout);
       setInterval(spawnPacket, 900);
       spawnPacket();
