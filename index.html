@@ -6,13 +6,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Skyler Lang — Computer Engineer</title>
   <meta name="description"
-    content="Skyler Lang — Computer Engineering @ UIUC '27. I build digital twins of AI compute clusters, factory-floor computer vision, FPGAs, and the occasional guitar pedal. Open to full-time roles starting 2027." />
+    content="Skyler Lang — Computer Engineering @ UIUC '27. I build digital twins of AI compute clusters, factory-floor computer vision, a personal operating system with its own hardware, FPGAs, and the occasional guitar pedal. Open to full-time roles starting 2027." />
   <meta name="author" content="Skyler Lang" />
   <meta property="og:title" content="Skyler Lang — Computer Engineer" />
   <meta property="og:description"
     content="Network automation, embedded systems, and applied ML. UIUC Computer Engineering, class of 2027." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://skyler-create.github.io/" />
+  <meta property="og:image" content="https://skyler-create.github.io/assets/img/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Skyler Lang — Computer Engineer" />
+  <meta name="twitter:description"
+    content="Network automation, embedded systems, and applied ML. UIUC Computer Engineering, class of 2027." />
+  <meta name="twitter:image" content="https://skyler-create.github.io/assets/img/og-card.png" />
   <link rel="icon" type="image/png" href="/assets/img/fav-icon.png" />
 
   <!-- Google Tag Manager -->
@@ -242,7 +250,7 @@
     .edu-line .deg { color: var(--text); font-weight: 600; }
     .edu-line .mono { color: var(--accent); font-size: 13px; }
 
-    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
+    .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 44px; }
     .pillar {
       background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
       padding: 24px 22px; transition: transform .2s, border-color .2s;
@@ -353,6 +361,50 @@
     .proj .win { color: var(--accent); font-family: var(--mono); font-size: 12.5px; margin-top: 12px; }
     .proj .tools { font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin-top: 12px; line-height: 1.8; }
 
+    .proj[hidden] { display: none; }
+    .proj .status {
+      font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+      border: 1px dashed var(--line2); border-radius: 6px; padding: 3px 9px;
+      align-self: flex-start; margin-bottom: 12px;
+    }
+    .proj .status b { color: var(--text); font-weight: 600; }
+
+    .grid-head {
+      display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+      margin: 54px 0 8px;
+    }
+    .grid-head h3 { font-family: var(--disp); font-size: 22px; font-weight: 700; }
+    .grid-head .gh-note { font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
+    .grid-sub { color: var(--muted); font-size: 15px; max-width: 720px; margin-bottom: 22px; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .filter {
+      font-family: var(--mono); font-size: 13px; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--line2); border-radius: 8px;
+      padding: 9px 14px; cursor: pointer; min-height: 40px;
+      transition: color .15s, border-color .15s, background .15s;
+    }
+    .filter:hover { color: var(--text); border-color: var(--muted); }
+    .filter:focus-visible, .btn:focus-visible, .icon-link:focus-visible {
+      outline: 2px solid var(--text); outline-offset: 3px;
+    }
+    .filter .box { margin-right: 6px; }
+    .filter[aria-pressed="true"] {
+      color: var(--text); font-weight: 600; background: var(--surface2);
+      border-color: var(--text); border-style: solid;
+    }
+    .filter-count { font-family: var(--mono); font-size: 12.5px; color: var(--faint); margin-bottom: 20px; }
+
+    .featured.system { border-color: var(--line2); }
+    .featured.system .eco-list { list-style: none; margin: 0 0 18px; }
+    .featured.system .eco-list li {
+      color: var(--muted); font-size: 14.5px; padding-left: 22px; position: relative; margin-bottom: 6px;
+    }
+    .featured.system .eco-list li::before {
+      content: "▸"; position: absolute; left: 0; top: 2px; color: var(--accent); font-size: 13px;
+    }
+    .featured.system .eco-list b { color: var(--text); font-weight: 600; }
+
     /* ---------- Beyond ---------- */
     .beyond-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .beyond-card {
@@ -423,6 +475,314 @@
       section { padding: 72px 0; }
       .hero-sub { font-size: 16px; }
     }
+
+    /* ---------- Focus + skip link ---------- */
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px;
+    }
+    .skip-link {
+      position: fixed; top: 10px; left: 16px; z-index: 100;
+      font-family: var(--mono); font-size: 14px; font-weight: 600;
+      color: var(--bg); background: var(--text); padding: 11px 18px; border-radius: 8px;
+      transform: translateY(-200%);
+    }
+    .skip-link:focus { transform: none; text-decoration: none; }
+
+    /* ---------- Project index ---------- */
+    .sec-sub.with-index { margin-bottom: 18px; }
+    .proj-index {
+      border: 1px solid var(--line); border-radius: 12px; background: var(--bg2);
+      padding: 14px 18px; margin-bottom: 38px; font-family: var(--mono);
+    }
+    .proj-index summary {
+      font-size: 13px; color: var(--muted); cursor: pointer; list-style: none; line-height: 1.7;
+    }
+    .proj-index summary::-webkit-details-marker { display: none; }
+    .proj-index summary::before { content: "[+] "; color: var(--accent); }
+    .proj-index[open] summary::before { content: "[-] "; }
+    .proj-index summary:hover { color: var(--text); }
+    .idx-row { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+    .idx-label { font-size: 11.5px; color: var(--muted); padding-top: 5px; }
+    .idx-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .idx-links a {
+      font-size: 12px; line-height: 1.5; color: var(--muted); border: 1px solid var(--line);
+      border-radius: 6px; padding: 4px 9px; background: var(--surface);
+      transition: color .15s, border-color .15s;
+    }
+    .idx-links a:hover { color: var(--text); border-color: var(--muted); text-decoration: none; }
+
+    /* ---------- Deep links ---------- */
+    .anchor {
+      font-family: var(--mono); font-size: .82em; font-weight: 500; color: var(--muted);
+      position: absolute; margin-left: 1px; padding: 0 4px; opacity: 0; transition: opacity .15s;
+    }
+    .anchor:hover { color: var(--text); text-decoration: none; }
+    .featured:hover .anchor, .proj:hover .anchor, .exhibit:hover .anchor, .anchor:focus-visible { opacity: 1; }
+    @media (hover: none) { .anchor { opacity: 1; } }
+
+    .proj { position: relative; }
+    .featured:target, .proj:target, .exhibit:target { border: 2px solid var(--text); }
+    .reveal:target { opacity: 1; transform: none; }
+    .featured:target::after, .proj:target::after, .exhibit:target::after {
+      content: "→ linked"; position: absolute; top: 0; left: 24px; z-index: 2;
+      font-family: var(--mono); font-size: 11px; font-weight: 600; line-height: 1;
+      color: var(--bg); background: var(--text); padding: 4px 9px 5px; border-radius: 0 0 6px 6px;
+    }
+
+    /* ---------- Card glyphs ---------- */
+    .proj-top { gap: 8px; }
+    .proj-top .proj-folder { margin-right: auto; }
+    .glyph {
+      width: 44px; height: 44px; flex: none; margin-top: -4px; color: var(--muted);
+      fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+      transition: color .2s;
+    }
+    .glyph .hot { stroke: var(--accent); }
+    .glyph .dot { fill: currentColor; stroke: none; }
+    .proj:hover .glyph { color: var(--text); }
+
+    /* ---------- lifeOS in miniature ---------- */
+    .grid-head .gh-note.lit { color: var(--muted); }
+    .demo-box {
+      margin-top: 14px; border: 1px solid var(--line2); border-radius: 18px; padding: 28px 26px 22px;
+      background:
+        linear-gradient(rgba(139, 155, 176, 0.045) 1px, transparent 1px) 0 0 / 100% 22px,
+        linear-gradient(90deg, rgba(139, 155, 176, 0.045) 1px, transparent 1px) 0 0 / 22px 100%,
+        var(--bg2);
+    }
+    .demo-surfaces {
+      display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px; align-items: stretch;
+    }
+    .surface { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+    .surf-name { font-family: var(--mono); font-size: 12.5px; color: var(--text); font-weight: 600; margin-bottom: 14px; }
+    .surf-name span { color: var(--muted); font-weight: 400; }
+    .surf-cap { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 12px; text-align: center; line-height: 1.6; }
+    .surf-body { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; }
+
+    .deck {
+      width: 100%; max-width: 400px; padding: 16px 16px 14px; border-radius: 20px;
+      background: linear-gradient(#1b2430, #10161f); border: 1px solid #36445a;
+      box-shadow: inset 0 1px 0 rgba(220, 229, 240, 0.08), 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+    .keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+    .key {
+      aspect-ratio: 1; min-width: 0; padding: 5px 3px; cursor: pointer; border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      font-family: var(--mono); font-size: 10.5px; line-height: 1.2; color: var(--text); text-align: center;
+      background: #0a0e13; border: 1px solid #405068;
+      box-shadow: 0 3px 0 #06090d; transition: transform .08s, box-shadow .08s, border-color .15s;
+    }
+    .key:hover { border-color: var(--text); }
+    .key:active { transform: translateY(3px); box-shadow: 0 0 0 #06090d; }
+    .key .k-glyph { font-size: 15px; line-height: 1.15; }
+    .key .k-state { font-size: 10px; color: var(--muted); }
+    .key[aria-pressed="true"], .key.on { border: 2px solid var(--text); padding: 4px 2px; background: var(--surface2); }
+    .key[aria-pressed="true"] .k-name { text-decoration: line-through; }
+    .key[aria-pressed="true"] .k-state, .key.on .k-state { color: var(--text); font-weight: 600; }
+    .strip {
+      margin: 14px 0 12px; padding: 8px 12px; border-radius: 7px; background: #0a0e13; border: 1px solid #405068;
+      display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-family: var(--mono); font-size: 11.5px; color: var(--text);
+    }
+    .dials { display: flex; justify-content: space-around; }
+    .dials svg { width: 40px; height: 40px; }
+
+    .phone {
+      width: 100%; max-width: 236px; min-height: 384px; border-radius: 32px; padding: 9px;
+      background: #1b2430; border: 1px solid #4a5a72;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35); display: flex;
+    }
+    .phone-screen {
+      flex: 1; min-width: 0; border-radius: 24px; background: var(--bg); padding: 10px 14px 12px;
+      display: flex; flex-direction: column;
+    }
+    .phone-notch { width: 62px; height: 6px; border-radius: 6px; background: #2f3c4f; margin: 0 auto 14px; }
+    .phone-title { font-family: var(--disp); font-size: 20px; font-weight: 700; line-height: 1.2; }
+    .phone-count { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin: 2px 0 10px; }
+    .ptask {
+      display: flex; align-items: center; gap: 9px; width: 100%; min-height: 46px; cursor: pointer;
+      background: none; border: 0; border-top: 1px solid var(--line2); color: var(--text);
+      font-family: var(--body); font-size: 13.5px; line-height: 1.3; text-align: left; padding: 6px 2px;
+    }
+    .ptask:hover { background: var(--surface); }
+    .ptask .p-box { font-size: 18px; line-height: 1; width: 18px; }
+    .ptask[aria-pressed="true"] .p-name { text-decoration: line-through; color: var(--muted); }
+    .phone-focus {
+      margin-top: auto; border: 1px dashed #4a5a72; border-radius: 9px; padding: 9px 10px;
+      font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-align: center;
+    }
+    .phone-focus.on { border: 2px solid var(--text); padding: 8px 9px; color: var(--text); font-weight: 600; }
+
+    .kindle {
+      width: 100%; max-width: 252px; padding: 15px 15px 34px; border-radius: 15px; position: relative;
+      background: #262626; border: 1px solid #5a5a5a; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+    .kindle::after {
+      content: ""; position: absolute; left: 50%; bottom: 15px; width: 44px; height: 3px; margin-left: -22px;
+      border-radius: 3px; background: #6a6a6a;
+    }
+    .paper {
+      aspect-ratio: 1072 / 1448; background: #dadada; color: #161616; overflow: hidden; border-radius: 2px;
+      font-family: Georgia, "Times New Roman", serif; display: flex; flex-direction: column; position: relative;
+    }
+    .paper.flash { animation: eink .26s steps(1); }
+    @keyframes eink { 0% { filter: invert(1); } 60% { filter: invert(0) contrast(.6); } 100% { filter: none; } }
+    .paper [hidden] { display: none !important; }
+    .pg { flex: 1; padding: 16px 15px 12px; display: flex; flex-direction: column; }
+    .pg-title { font-size: 21px; font-weight: 700; line-height: 1.1; padding-bottom: 8px; border-bottom: 2px solid #161616; margin-bottom: 8px; }
+    .pg-task { font-size: 14px; line-height: 1.3; padding: 6px 0; border-bottom: 1px solid #9a9a9a; display: flex; gap: 8px; }
+    .pg-task.done span:last-child { text-decoration: line-through; }
+    .pg-foot { margin-top: auto; font-family: var(--mono); font-size: 11px; color: #333; }
+    .pg-lock { align-items: center; justify-content: center; text-align: center; }
+    .pg-lock .big { font-size: 34px; font-weight: 700; line-height: 1; border: 3px solid #161616; padding: 16px 8px; width: 100%; }
+    .pg-lock .left { font-family: var(--mono); font-size: 17px; font-weight: 600; margin-top: 16px; }
+    .pg-lock .sub { font-size: 12.5px; color: #333; margin-top: 8px; }
+
+    .dblog { margin-top: 24px; background: var(--surface); border: 1px solid var(--line2); border-radius: 12px; overflow: hidden; }
+    .dblog-head {
+      font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 9px 16px;
+      border-bottom: 1px solid var(--line2); display: flex; flex-wrap: wrap; gap: 2px 16px; justify-content: space-between;
+    }
+    .dblog-head b { color: var(--text); font-weight: 600; }
+    .dblog-lines { padding: 12px 16px; min-height: 140px; font-family: var(--mono); font-size: 12.5px; line-height: 1.85; color: var(--muted); }
+    .dblog-lines p { padding-left: 18px; text-indent: -18px; overflow-wrap: anywhere; }
+    .dblog-lines p::before { content: "$ "; color: var(--accent); }
+    .dblog-lines p:last-child { color: var(--text); }
+    .demo-print { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 14px; }
+
+    /* ---------- lifeOS exhibits ---------- */
+    .exhibits { display: grid; gap: 22px; }
+    .exhibit {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .84fr); gap: 34px; align-items: center;
+      position: relative; transition: border-color .2s, opacity .6s ease, transform .6s ease;
+    }
+    .exhibit:nth-child(even) { grid-template-columns: minmax(0, .84fr) minmax(0, 1fr); }
+    .exhibit:nth-child(even) .mock { order: -1; }
+    .exhibit:not(:target):hover { border-color: var(--line2); }
+    .ex-text { display: flex; flex-direction: column; min-width: 0; }
+    .ex-text .status {
+      font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+      border: 1px dashed var(--line2); border-radius: 6px; padding: 3px 9px;
+      align-self: flex-start; margin-bottom: 14px;
+    }
+    .ex-text .status b { color: var(--text); font-weight: 600; }
+    .ex-text h4 { font-family: var(--disp); font-size: 21px; font-weight: 600; line-height: 1.3; margin-bottom: 10px; }
+    .ex-text p { font-size: 15px; color: var(--muted); }
+    .ex-text .win { color: var(--accent); font-family: var(--mono); font-size: 12.5px; margin-top: 14px; }
+    .ex-text .tools { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 12px; line-height: 1.8; }
+
+    .mock { background: var(--bg); border: 1px solid var(--line2); border-radius: 12px; min-width: 0; overflow: hidden; margin: 0; }
+    .mock figcaption {
+      font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+      padding: 8px 14px; border-top: 1px solid var(--line2);
+    }
+    .mock-in { padding: 16px; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+    .mock svg { display: block; }
+    .mock-svg { width: 100%; max-width: 344px; height: auto; margin: 0 auto; font-family: var(--mono); }
+    .mock-svg .bx { fill: var(--surface); stroke: #6d7e95; stroke-width: 1.2; }
+    .mock-svg .bx-hot { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; }
+    .mock-svg .t { fill: var(--text); font-size: 11px; }
+    .mock-svg .s { fill: var(--muted); font-size: 10.3px; }
+    .mock-svg .ln { fill: none; stroke: #6d7e95; stroke-width: 1.2; }
+    .mock-svg .sig { fill: none; stroke: var(--amber); stroke-width: 1.6; stroke-dasharray: 5 4; animation: sig 1.6s linear infinite; }
+    @keyframes sig { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+
+    /* agent office */
+    .office {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 4px; padding: 14px 8px 16px;
+      background:
+        repeating-linear-gradient(26.6deg, transparent 0 21px, rgba(139, 155, 176, 0.08) 21px 22px),
+        repeating-linear-gradient(-26.6deg, transparent 0 21px, rgba(139, 155, 176, 0.08) 21px 22px);
+    }
+    .bot { text-align: center; font-family: var(--mono); min-width: 0; }
+    .bot svg { width: 100%; max-width: 132px; height: auto; margin: 0 auto; }
+    .bot-name { font-size: 11.5px; color: var(--text); line-height: 1.5; }
+    .bot-tag {
+      display: inline-block; font-size: 11px; line-height: 1.4; color: var(--text); white-space: nowrap;
+      border: 1px solid #6d7e95; border-radius: 5px; padding: 1px 6px; background: var(--bg);
+    }
+    .bot[data-s="needs"] .bot-tag { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+    .bot[data-s="error"] .bot-tag { border: 3px double var(--text); padding: 0 5px; }
+    .bot[data-s="idle"] .bot-tag { border-style: dotted; color: var(--muted); }
+    .bot[data-s="done"] .bot-tag { border-style: dashed; }
+    .bot .body { transition: transform .35s ease; }
+    .bot[data-s="needs"] .body { transform: translateY(-11px); }
+    .bot[data-s="idle"] .body { transform: translateY(4px); }
+    .bot .flag, .bot .zz, .bot .shut, .bot .cross { display: none; }
+    .bot[data-s="needs"] .flag, .bot[data-s="idle"] .zz, .bot[data-s="idle"] .shut, .bot[data-s="error"] .cross { display: block; }
+    .bot[data-s="idle"] .open, .bot[data-s="error"] .open { display: none; }
+
+    /* focus cam */
+    .cam { position: relative; border: 1px solid #6d7e95; border-radius: 8px; background: #0e141b; overflow: hidden; }
+    .cam > span { position: absolute; top: 7px; left: 10px; font-size: 10.5px; }
+    .cam svg { width: 100%; height: auto; }
+    .cam g[data-pose] { display: none; }
+    .cam[data-s="desk"] g[data-pose~="desk"], .cam[data-s="look"] g[data-pose~="look"],
+    .cam[data-s="phone"] g[data-pose~="phone"], .cam[data-s="away"] g[data-pose~="away"] { display: block; }
+    .cam-read { color: var(--text); padding: 9px 0 12px; font-size: 12px; }
+    .cam-read b { font-weight: 600; white-space: nowrap; }
+    .tl { position: relative; padding-top: 12px; }
+    .tl-bar { display: flex; height: 26px; border: 1px solid #8b9bb0; border-radius: 4px; overflow: hidden; }
+    .tl-bar i { display: block; border-right: 1px solid #8b9bb0; }
+    .tl-bar i:last-child { border-right: 0; }
+    .pat-desk { background: #8b9bb0; }
+    .pat-look { background: radial-gradient(circle at 3px 3px, #dce5f0 1.3px, transparent 1.6px) 0 0 / 6px 6px; }
+    .pat-phone { background: repeating-linear-gradient(135deg, #dce5f0 0 2px, transparent 2px 6px); }
+    .pat-away { background: transparent; }
+    .tl-head { position: absolute; top: 0; bottom: -4px; width: 2px; margin-left: -1px; background: var(--amber); box-shadow: 0 0 0 1px var(--bg); }
+    .tl-head::before { content: ""; position: absolute; top: 0; left: -4px; border: 5px solid transparent; border-top: 7px solid var(--amber); border-bottom: 0; }
+    .tl-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 11px 0 14px; font-size: 11px; }
+    .tl-key span { display: inline-flex; align-items: center; gap: 6px; }
+    .tl-key i { width: 18px; height: 12px; border: 1px solid #8b9bb0; border-radius: 2px; }
+    .pi-out { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+    .pi-out .nb { border: 1px solid #6d7e95; border-radius: 7px; padding: 8px 11px; color: var(--text); background: var(--surface); }
+    .pi-out .wire { text-align: center; font-size: 11px; }
+    .pi-out .wire::after { content: ""; display: block; height: 7px; margin-top: 3px;
+      background: linear-gradient(var(--accent), var(--accent)) 0 50% / calc(100% - 6px) 1.5px no-repeat; 
+      clip-path: none; border-right: 0; }
+    .pi-out .wire { position: relative; }
+    .pi-out .wire::before { content: ""; position: absolute; right: 0; bottom: 0; border: 3.5px solid transparent; border-left: 7px solid var(--accent); border-right: 0; }
+
+    /* kindle path */
+    .kpath { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: center; }
+    .kstep { position: relative; border: 1px solid #6d7e95; border-radius: 8px; background: var(--surface); padding: 10px 12px; }
+    .kstep b { display: block; color: var(--text); font-weight: 600; font-size: 12.5px; }
+    .karrow { text-align: center; color: var(--accent); font-size: 17px; line-height: 1.7; }
+    .karrow.out { position: absolute; right: -21px; top: 50%; line-height: 1; margin-top: -9px; width: 20px; }
+    .kpath .kindle { padding: 10px 10px 24px; border-radius: 11px; margin: 0 auto; max-width: 190px; }
+    .kpath .kindle::after { bottom: 10px; width: 30px; margin-left: -15px; }
+    .kpath .paper svg { width: 100%; height: 100%; }
+    .kpath .pg-lock { padding: 12px; }
+    .kpath .pg-lock .big { font-size: 25px; padding: 14px 4px; }
+    .ktoggle { margin-top: 16px; }
+
+    @media (max-width: 940px) {
+      .demo-surfaces { grid-template-columns: 1fr; gap: 34px; }
+      .exhibit, .exhibit:nth-child(even) { grid-template-columns: 1fr; gap: 24px; }
+      .exhibit:nth-child(even) .mock { order: 0; }
+      .mock { width: 100%; max-width: 520px; margin: 0 auto; }
+    }
+    @media (max-width: 640px) {
+      .demo-box { padding: 22px 14px 18px; }
+      .deck { padding: 13px 12px; }
+      .keys { gap: 7px; }
+      .key { font-size: 10px; }
+      .key .k-glyph { font-size: 13px; }
+      .dblog-lines { min-height: 100px; font-size: 12px; line-height: 1.7; }
+      .exhibit { padding: 22px 16px 16px; }
+      .mock-in { padding: 13px 11px; }
+      .cam-read { min-height: 57px; }
+      .office { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .idx-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @media (min-width: 641px) and (max-width: 820px) { nav.links { gap: 15px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .paper.flash, .mock-svg .sig, .typeline .caret, .logo .cursor-block { animation: none; }
+      .bot .body, .key, .proj, .exhibit { transition: none; }
+      .proj:hover { transform: none; }
+    }
   </style>
 </head>
 
@@ -430,6 +790,8 @@
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PGZH8HT" height="0" width="0"
       style="display:none;visibility:hidden"></iframe></noscript>
+
+  <a class="skip-link" href="#about">Skip to content</a>
 
   <header>
     <div class="navbar">
@@ -465,7 +827,8 @@
           This past year I built <b>digital twins of AI compute clusters</b> at Lenovo and put
           <b>computer vision on a live factory line</b> in Taiwan. Now I'm building
           <a href="https://arcvisionai.com" target="_blank" rel="noopener"><b>ArcVision AI</b></a>, my own
-          computer-vision shot tracker. Consider this my digital handshake — firm, no sweaty palms.
+          computer-vision shot tracker, and <b>lifeOS</b>, the system (and the hardware around it) that runs my
+          day. Consider this my digital handshake — firm, no sweaty palms.
         </p>
 
         <span class="status-pill"><span class="dot"></span>Open to full-time SWE / systems roles — starting 2027</span>
@@ -559,6 +922,13 @@
             <p>ML that ships: YOLO detectors trained on data I collected and labeled, vision pipelines debugged
               end to end, and RAG over private documents.</p>
             <div class="tools">PyTorch · YOLO · OpenCV · Roboflow · LangChain · ChromaDB · Ollama</div>
+          </div>
+          <div class="pillar reveal">
+            <div class="p-icon">[04] agents &amp; personal tooling</div>
+            <h3>Systems I Actually Live In</h3>
+            <p>A Postgres-backed personal OS with AI agents on top and real hardware around it: an e-ink desk
+              display, a Stream Deck voice assistant, a Raspberry Pi focus camera. Built for one very picky user.</p>
+            <div class="tools">Supabase · PostgreSQL · TypeScript · three.js · Raspberry Pi · MediaPipe · Claude Code</div>
           </div>
         </div>
       </div>
@@ -693,13 +1063,52 @@
           <h2 class="sec-title">Projects</h2>
           <span class="sec-line"></span>
         </div>
-        <p class="sec-sub reveal">// things that actually run</p>
+        <p class="sec-sub with-index reveal">// things that actually run — three deep dives, then everything else</p>
+
+        <details class="proj-index reveal" id="proj-index" open>
+          <summary id="proj-counts">20 builds on this page · 3 deep dives · 4 lifeOS pieces · 13 more</summary>
+          <div class="idx-row">
+            <span class="idx-label" id="idx-a">deep dives</span>
+            <div class="idx-links" role="group" aria-labelledby="idx-a">
+              <a href="#twin">cluster twin</a>
+              <a href="#arcvision">ArcVision AI</a>
+              <a href="#lifeos">lifeOS</a>
+            </div>
+          </div>
+          <div class="idx-row">
+            <span class="idx-label" id="idx-b">lifeOS</span>
+            <div class="idx-links" role="group" aria-labelledby="idx-b">
+              <a href="#agent-office">Agent Office</a>
+              <a href="#focus-cam">Focus Cam</a>
+              <a href="#kindle">Kindle display</a>
+              <a href="#stream-deck">Stream Deck + voice</a>
+            </div>
+          </div>
+          <div class="idx-row">
+            <span class="idx-label" id="idx-c">everything else</span>
+            <div class="idx-links" role="group" aria-labelledby="idx-c">
+              <a href="#riscv-os">RISC-V OS</a>
+              <a href="#solder-inspect">solder inspection</a>
+              <a href="#rag-search">RAG search</a>
+              <a href="#ur3-arm">UR3 arm</a>
+              <a href="#fpga-filter">FPGA filter</a>
+              <a href="#wireless-guitar">wireless guitar</a>
+              <a href="#distortion-pedal">distortion pedal</a>
+              <a href="#smart-glasses">smart glasses</a>
+              <a href="#quorum">quorum</a>
+              <a href="#cipher">Cipher</a>
+              <a href="#pocket-oracle">Pocket Oracle</a>
+              <a href="#tone-rig">tone rig</a>
+              <a href="#pi-rover">Pi rover</a>
+            </div>
+          </div>
+        </details>
 
         <!-- Featured -->
-        <div class="featured reveal">
+        <div class="featured reveal" id="twin">
           <div>
             <span class="feat-tag">★ flagship — built at Lenovo</span>
-            <h3>AI Cluster Digital Twin Pipeline</h3>
+            <h3>AI Cluster Digital Twin Pipeline <a class="anchor" href="#twin" aria-label="Link to AI Cluster Digital Twin Pipeline">#</a></h3>
             <p class="desc">
               A Python pipeline that takes the <b>design of an AI cluster network</b> — five separate networks,
               2-tier and 3-tier — and boots a faithful, scaled-down <b>virtual replica</b> of it in containerlab:
@@ -768,10 +1177,10 @@
         </div>
 
         <!-- Featured 2: ArcVision AI -->
-        <div class="featured founder reveal">
+        <div class="featured founder reveal" id="arcvision">
           <div>
             <span class="feat-tag">★ my own project</span>
-            <h3>ArcVision AI — Every make. Every miss. Counted.</h3>
+            <h3>ArcVision AI — Every make. Every miss. Counted. <a class="anchor" href="#arcvision" aria-label="Link to ArcVision AI">#</a></h3>
             <p class="desc">
               A computer-vision basketball shot tracker that calls makes and misses from <b>single-camera
                 video</b>. I fine-tuned a 3-class YOLOv8n detector on video I shot and labeled myself, then built
@@ -821,61 +1230,517 @@
           </div>
         </div>
 
-        <div class="proj-grid">
-          <div class="proj reveal">
-            <div class="proj-top">
-              <span class="proj-folder">~/lifeos</span>
+
+        <!-- Featured 3: lifeOS -->
+        <div class="featured system reveal" id="lifeos">
+          <div>
+            <span class="feat-tag">★ the one I use every day</span>
+            <h3>lifeOS — one database, five things plugged into it <a class="anchor" href="#lifeos" aria-label="Link to lifeOS">#</a></h3>
+            <p class="desc">
+              A personal operating system I have run my days on since mid-2026. <b>Postgres is the single source of
+                truth</b> for tasks, goals, calendar and focus sessions; the logic lives in SQL functions, triggers,
+              pg_cron jobs and edge functions, not in any one client. Everything else is a surface on top, and each
+              one writes through a narrow, deliberate path.
+            </p>
+            <ul class="eco-list">
+              <li><b>Phone PWA</b> — morning brief, day plan, evening reflection, two-way calendar sync</li>
+              <li><b>Kindle on my desk</b> — an e-ink display drawn by a Raspberry Pi</li>
+              <li><b>Stream Deck +</b> — keys, dials and a spoken conversation with Claude</li>
+              <li><b>Focus Cam</b> — a Pi camera that checks I am actually at the desk</li>
+              <li><b>Agent Office</b> — a 3D room where my AI agents report in</li>
+            </ul>
+            <div class="proof">
+              <span class="chip">~40 SQL functions</span>
+              <span class="chip">pg_cron + edge functions + RLS</span>
+              <span class="chip">1 schema, 5 clients</span>
             </div>
-            <h4>lifeOS — Personal Automation Platform</h4>
-            <p>A mobile PWA that runs most of my day: a morning brief and evening reflection, two-way calendar
-              sync, DNS-level screen-time gating, and an in-database job scraper with a resume-tailoring
-              pipeline. Supabase/Postgres underneath, with an LLM planning layer on top.</p>
-            <div class="win">→ ~40 SQL functions, edge functions, pg_cron, RLS</div>
-            <div class="tools">Supabase · PostgreSQL · JavaScript · LLMs</div>
+            <p class="feat-note">// it holds my real life, so the pictures on this page are drawn, not screenshotted</p>
           </div>
-          <div class="proj reveal">
+          <div class="feat-diagram" role="img"
+            aria-label="Diagram: a Postgres database in the centre connected to five clients: phone app, Stream Deck, Kindle, Focus Cam and Agent Office.">
+            <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace">
+              <!-- spokes -->
+              <g stroke="#2a3648" stroke-width="1.2">
+                <line x1="210" y1="160" x2="78" y2="52"/>
+                <line x1="210" y1="160" x2="342" y2="52"/>
+                <line x1="210" y1="160" x2="62" y2="160"/>
+                <line x1="210" y1="160" x2="358" y2="160"/>
+                <line x1="210" y1="160" x2="210" y2="268"/>
+              </g>
+              <!-- one live write, dashed and moving -->
+              <path d="M342 52 L210 160" fill="none" stroke="#ffc857" stroke-width="1.6" stroke-dasharray="5 4">
+                <animate attributeName="stroke-dashoffset" from="36" to="0" dur="1.6s" repeatCount="indefinite"/>
+              </path>
+              <!-- hub -->
+              <rect x="134" y="128" width="152" height="64" rx="10" fill="#121924" stroke="#57e6a9" stroke-width="1.6"/>
+              <text x="210" y="154" fill="#57e6a9" font-size="12.5" text-anchor="middle" font-weight="600">Postgres</text>
+              <text x="210" y="172" fill="#8b9bb0" font-size="10" text-anchor="middle">functions · cron · RLS</text>
+              <!-- clients -->
+              <g font-size="10.5" text-anchor="middle">
+                <rect x="22" y="34" width="112" height="36" rx="7" fill="#121924" stroke="#8b9bb0" stroke-width="1.2"/>
+                <text x="78" y="56" fill="#dce5f0">phone PWA</text>
+                <rect x="286" y="34" width="112" height="36" rx="7" fill="#121924" stroke="#ffc857" stroke-width="1.4"/>
+                <text x="342" y="56" fill="#dce5f0">Stream Deck +</text>
+                <rect x="6" y="142" width="112" height="36" rx="7" fill="#121924" stroke="#8b9bb0" stroke-width="1.2"/>
+                <text x="62" y="164" fill="#dce5f0">Kindle e-ink</text>
+                <rect x="302" y="142" width="112" height="36" rx="7" fill="#121924" stroke="#8b9bb0" stroke-width="1.2"/>
+                <text x="358" y="164" fill="#dce5f0">Focus Cam (Pi)</text>
+                <rect x="154" y="250" width="112" height="36" rx="7" fill="#121924" stroke="#8b9bb0" stroke-width="1.2"/>
+                <text x="210" y="272" fill="#dce5f0">Agent Office</text>
+              </g>
+              <text x="210" y="20" fill="#ffc857" font-size="10.5" text-anchor="middle">key press → task done ✓</text>
+              <text x="210" y="312" fill="#5c6b80" font-size="10" text-anchor="middle">every client goes through the same database rules</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- lifeOS in miniature: interactive, sample data only -->
+        <div id="lifeos-demo">
+          <div class="grid-head reveal">
+            <h3>Try it: lifeOS in miniature</h3>
+            <span class="gh-note lit">// a drawn mock with sample data — press a key, watch every surface update</span>
+          </div>
+          <div class="demo-box reveal">
+            <div class="demo-surfaces">
+              <div class="surface" role="group" aria-label="Stream Deck + mock">
+                <div class="surf-name">Stream Deck + <span>// press a key</span></div>
+                <div class="surf-body"><div class="deck">
+                <div class="keys">
+                  <button type="button" class="key" data-task="0" data-from="stream-deck" aria-pressed="false" aria-label="Task 1: Finish lab report">
+                    <span class="k-glyph" aria-hidden="true">☐&#xFE0E;</span><span class="k-name">Finish lab…</span><span class="k-state">task 1</span>
+                  </button>
+                  <button type="button" class="key" data-task="1" data-from="stream-deck" aria-pressed="false" aria-label="Task 2: Call the dentist">
+                    <span class="k-glyph" aria-hidden="true">☐&#xFE0E;</span><span class="k-name">Call the…</span><span class="k-state">task 2</span>
+                  </button>
+                  <button type="button" class="key" data-task="2" data-from="stream-deck" aria-pressed="false" aria-label="Task 3: Refactor parser">
+                    <span class="k-glyph" aria-hidden="true">☐&#xFE0E;</span><span class="k-name">Refactor…</span><span class="k-state">task 3</span>
+                  </button>
+                  <button type="button" class="key" data-task="3" data-from="stream-deck" aria-pressed="true" aria-label="Task 4: Water the plants">
+                    <span class="k-glyph" aria-hidden="true">☑&#xFE0E;</span><span class="k-name">Water the…</span><span class="k-state">✓ done</span>
+                  </button>
+                  <button type="button" class="key" data-act="focus" aria-label="Start focus session">
+                    <span class="k-glyph" aria-hidden="true">▶&#xFE0E;</span><span class="k-name">focus</span><span class="k-state">start</span>
+                  </button>
+                  <button type="button" class="key" data-act="sound" aria-label="Sound: switch output">
+                    <span class="k-glyph" aria-hidden="true">♪&#xFE0E;</span><span class="k-name">sound</span><span class="k-state">PC only</span>
+                  </button>
+                  <button type="button" class="key" data-act="screens" aria-label="Screens: arrange windows">
+                    <span class="k-glyph" aria-hidden="true">▦&#xFE0E;</span><span class="k-name">screens</span><span class="k-state">PC only</span>
+                  </button>
+                  <button type="button" class="key" data-act="reset" aria-label="Reset the demo">
+                    <span class="k-glyph" aria-hidden="true">↺&#xFE0E;</span><span class="k-name">reset</span><span class="k-state">demo</span>
+                  </button>
+                </div>
+                <div class="strip"><span id="d-timer">■ idle 25:00</span><span id="d-count">1 of 4 done</span></div>
+                <div class="dials" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#0a0e13" stroke="#5a6b84" stroke-width="1.5"/><circle cx="20" cy="20" r="12" fill="#1b2430" stroke="#36445a"/><path d="M20 10v6" stroke="#dce5f0" stroke-width="2" stroke-linecap="round" transform="rotate(-40 20 20)"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#0a0e13" stroke="#5a6b84" stroke-width="1.5"/><circle cx="20" cy="20" r="12" fill="#1b2430" stroke="#36445a"/><path d="M20 10v6" stroke="#dce5f0" stroke-width="2" stroke-linecap="round" transform="rotate(15 20 20)"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#0a0e13" stroke="#5a6b84" stroke-width="1.5"/><circle cx="20" cy="20" r="12" fill="#1b2430" stroke="#36445a"/><path d="M20 10v6" stroke="#dce5f0" stroke-width="2" stroke-linecap="round" transform="rotate(70 20 20)"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#0a0e13" stroke="#5a6b84" stroke-width="1.5"/><circle cx="20" cy="20" r="12" fill="#1b2430" stroke="#36445a"/><path d="M20 10v6" stroke="#dce5f0" stroke-width="2" stroke-linecap="round" transform="rotate(-100 20 20)"/></svg></div>
+                </div></div>
+                <div class="surf-cap">keys write to the database</div>
+              </div>
+              <div class="surface" role="group" aria-label="Phone app mock">
+                <div class="surf-name">Phone PWA <span>// tap a task</span></div>
+                <div class="surf-body"><div class="phone"><div class="phone-screen">
+                  <div class="phone-notch" aria-hidden="true"></div>
+                  <div class="phone-title">Today</div>
+                  <div class="phone-count" id="p-count">1 of 4 done</div>
+                  <button type="button" class="ptask" data-task="0" data-from="phone-pwa" aria-pressed="false"><span class="p-box" aria-hidden="true">☐&#xFE0E;</span><span class="p-name">Finish lab report</span></button>
+                  <button type="button" class="ptask" data-task="1" data-from="phone-pwa" aria-pressed="false"><span class="p-box" aria-hidden="true">☐&#xFE0E;</span><span class="p-name">Call the dentist</span></button>
+                  <button type="button" class="ptask" data-task="2" data-from="phone-pwa" aria-pressed="false"><span class="p-box" aria-hidden="true">☐&#xFE0E;</span><span class="p-name">Refactor parser</span></button>
+                  <button type="button" class="ptask" data-task="3" data-from="phone-pwa" aria-pressed="true"><span class="p-box" aria-hidden="true">☑&#xFE0E;</span><span class="p-name">Water the plants</span></button>
+                  <div class="phone-focus" id="p-focus">■ no focus session</div>
+                </div></div></div>
+                <div class="surf-cap">reads and writes, updates at once</div>
+              </div>
+              <div class="surface" role="group" aria-label="Kindle e-ink mock">
+                <div class="surf-name">Kindle <span id="k-sync">// in sync</span></div>
+                <div class="surf-body"><div class="kindle"><div class="paper" id="k-paper">
+                  <div class="pg" id="k-list">
+                    <div class="pg-title">Today</div>
+                    <div class="pg-task"><span>☐&#xFE0E;</span><span>Finish lab report</span></div>
+                    <div class="pg-task"><span>☐&#xFE0E;</span><span>Call the dentist</span></div>
+                    <div class="pg-task"><span>☐&#xFE0E;</span><span>Refactor parser</span></div>
+                    <div class="pg-task done"><span>☑&#xFE0E;</span><span>Water the plants</span></div>
+                    <div class="pg-foot" id="k-count">1 of 4 done</div>
+                  </div>
+                  <div class="pg pg-lock" id="k-lock" hidden>
+                    <div class="big">LOCK IN</div>
+                    <div class="left" id="k-left">25 min left</div>
+                    <div class="sub">everything else can wait</div>
+                  </div>
+                </div></div></div>
+                <div class="surf-cap">e-ink: refreshes a beat later</div>
+              </div>
+            </div>
+            <div class="dblog">
+              <div class="dblog-head"><b>database log</b><span>// illustrative — the real function names and data stay private</span></div>
+              <div class="dblog-lines" id="demo-log" role="log" aria-live="polite" aria-label="Database log" tabindex="-1">
+                <p>demo → load_sample_day() → ok → 3 clients notified</p>
+              </div>
+            </div>
+          </div>
+          <p class="demo-print">// everything in this box is made up. The real thing holds my actual life, so it stays off the internet.</p>
+        </div>
+
+        <!-- lifeOS, piece by piece -->
+        <div class="grid-head reveal">
+          <h3>lifeOS, piece by piece</h3>
+          <span class="gh-note">// four builds that plug into it</span>
+        </div>
+        <p class="grid-sub reveal">Each of these is its own project with its own code, tests and failure modes. They
+          only share the database.</p>
+
+        <div class="exhibits">
+          <!-- exhibit: agent-office -->
+          <div class="exhibit reveal" id="agent-office">
+            <div class="ex-text">
+              <div class="proj-top"><span class="proj-folder">~/lifeos/agent-office</span></div>
+              <span class="status">status: <b>in daily use</b></span>
+              <h4>Agent Office — a 3D room for my AI agents <a class="anchor" href="#agent-office" aria-label="Link to Agent Office">#</a></h4>
+              <p>Every AI agent I run is a robot at a desk in a live three.js office. Each agent reports one line of
+                status (working, needs you, done, error) into Postgres; the page reads it and moves the robots, so
+                one glance shows which of 16 agents is busy and which is waiting on me. Claude Code hooks report
+                every coding session automatically, and each session gets its own office.</p>
+              <div class="win">→ 16 agents on the roster, no framework, its own test rigs</div>
+              <div class="tools">TypeScript · three.js · Vite · Supabase · Claude Code hooks</div>
+            </div>
+            <figure class="mock">
+              <div class="office" id="office">
+              <div class="bot" data-s="working">
+                <svg viewBox="0 0 120 112" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                  <path d="M60 46 116 77 60 108 4 77Z" fill="#121924" stroke="#2a3648"/>
+                  <g class="body" stroke="#8b9bb0">
+                    <g class="flag" stroke="#dce5f0"><path d="M74 47 86 40 86 12"/><path d="M86 12 104 18 86 25Z" fill="#dce5f0"/></g>
+                    <path d="M60 24V17"/><circle cx="60" cy="15" r="2.4" fill="#8b9bb0"/>
+                    <rect x="48" y="43" width="24" height="26" rx="6" fill="#17202d"/>
+                    <rect x="44" y="24" width="32" height="21" rx="7" fill="#17202d"/>
+                    <g class="open" fill="#dce5f0" stroke="none"><circle cx="53" cy="34" r="2.6"/><circle cx="67" cy="34" r="2.6"/></g>
+                    <path class="shut" d="M50 35h6M64 35h6" stroke="#dce5f0"/>
+                    <path class="cross" d="m50.5 31.5 5 5m0-5-5 5m14-5 5 5m0-5-5 5" stroke="#dce5f0"/>
+                    <path class="zz" d="M82 24h7l-7 8h7M93 12h5l-5 6h5" stroke="#8b9bb0"/>
+                  </g>
+                  <path d="M60 58 98 79 60 100 22 79Z" fill="#1c2737" stroke="#6d7e95"/>
+                  <path d="M22 79v5l38 21 38-21v-5L60 100Z" fill="#121924" stroke="#6d7e95"/>
+                  <rect x="45" y="63" width="30" height="19" rx="2.5" fill="#0b0f14" stroke="#8b9bb0"/>
+                  <path d="M41 84h38" stroke="#8b9bb0" stroke-width="2.4"/>
+                  <text class="lid" x="60" y="77.5" fill="#dce5f0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">●</text>
+                </svg>
+                <div class="bot-name">builder</div>
+                <span class="bot-tag">● working</span>
+              </div>
+              <div class="bot" data-s="needs">
+                <svg viewBox="0 0 120 112" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                  <path d="M60 46 116 77 60 108 4 77Z" fill="#121924" stroke="#2a3648"/>
+                  <g class="body" stroke="#8b9bb0">
+                    <g class="flag" stroke="#dce5f0"><path d="M74 47 86 40 86 12"/><path d="M86 12 104 18 86 25Z" fill="#dce5f0"/></g>
+                    <path d="M60 24V17"/><circle cx="60" cy="15" r="2.4" fill="#8b9bb0"/>
+                    <rect x="48" y="43" width="24" height="26" rx="6" fill="#17202d"/>
+                    <rect x="44" y="24" width="32" height="21" rx="7" fill="#17202d"/>
+                    <g class="open" fill="#dce5f0" stroke="none"><circle cx="53" cy="34" r="2.6"/><circle cx="67" cy="34" r="2.6"/></g>
+                    <path class="shut" d="M50 35h6M64 35h6" stroke="#dce5f0"/>
+                    <path class="cross" d="m50.5 31.5 5 5m0-5-5 5m14-5 5 5m0-5-5 5" stroke="#dce5f0"/>
+                    <path class="zz" d="M82 24h7l-7 8h7M93 12h5l-5 6h5" stroke="#8b9bb0"/>
+                  </g>
+                  <path d="M60 58 98 79 60 100 22 79Z" fill="#1c2737" stroke="#6d7e95"/>
+                  <path d="M22 79v5l38 21 38-21v-5L60 100Z" fill="#121924" stroke="#6d7e95"/>
+                  <rect x="45" y="63" width="30" height="19" rx="2.5" fill="#0b0f14" stroke="#8b9bb0"/>
+                  <path d="M41 84h38" stroke="#8b9bb0" stroke-width="2.4"/>
+                  <text class="lid" x="60" y="77.5" fill="#dce5f0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">!</text>
+                </svg>
+                <div class="bot-name">researcher</div>
+                <span class="bot-tag">! needs you</span>
+              </div>
+              <div class="bot" data-s="done">
+                <svg viewBox="0 0 120 112" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                  <path d="M60 46 116 77 60 108 4 77Z" fill="#121924" stroke="#2a3648"/>
+                  <g class="body" stroke="#8b9bb0">
+                    <g class="flag" stroke="#dce5f0"><path d="M74 47 86 40 86 12"/><path d="M86 12 104 18 86 25Z" fill="#dce5f0"/></g>
+                    <path d="M60 24V17"/><circle cx="60" cy="15" r="2.4" fill="#8b9bb0"/>
+                    <rect x="48" y="43" width="24" height="26" rx="6" fill="#17202d"/>
+                    <rect x="44" y="24" width="32" height="21" rx="7" fill="#17202d"/>
+                    <g class="open" fill="#dce5f0" stroke="none"><circle cx="53" cy="34" r="2.6"/><circle cx="67" cy="34" r="2.6"/></g>
+                    <path class="shut" d="M50 35h6M64 35h6" stroke="#dce5f0"/>
+                    <path class="cross" d="m50.5 31.5 5 5m0-5-5 5m14-5 5 5m0-5-5 5" stroke="#dce5f0"/>
+                    <path class="zz" d="M82 24h7l-7 8h7M93 12h5l-5 6h5" stroke="#8b9bb0"/>
+                  </g>
+                  <path d="M60 58 98 79 60 100 22 79Z" fill="#1c2737" stroke="#6d7e95"/>
+                  <path d="M22 79v5l38 21 38-21v-5L60 100Z" fill="#121924" stroke="#6d7e95"/>
+                  <rect x="45" y="63" width="30" height="19" rx="2.5" fill="#0b0f14" stroke="#8b9bb0"/>
+                  <path d="M41 84h38" stroke="#8b9bb0" stroke-width="2.4"/>
+                  <text class="lid" x="60" y="77.5" fill="#dce5f0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">✓</text>
+                </svg>
+                <div class="bot-name">planner</div>
+                <span class="bot-tag">✓ done</span>
+              </div>
+              <div class="bot" data-s="working">
+                <svg viewBox="0 0 120 112" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                  <path d="M60 46 116 77 60 108 4 77Z" fill="#121924" stroke="#2a3648"/>
+                  <g class="body" stroke="#8b9bb0">
+                    <g class="flag" stroke="#dce5f0"><path d="M74 47 86 40 86 12"/><path d="M86 12 104 18 86 25Z" fill="#dce5f0"/></g>
+                    <path d="M60 24V17"/><circle cx="60" cy="15" r="2.4" fill="#8b9bb0"/>
+                    <rect x="48" y="43" width="24" height="26" rx="6" fill="#17202d"/>
+                    <rect x="44" y="24" width="32" height="21" rx="7" fill="#17202d"/>
+                    <g class="open" fill="#dce5f0" stroke="none"><circle cx="53" cy="34" r="2.6"/><circle cx="67" cy="34" r="2.6"/></g>
+                    <path class="shut" d="M50 35h6M64 35h6" stroke="#dce5f0"/>
+                    <path class="cross" d="m50.5 31.5 5 5m0-5-5 5m14-5 5 5m0-5-5 5" stroke="#dce5f0"/>
+                    <path class="zz" d="M82 24h7l-7 8h7M93 12h5l-5 6h5" stroke="#8b9bb0"/>
+                  </g>
+                  <path d="M60 58 98 79 60 100 22 79Z" fill="#1c2737" stroke="#6d7e95"/>
+                  <path d="M22 79v5l38 21 38-21v-5L60 100Z" fill="#121924" stroke="#6d7e95"/>
+                  <rect x="45" y="63" width="30" height="19" rx="2.5" fill="#0b0f14" stroke="#8b9bb0"/>
+                  <path d="M41 84h38" stroke="#8b9bb0" stroke-width="2.4"/>
+                  <text class="lid" x="60" y="77.5" fill="#dce5f0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">●</text>
+                </svg>
+                <div class="bot-name">reviewer</div>
+                <span class="bot-tag">● working</span>
+              </div>
+              <div class="bot" data-s="error">
+                <svg viewBox="0 0 120 112" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                  <path d="M60 46 116 77 60 108 4 77Z" fill="#121924" stroke="#2a3648"/>
+                  <g class="body" stroke="#8b9bb0">
+                    <g class="flag" stroke="#dce5f0"><path d="M74 47 86 40 86 12"/><path d="M86 12 104 18 86 25Z" fill="#dce5f0"/></g>
+                    <path d="M60 24V17"/><circle cx="60" cy="15" r="2.4" fill="#8b9bb0"/>
+                    <rect x="48" y="43" width="24" height="26" rx="6" fill="#17202d"/>
+                    <rect x="44" y="24" width="32" height="21" rx="7" fill="#17202d"/>
+                    <g class="open" fill="#dce5f0" stroke="none"><circle cx="53" cy="34" r="2.6"/><circle cx="67" cy="34" r="2.6"/></g>
+                    <path class="shut" d="M50 35h6M64 35h6" stroke="#dce5f0"/>
+                    <path class="cross" d="m50.5 31.5 5 5m0-5-5 5m14-5 5 5m0-5-5 5" stroke="#dce5f0"/>
+                    <path class="zz" d="M82 24h7l-7 8h7M93 12h5l-5 6h5" stroke="#8b9bb0"/>
+                  </g>
+                  <path d="M60 58 98 79 60 100 22 79Z" fill="#1c2737" stroke="#6d7e95"/>
+                  <path d="M22 79v5l38 21 38-21v-5L60 100Z" fill="#121924" stroke="#6d7e95"/>
+                  <rect x="45" y="63" width="30" height="19" rx="2.5" fill="#0b0f14" stroke="#8b9bb0"/>
+                  <path d="M41 84h38" stroke="#8b9bb0" stroke-width="2.4"/>
+                  <text class="lid" x="60" y="77.5" fill="#dce5f0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">×</text>
+                </svg>
+                <div class="bot-name">inbox</div>
+                <span class="bot-tag">× error</span>
+              </div>
+              <div class="bot" data-s="idle">
+                <svg viewBox="0 0 120 112" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                  <path d="M60 46 116 77 60 108 4 77Z" fill="#121924" stroke="#2a3648"/>
+                  <g class="body" stroke="#8b9bb0">
+                    <g class="flag" stroke="#dce5f0"><path d="M74 47 86 40 86 12"/><path d="M86 12 104 18 86 25Z" fill="#dce5f0"/></g>
+                    <path d="M60 24V17"/><circle cx="60" cy="15" r="2.4" fill="#8b9bb0"/>
+                    <rect x="48" y="43" width="24" height="26" rx="6" fill="#17202d"/>
+                    <rect x="44" y="24" width="32" height="21" rx="7" fill="#17202d"/>
+                    <g class="open" fill="#dce5f0" stroke="none"><circle cx="53" cy="34" r="2.6"/><circle cx="67" cy="34" r="2.6"/></g>
+                    <path class="shut" d="M50 35h6M64 35h6" stroke="#dce5f0"/>
+                    <path class="cross" d="m50.5 31.5 5 5m0-5-5 5m14-5 5 5m0-5-5 5" stroke="#dce5f0"/>
+                    <path class="zz" d="M82 24h7l-7 8h7M93 12h5l-5 6h5" stroke="#8b9bb0"/>
+                  </g>
+                  <path d="M60 58 98 79 60 100 22 79Z" fill="#1c2737" stroke="#6d7e95"/>
+                  <path d="M22 79v5l38 21 38-21v-5L60 100Z" fill="#121924" stroke="#6d7e95"/>
+                  <rect x="45" y="63" width="30" height="19" rx="2.5" fill="#0b0f14" stroke="#8b9bb0"/>
+                  <path d="M41 84h38" stroke="#8b9bb0" stroke-width="2.4"/>
+                  <text class="lid" x="60" y="77.5" fill="#dce5f0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">–</text>
+                </svg>
+                <div class="bot-name">scribe</div>
+                <span class="bot-tag">– idle</span>
+              </div>
+              </div>
+              <figcaption>// drawn mock · sample data</figcaption>
+            </figure>
+          </div>
+          <!-- exhibit: focus-cam -->
+          <div class="exhibit reveal" id="focus-cam">
+            <div class="ex-text">
+              <div class="proj-top"><span class="proj-folder">~/lifeos/focus-cam</span></div>
+              <span class="status">status: <b>in daily use</b></span>
+              <h4>Focus Cam — a camera that keeps me honest <a class="anchor" href="#focus-cam" aria-label="Link to Focus Cam">#</a></h4>
+              <p>A camera on a Raspberry Pi 5 watches my desk during a focus session and classifies what it sees:
+                at desk, away, on phone, looking away. It runs MediaPipe face, hand and object models on the Pi, and
+                strikes feed back into lifeOS. No frame ever leaves the Pi or touches its disk; only states and
+                numbers do.</p>
+              <div class="win">→ 3 fps on about 10% of the Pi's CPU, 133 tests</div>
+              <div class="tools">Raspberry Pi 5 · IMX708 camera · MediaPipe · Python · edge functions</div>
+            </div>
+            <figure class="mock">
+              <div class="mock-in">
+                <div class="cam" id="cam" data-s="desk">
+                  <span>camera view, on the Pi</span>
+                  <svg viewBox="0 0 400 190" fill="none" stroke="#8b9bb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M30 160h340M60 160v30M340 160v30" stroke="#6d7e95"/>
+                    <path d="M282 160v-10M262 150h40M250 92h64v50h-64z" stroke="#6d7e95"/>
+                    <g data-pose="away"><path d="M168 160v-52q0-14 14-14h36q14 0 14 14v52" stroke-dasharray="5 5" stroke="#6d7e95"/></g>
+                    <g data-pose="desk look phone"><path d="M200 92v16M156 160q2-46 44-52 42 6 44 52"/></g>
+                    <g data-pose="desk look"><path d="M158 146q-12 6-14 13M242 146q12 6 14 13"/></g>
+                    <g data-pose="desk phone"><circle cx="200" cy="66" r="26"/></g>
+                    <g data-pose="look"><circle cx="200" cy="66" r="26"/><path d="M174 64l-9 6 9 4"/></g>
+                    <g data-pose="phone"><path d="M242 146q6-20-6-38M158 146q-12 6-14 13"/><rect x="226" y="74" width="19" height="33" rx="3" transform="rotate(-12 235 90)" stroke="#dce5f0"/><rect x="214" y="62" width="44" height="56" stroke="#dce5f0" stroke-width="1.3" stroke-dasharray="4 3"/></g>
+                    <g data-pose="desk phone" fill="#57e6a9" stroke="none"><circle cx="190" cy="61" r="2.3"/><circle cx="210" cy="61" r="2.3"/><circle cx="200" cy="70" r="2.3"/><circle cx="192" cy="79" r="2.3"/><circle cx="208" cy="79" r="2.3"/><circle cx="200" cy="82" r="2.3"/></g>
+                    <g data-pose="look" fill="#57e6a9" stroke="none"><circle cx="180" cy="61" r="2.3"/><circle cx="172" cy="70" r="2.3"/><circle cx="181" cy="79" r="2.3"/></g>
+                    <g data-pose="desk look" fill="#57e6a9" stroke="none"><circle cx="144" cy="157" r="2.3"/><circle cx="138" cy="151" r="2.3"/><circle cx="150" cy="150" r="2.3"/><circle cx="256" cy="157" r="2.3"/><circle cx="262" cy="151" r="2.3"/><circle cx="250" cy="150" r="2.3"/></g>
+                    <g data-pose="phone" fill="#57e6a9" stroke="none"><circle cx="144" cy="157" r="2.3"/><circle cx="138" cy="151" r="2.3"/><circle cx="150" cy="150" r="2.3"/><circle cx="236" cy="108" r="2.3"/><circle cx="229" cy="103" r="2.3"/><circle cx="243" cy="102" r="2.3"/></g>
+                    <g data-pose="desk phone"><path d="M166 32h12M166 32v12M234 32h-12M234 32v12M166 100v-12M166 100h12M234 100v-12M234 100h-12" stroke="#dce5f0" stroke-width="1.3"/></g>
+                  </svg>
+                </div>
+                <div class="cam-read"><span id="cam-sig">face ✓ hands ✓ phone ✗</span> → <b id="cam-state">state: at desk</b></div>
+                <div class="tl">
+                  <div class="tl-bar" id="cam-bar"><i class="pat-desk" data-s="desk" style="width:26%"></i><i class="pat-look" data-s="look" style="width:7%"></i><i class="pat-desk" data-s="desk" style="width:20%"></i><i class="pat-phone" data-s="phone" style="width:11%"></i><i class="pat-desk" data-s="desk" style="width:14%"></i><i class="pat-away" data-s="away" style="width:12%"></i><i class="pat-desk" data-s="desk" style="width:10%"></i></div>
+                  <div class="tl-head" id="cam-head" style="left:14%"></div>
+                </div>
+                <div class="tl-key"><span><i class="pat-desk"></i>at desk</span><span><i class="pat-look"></i>looking away</span><span><i class="pat-phone"></i>on phone</span><span><i class="pat-away"></i>away</span></div>
+                <div class="pi-out"><span class="nb">Pi</span><span class="wire">only {state, confidence} leaves the Pi — never a frame</span><span class="nb">lifeOS</span></div>
+              </div>
+              <figcaption>// drawn mock · sample data</figcaption>
+            </figure>
+          </div>
+          <!-- exhibit: kindle -->
+          <div class="exhibit reveal" id="kindle">
+            <div class="ex-text">
+              <div class="proj-top"><span class="proj-folder">~/lifeos/kindle</span></div>
+              <span class="status">status: <b>in daily use</b></span>
+              <h4>Kindle Desk Display <a class="anchor" href="#kindle" aria-label="Link to Kindle Desk Display">#</a></h4>
+              <p>A jailbroken Kindle Paperwhite as an e-ink desk display. A Python server on the Pi renders a
+                1072×1448 grayscale page; a shell script on the Kindle fetches and draws it, sleeping between fetches
+                on battery. It started as a tappable lifeOS dashboard (finish a task, log a goal, start a focus
+                session from the e-ink screen) and is now a picture frame that flips to a lock-in page while I work.</p>
+              <div class="win">→ every tap writes through one guarded edge function</div>
+              <div class="tools">jailbroken Kindle · shell · Python · Pillow · Raspberry Pi</div>
+            </div>
+            <figure class="mock">
+              <div class="mock-in">
+                <div class="kpath">
+                  <div>
+                    <div class="kstep"><b>Pi</b>Python + Pillow renders 1072×1448 PNG</div>
+                    <div class="karrow" aria-hidden="true">↓</div>
+                    <div class="kstep"><b>Kindle</b>shell script fetches + draws<span class="karrow out" aria-hidden="true">→</span></div>
+                  </div>
+                  <div class="kindle"><div class="paper" id="kd-paper">
+                    <svg id="kd-pic" viewBox="0 0 268 362" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Picture-frame page: a drawn mountain lake in grays">
+                      <defs>
+                        <pattern id="kd-dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#8a8a8a"/></pattern>
+                        <pattern id="kd-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v7" stroke="#2a2a2a" stroke-width="2"/></pattern>
+                      </defs>
+                      <rect width="268" height="362" fill="#dedede"/><rect width="268" height="130" fill="url(#kd-dots)"/>
+                      <circle cx="190" cy="84" r="27" fill="#f4f4f4" stroke="#3a3a3a" stroke-width="2"/>
+                      <path d="M0 190 52 128 88 168 142 92 206 176 236 148 268 184V232H0Z" fill="#a2a2a2" stroke="#2a2a2a" stroke-width="2"/>
+                      <path d="M142 92 120 123 135 118 146 130 156 116 165 122Z" fill="#f4f4f4" stroke="#2a2a2a" stroke-width="1.5"/>
+                      <path d="M142 92 206 176 236 148 268 184V232H176L150 150Z" fill="url(#kd-hatch)" opacity=".45"/>
+                      <path d="M0 232h268v130H0Z" fill="#c4c4c4"/>
+                      <path d="M150 246h84M128 262h64M168 280h78M112 300h70M176 320h58" stroke="#5c5c5c" stroke-width="2.5"/>
+                      <path d="M0 226q60-14 104 8 20 12-10 26-40 18-24 44 10 30-20 58H0Z" fill="#4a4a4a"/>
+                      <path d="M26 246 40 196 54 246ZM56 262 74 200 92 262ZM8 290 26 226 44 290Z" fill="#1c1c1c"/>
+                      <rect x="7" y="7" width="254" height="348" fill="none" stroke="#1c1c1c" stroke-width="3"/>
+                    </svg>
+                    <div class="pg pg-lock" id="kd-lock" hidden><div class="big">LOCK IN</div><div class="sub">focus session running</div></div>
+                  </div></div>
+                </div>
+                <button class="filter ktoggle" type="button" id="kd-toggle" aria-pressed="false"><span class="box">[ ]</span>lock-in page</button>
+              </div>
+              <figcaption>// drawn mock · sample data</figcaption>
+            </figure>
+          </div>
+          <!-- exhibit: stream-deck -->
+          <div class="exhibit reveal" id="stream-deck">
+            <div class="ex-text">
+              <div class="proj-top"><span class="proj-folder">~/lifeos/stream-deck</span></div>
+              <span class="status">status: <b>in daily use</b></span>
+              <h4>Stream Deck + Voice Assistant <a class="anchor" href="#stream-deck" aria-label="Link to Stream Deck + Voice Assistant">#</a></h4>
+              <p>A Stream Deck + plugin: keys and dials for tasks, focus sessions, sound and window layouts across
+                three monitors. One key starts a spoken conversation with Claude that can read and update lifeOS,
+                with speech-to-text, turn detection and the voice all running locally, so no audio leaves the PC.</p>
+              <div class="win">→ about 330 presses logged in its first week</div>
+              <div class="tools">JavaScript · Elgato SDK · Python · faster-whisper · Silero · Kokoro</div>
+            </div>
+            <figure class="mock">
+              <div class="mock-in">
+                <svg class="mock-svg" viewBox="0 0 300 350" role="img" aria-label="Diagram of the voice loop: key press, mic, speech-to-text with faster-whisper, turn detection with Silero, then Claude, which reads and updates lifeOS, then the Kokoro voice and the speaker. Every audio stage runs on the PC; no audio leaves.">
+                  <defs><marker id="vl-a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3 L0,6 Z" fill="#ffc857"/></marker></defs>
+                  <rect x="4" y="8" width="292" height="222" rx="12" fill="rgba(139,155,176,0.05)" stroke="#dce5f0" stroke-width="1.3" stroke-dasharray="7 5"/>
+                  <text class="t" x="16" y="27">runs on the PC — no audio leaves</text>
+                  <g marker-end="url(#vl-a)"></g>
+                  <path class="sig" marker-end="url(#vl-a)" d="M79 72V83"/>
+                  <path class="sig" marker-end="url(#vl-a)" d="M79 119V130"/>
+                  <path class="sig" marker-end="url(#vl-a)" d="M79 166V177"/>
+                  <path class="sig" marker-end="url(#vl-a)" d="M79 213V249"/>
+                  <path class="sig" marker-end="url(#vl-a)" d="M224 251V215"/>
+                  <path class="sig" marker-end="url(#vl-a)" d="M224 177V121"/>
+                  <path class="sig" marker-end="url(#vl-a)" d="M164 102H148"/>
+                  <path class="ln" d="M150 287V307" marker-start="url(#vl-a)" marker-end="url(#vl-a)"/>
+                  <rect class="bx" x="16" y="38" width="128" height="34" rx="7"/><text class="t" x="80" y="53" text-anchor="middle">key press</text><text class="s" x="80" y="65" text-anchor="middle">Stream Deck +</text>
+                  <rect class="bx" x="16" y="85" width="128" height="34" rx="7"/><text class="t" x="80" y="106" text-anchor="middle">mic</text>
+                  <rect class="bx" x="16" y="132" width="128" height="34" rx="7"/><text class="t" x="80" y="147" text-anchor="middle">speech-to-text</text><text class="s" x="80" y="159" text-anchor="middle">faster-whisper</text>
+                  <rect class="bx" x="16" y="179" width="128" height="34" rx="7"/><text class="t" x="80" y="194" text-anchor="middle">turn detection</text><text class="s" x="80" y="206" text-anchor="middle">Silero</text>
+                  <rect class="bx" x="166" y="85" width="118" height="34" rx="7"/><text class="t" x="225" y="106" text-anchor="middle">speaker</text>
+                  <rect class="bx" x="166" y="179" width="118" height="34" rx="7"/><text class="t" x="225" y="194" text-anchor="middle">voice</text><text class="s" x="225" y="206" text-anchor="middle">Kokoro</text>
+                  <text class="s" x="225" y="62" text-anchor="middle">then it is</text><text class="s" x="225" y="74" text-anchor="middle">my turn again</text>
+                  <rect class="bx-hot" x="16" y="251" width="268" height="34" rx="7"/><text class="t" x="150" y="272" text-anchor="middle">Claude</text>
+                  <rect class="bx" x="84" y="309" width="132" height="34" rx="7"/><text class="t" x="150" y="330" text-anchor="middle">lifeOS</text>
+                  <text class="s" x="160" y="301">read + update</text>
+                </svg>
+              </div>
+              <figcaption>// drawn mock · sample data</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Everything else -->
+        <div class="grid-head reveal">
+          <h3>Everything else</h3>
+          <span class="gh-note">// internships, coursework, hardware, weekend builds</span>
+        </div>
+
+        <div class="filters reveal" role="group" aria-label="Filter projects by kind">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true"><span class="box">[x]</span>all</button>
+          <button class="filter" type="button" data-filter="sw" aria-pressed="false"><span class="box">[ ]</span>systems &amp; software</button>
+          <button class="filter" type="button" data-filter="hw" aria-pressed="false"><span class="box">[ ]</span>hardware &amp; embedded</button>
+          <button class="filter" type="button" data-filter="ml" aria-pressed="false"><span class="box">[ ]</span>ml &amp; ai</button>
+        </div>
+        <p class="filter-count" id="filter-count" aria-live="polite"></p>
+
+        <div class="proj-grid" id="more-grid">
+          <div class="proj reveal" id="riscv-os" data-cat="sw">
             <div class="proj-top">
               <span class="proj-folder">~/ece391/riscv-os</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><rect x="12" y="12" width="20" height="20" rx="2"/><path d="M12 18.700h20M12 25.300h20M19 12v20" /><path d="M17 12V7M22 12V7M27 12V7M17 37v-5M22 37v-5M27 37v-5M12 17H7M12 22H7M12 27H7M37 17h-5M37 22h-5M37 27h-5"/><path class="hot" d="M22.5 22h6"/></svg>
             </div>
-            <h4>RISC-V Operating System</h4>
+            <span class="status">status: <b>coursework, complete</b></span>
+            <h4>RISC-V Operating System <a class="anchor" href="#riscv-os" aria-label="Link to RISC-V Operating System">#</a></h4>
             <p>Completed a full operating system for RISC-V in C for ECE 391, including the VirtIO block device
               drivers, the virtual-memory subsystem, and fixes for filesystem concurrency bugs.</p>
             <div class="win">→ kernel code that boots, pages, and reads disk</div>
             <div class="tools">C · RISC-V · VirtIO · virtual memory · GDB</div>
           </div>
-          <div class="proj reveal">
+          <div class="proj reveal" id="solder-inspect" data-cat="ml">
             <div class="proj-top">
               <span class="proj-folder">~/jpc/solder-inspect</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><path d="M5 35h34M9 35q4-1 5.5-9 1.5-5 4.5-5t4.5 5q1.5 8 5.5 9M19 21v-9"/><circle class="hot" cx="24" cy="19" r="10"/><path class="hot" d="m31.5 26 7 6"/></svg>
             </div>
-            <h4>Solder-Defect Inspection</h4>
+            <span class="status">status: <b>shipped to production</b></span>
+            <h4>Solder-Defect Inspection <a class="anchor" href="#solder-inspect" aria-label="Link to Solder-Defect Inspection">#</a></h4>
             <p>JPC's first AI optical-inspection system: a YOLO detector trained on self-labeled images that flags
               insufficient-solder joints on cable assemblies before UV cure, while rework is still possible.</p>
             <div class="win">→ 99% mAP@0.5, adopted on the production line</div>
             <div class="tools">PyTorch · YOLO · Roboflow · OpenCV</div>
           </div>
-          <div class="proj reveal">
+          <div class="proj reveal" id="rag-search" data-cat="ml sw">
             <div class="proj-top">
               <span class="proj-folder">~/jpc/rag-search</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><path d="M26 7H10v30h13M26 7l7 7v5M26 7v7h7M15 18h12M15 23h7M15 28h5"/><circle class="hot" cx="29" cy="28" r="6"/><path class="hot" d="m33.5 32.5 5 5"/></svg>
             </div>
-            <h4>Spec-Sheet RAG Search</h4>
+            <span class="status">status: <b>shipped internally</b></span>
+            <h4>Spec-Sheet RAG Search <a class="anchor" href="#rag-search" aria-label="Link to Spec-Sheet RAG Search">#</a></h4>
             <p>Internal retrieval-augmented search over spec sheets and datasheets, running on local models so
               engineers could ask about part specs in plain English.</p>
             <div class="win">→ natural-language answers from private docs</div>
             <div class="tools">LangChain · ChromaDB · Ollama · Python</div>
           </div>
-          <div class="proj reveal">
+          <div class="proj reveal" id="ur3-arm" data-cat="sw hw">
             <div class="proj-top">
               <span class="proj-folder">~/ece470/ur3-arm</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 38h16M11 38v-5h10v5M16 30l-3-14M16 13l13-4"/><circle cx="16" cy="31" r="2.5"/><circle cx="13" cy="14" r="2.8"/><circle cx="31" cy="9" r="2.5"/><path d="M31 12v6M27 23v-5h8v5"/><rect class="hot" x="27.5" y="28" width="7" height="7"/></svg>
             </div>
-            <h4>Robotic Arm Control</h4>
+            <span class="status">status: <b>coursework, complete</b></span>
+            <h4>Robotic Arm Control <a class="anchor" href="#ur3-arm" aria-label="Link to Robotic Arm Control">#</a></h4>
             <p>Python control software for a UR3 robotic arm: forward and inverse kinematics, path planning, and
               camera-based block pick-and-place.</p>
             <div class="win">→ sees a block, plans a path, picks it up</div>
             <div class="tools">Python · kinematics · path planning · UR3</div>
           </div>
-          <div class="proj reveal">
+          <div class="proj reveal" id="fpga-filter" data-cat="hw">
             <div class="proj-top">
               <span class="proj-folder">~/fpga/sd-reader</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="15" width="12" height="12" rx="1.5"/><path d="M8.5 15v-3M13.5 15v-3M8.5 30v-3M13.5 30v-3"/><path class="hot" d="M19 21h4m-2-2 2 2-2 2"/><rect x="26" y="12" width="14" height="17" rx="1.5"/><path d="M30.5 34h5M33 29v5M26 20.500h14M33 12v17"/><path class="hot" d="m27.5 18.5 4-4.500M34.5 27l4-4.5"/></svg>
               <div class="proj-links">
                 <a href="https://github.com/Skyler-create/Urbana_Board_Micro_Sd_Card_Reader" target="_blank"
                   rel="noopener" aria-label="View source on GitHub">
@@ -883,33 +1748,123 @@
                 </a>
               </div>
             </div>
-            <h4>FPGA Image Filter Pipeline</h4>
+            <span class="status">status: <b>coursework, complete</b></span>
+            <h4>FPGA Image Filter Pipeline <a class="anchor" href="#fpga-filter" aria-label="Link to FPGA Image Filter Pipeline">#</a></h4>
             <p>ECE 385 final project, built with a partner: the FPGA reads a 320x240, 24-bit image off a micro-SD
               card and draws it pixel by pixel to a VGA display. I wrote the filters (tint, contrast,
               grayscale) and the pixel math behind them.</p>
             <div class="win">→ filters toggle and stack live from the board switches</div>
             <div class="tools">SystemVerilog · Vivado · SPI · VGA</div>
           </div>
-          <div class="proj reveal">
+          <div class="proj reveal" id="wireless-guitar" data-cat="hw">
             <div class="proj-top">
               <span class="proj-folder">~/audio/wireless-guitar</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 33h9v-6H4M13 26h5v8h-5zM18 28h9l3 2-3 2h-9M23 28v4"/><path class="hot" d="M25 21a6 6 0 0 1 6 0M22 16.5a12 12 0 0 1 12 0M19 12a18 18 0 0 1 18 0"/></svg>
             </div>
-            <h4>Wireless Guitar System</h4>
+            <span class="status">status: <b>front end validated</b></span>
+            <h4>Wireless Guitar System <a class="anchor" href="#wireless-guitar" aria-label="Link to Wireless Guitar System">#</a></h4>
             <p>The analog front end and digitization chain for a wireless guitar link: NE5534 low-noise preamp and
               an MCP3008 ADC over SPI into an ATmega328. Prototyped on breadboard, validated on an
               oscilloscope, then laid out as a schematic and PCB in KiCad.</p>
             <div class="win">→ front end validated on the bench</div>
             <div class="tools">NE5534 · MCP3008 · SPI · ATmega328 · KiCad</div>
           </div>
-          <div class="proj reveal">
+          <div class="proj reveal" id="distortion-pedal" data-cat="hw">
             <div class="proj-top">
               <span class="proj-folder">~/audio/distortion-pedal</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><rect x="11" y="6" width="22" height="32" rx="3"/><circle cx="17" cy="13" r="3"/><circle cx="27" cy="13" r="3"/><path d="M17 13v-3M27 13l2-2M11 15H6M38 15h-5"/><path class="hot" d="M15 22h2.500v-2.500h4V24h4v-2.500H29"/><circle cx="22" cy="31" r="3.5"/></svg>
             </div>
-            <h4>Analog Distortion Pedal</h4>
+            <span class="status">status: <b>built and played</b></span>
+            <h4>Analog Distortion Pedal <a class="anchor" href="#distortion-pedal" aria-label="Link to Analog Distortion Pedal">#</a></h4>
             <p>My own analog distortion pedal, start to finish: I drew the schematic, laid out the PCB,
               soldered it up, and plugged a guitar into it.</p>
             <div class="win">→ it works, and it sounds good</div>
             <div class="tools">analog design · schematic · PCB layout · soldering</div>
+          </div>
+          <div class="proj reveal" id="smart-glasses" data-cat="hw sw">
+            <div class="proj-top">
+              <span class="proj-folder">~/glasses/open-control</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="17" width="14" height="12" rx="4.5"/><rect x="25" y="17" width="14" height="12" rx="4.5"/><path d="M19 21q3-2.5 6 0M5 20l2-7M39 20l-2-7"/><circle class="hot" cx="35" cy="20.5" r="1.5"/><path class="hot" d="M19 9q3-3 6 0M16.5 6q5.5-4.5 11 0"/></svg>
+            </div>
+            <span class="status">status: <b>working on hardware</b></span>
+            <h4>Smart-Glasses Protocol, Reverse-Engineered <a class="anchor" href="#smart-glasses" aria-label="Link to Smart-Glasses Protocol, Reverse-Engineered">#</a></h4>
+            <p>I wanted to drive a pair of camera glasses from Python without the vendor app, so I recovered their
+              Bluetooth LE protocol: the frame format, the CRC-16/MODBUS check, the command set, and the chunked
+              image transfer. Then I wrote a library and CLI on top, with a written record of what is confirmed
+              on the device and what is only inferred.</p>
+            <div class="win">→ photo, video, audio and image pull over BLE; 24 protocol tests</div>
+            <div class="tools">Python · bleak · BLE GATT · protocol analysis</div>
+          </div>
+          <div class="proj reveal" id="quorum" data-cat="ml sw">
+            <div class="proj-top">
+              <span class="proj-folder">~/experiments/quorum</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><path d="M5 9h9v13H5zM17.5 9h9v13h-9zM30 9h9v13h-9z"/><path class="hot" d="m7 15 2 2 3.5-4M19.5 15l2 2 3.5-4M32 15l2 2 3.5-4"/><path d="M9.5 25v4h25v-4M22 25v9M18 34h8"/></svg>
+            </div>
+            <span class="status">status: <b>experiment running</b></span>
+            <h4>quorum — Do LLMs Agree on Anything Useful? <a class="anchor" href="#quorum" aria-label="Link to quorum">#</a></h4>
+            <p>A measurement project. Once per trading day, different LLMs see identical market data and vote
+              independently; a paper order fires only when they all agree with enough confidence, behind
+              hard-coded risk rails the models cannot override. Every vote is logged and later scored against what
+              the price actually did. The likeliest result is no edge, and the log will show it either way.</p>
+            <div class="win">→ paper trading only, every prompt and vote in SQLite</div>
+            <div class="tools">Python · SQLite · Alpaca paper API · Claude · Gemini</div>
+          </div>
+          <div class="proj reveal" id="cipher" data-cat="sw">
+            <div class="proj-top">
+              <span class="proj-folder">~/web/cipher</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><path d="M19 13.500a7 7 0 1 0 0 13.500M19 11.500v18"/><circle cx="13" cy="20" r="2"/><path class="hot" stroke-dasharray="2 3" d="M22 7v27"/><path d="M25 17.500h14v5h-3.500V27H32v-4.500h-7z"/></svg>
+            </div>
+            <span class="status">status: <b>working v1</b></span>
+            <h4>Cipher — a Daily Puzzle for Two <a class="anchor" href="#cipher" aria-label="Link to Cipher">#</a></h4>
+            <p>Each day a coded message appears, and the key is split in half between two players, so neither can
+              solve it alone. Realtime shared input, forgiving answer matching, and an archive of everything
+              solved together. Tested end to end by two automated browser players, which caught two sync bugs.</p>
+            <div class="win">→ installable PWA with realtime two-player sync</div>
+            <div class="tools">Next.js · React · Supabase Realtime · Tailwind · Playwright</div>
+          </div>
+          <div class="proj reveal" id="pocket-oracle" data-cat="hw ml">
+            <div class="proj-top">
+              <span class="proj-folder">~/embedded/pocket-oracle</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="8" width="30" height="28" rx="3"/><rect x="11" y="12" width="22" height="9" rx="1"/><path class="hot" d="m14 15 2 1.5-2 1.500M18.5 18.500h4"/><path d="M12 26h2M17 26h2M22 26h2M27 26h2M31.5 26h.5M12 31h2M17 31h9M29 31h3"/></svg>
+            </div>
+            <span class="status">status: <b>working sketch</b></span>
+            <h4>Pocket Claude Oracle <a class="anchor" href="#pocket-oracle" aria-label="Link to Pocket Claude Oracle">#</a></h4>
+            <p>A pocket-sized Claude terminal on an M5Stack Cardputer (ESP32-S3, 512 KB of RAM, no PSRAM): type a
+              question on the tiny keyboard and the answer scrolls up the screen over Wi-Fi. A LoRa and GPS cap is
+              waiting on top for off-grid messaging next.</p>
+            <div class="win">→ an LLM client that fits in 512 KB of RAM</div>
+            <div class="tools">ESP32-S3 · Arduino · M5Unified · ArduinoJson · LoRa SX1262</div>
+          </div>
+          <div class="proj reveal" id="tone-rig" data-cat="ml hw">
+            <div class="proj-top">
+              <span class="proj-folder">~/audio/tone-rig</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 20h3l2.5-8 4 17 4-21 3.5 12h2"/><circle class="hot" cx="31" cy="26" r="7"/><path class="hot" d="m31 26 3-4"/><path d="M22.5 33.500l1-1M31 15.500V14M39.5 33.500l-1-1M22 20l1.5 1M40 20l-1.5 1"/></svg>
+              <div class="proj-links">
+                <a href="https://github.com/Skyler-create/ZoomGX1_AI_Tone_Generator" target="_blank"
+                  rel="noopener" aria-label="View source on GitHub">
+                  <svg viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17 4.7 18 5 18 5c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+                </a>
+              </div>
+            </div>
+            <span class="status">status: <b>experiment</b></span>
+            <h4>Guitar-Tone Dataset Rig <a class="anchor" href="#tone-rig" aria-label="Link to Guitar-Tone Dataset Rig">#</a></h4>
+            <p>Can a model learn what a multi-effects pedal's knobs sound like? Scripts write patch files for a
+              Zoom G1X Four, play the same dry riffs through each patch and record the result through an audio
+              interface, building a labeled tone dataset; notebooks train a tone classifier on it.</p>
+            <div class="win">→ a pedal, an audio interface and a script doing the knob-twiddling</div>
+            <div class="tools">Python · sounddevice · scikit-learn · Jupyter · Zoom G1X Four</div>
+          </div>
+          <div class="proj reveal" id="pi-rover" data-cat="hw sw">
+            <div class="proj-top">
+              <span class="proj-folder">~/robots/robocar</span>
+              <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 27v-7h27l4 7zM15 20v-6h9v6"/><circle cx="13" cy="31" r="4.5"/><circle cx="31" cy="31" r="4.5"/><circle class="dot" cx="13" cy="31" r="1.3"/><circle class="dot" cx="31" cy="31" r="1.3"/><circle class="hot" cx="21" cy="17" r="1.5"/><path class="hot" d="M28 13q3-3 6 0M25.5 10q5.5-5 11 0"/></svg>
+            </div>
+            <span class="status">status: <b>weekend build</b></span>
+            <h4>Browser-Driven Pi Rover <a class="anchor" href="#pi-rover" aria-label="Link to Browser-Driven Pi Rover">#</a></h4>
+            <p>A Raspberry Pi rover you drive from a web page: motor control with safety stops and speed control,
+              an always-on camera stream, and two-way audio over WebRTC so you can talk through it.</p>
+            <div class="win">→ drive it, see through it, talk through it</div>
+            <div class="tools">Raspberry Pi · Python · Flask · WebRTC · GPIO</div>
           </div>
         </div>
       </div>
@@ -947,7 +1902,7 @@
           <div class="beyond-card reveal">
             <div class="b-icon">🎸</div>
             <h4>I build the gear I play through</h4>
-            <p>Two of the projects above exist because I play guitar and got curious about what was inside my
+            <p>Three of the projects above exist because I play guitar and got curious about what was inside my
               pedals. Now my signal chain is increasingly things I soldered myself — which means when it hums,
               it's personal.</p>
             <span class="stat">analog + digital, all in one signal chain</span>
@@ -997,7 +1952,7 @@
   <script>
     /* ---------- typed line ---------- */
     (function () {
-      var words = ["network_automation", "arcvision_ai", "embedded_systems", "applied_ml", "fpga_design", "guitar_pedals.ko"];
+      var words = ["network_automation", "arcvision_ai", "lifeos", "agent_office", "embedded_systems", "applied_ml", "fpga_design", "guitar_pedals.ko"];
       var el = document.getElementById("typed");
       if (!el) return;
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -1052,6 +2007,290 @@
         });
       }, { rootMargin: "-35% 0px -55% 0px" });
       sections.forEach(function (s) { io.observe(s); });
+    })();
+
+    /* ---------- project filter ---------- */
+    (function () {
+      var grid = document.getElementById("more-grid");
+      var btns = document.querySelectorAll(".filter[data-filter]");
+      var count = document.getElementById("filter-count");
+      if (!grid || !btns.length) return;
+      var cards = grid.querySelectorAll(".proj");
+      function apply(f) {
+        var shown = 0;
+        cards.forEach(function (c) {
+          var cats = (c.getAttribute("data-cat") || "").split(" ");
+          var show = f === "all" || cats.indexOf(f) !== -1;
+          c.hidden = !show;
+          if (show) { shown++; c.classList.add("visible"); }
+        });
+        btns.forEach(function (b) {
+          var on = b.getAttribute("data-filter") === f;
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          b.querySelector(".box").textContent = on ? "[x]" : "[ ]";
+        });
+        if (count) count.textContent = "// showing " + shown + " of " + cards.length + " builds";
+      }
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () { apply(b.getAttribute("data-filter")); });
+      });
+      if (count) count.textContent = "// showing " + cards.length + " of " + cards.length + " builds";
+
+      /* a deep link to a card the filter is hiding clears the filter first */
+      function unhide(hash) {
+        var el = hash.length > 1 && document.getElementById(hash.slice(1));
+        if (!el || !el.hidden || !grid.contains(el)) return null;
+        apply("all");
+        return el;
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest ? e.target.closest("a[href^='#']") : null;
+        if (a) unhide(a.getAttribute("href"));
+      });
+      window.addEventListener("hashchange", function () {
+        var el = unhide(location.hash);
+        if (el) el.scrollIntoView();
+      });
+    })();
+
+    /* ---------- reduced motion: hold the SVG animations still ---------- */
+    (function () {
+      if (!window.matchMedia) return;
+      var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      function sync() {
+        document.querySelectorAll("svg").forEach(function (s) {
+          if (!s.pauseAnimations || !s.querySelector("animate")) return;
+          if (mq.matches) s.pauseAnimations(); else s.unpauseAnimations();
+        });
+      }
+      sync();
+      if (mq.addEventListener) mq.addEventListener("change", sync);
+    })();
+
+    /* ---------- project index: counts come from the page itself ---------- */
+    (function () {
+      var box = document.getElementById("proj-index");
+      var line = document.getElementById("proj-counts");
+      if (!box || !line) return;
+      var deep = document.querySelectorAll("#projects .featured").length;
+      var life = document.querySelectorAll("#projects .exhibit").length;
+      var more = document.querySelectorAll("#more-grid .proj").length;
+      line.textContent = (deep + life + more) + " builds on this page · " + deep + " deep dives · " +
+        life + " lifeOS pieces · " + more + " more";
+      box.querySelectorAll("a").forEach(function (a) {
+        if (!document.getElementById(a.getAttribute("href").slice(1))) a.hidden = true;
+      });
+      if (window.matchMedia && window.matchMedia("(max-width: 640px)").matches) box.open = false;
+    })();
+
+    /* ---------- opening a project link: land on it again until late fonts have settled the layout ---------- */
+    (function () {
+      var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      if (!el || !document.getElementById("projects").contains(el) || (nav && nav.type !== "navigate")) return;
+      var moved = false;
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) {
+        window.addEventListener(t, function () { moved = true; }, { once: true, passive: true });
+      });
+      window.addEventListener("load", function () {
+        function land() { if (!moved) el.scrollIntoView({ behavior: "instant" }); }
+        land();
+        if (!("ResizeObserver" in window)) return;
+        var ro = new ResizeObserver(land);
+        ro.observe(document.body);
+        setTimeout(function () { ro.disconnect(); }, 3000);
+      });
+    })();
+
+    /* ---------- e-ink refresh flash ---------- */
+    function einkFlash(el) {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      el.classList.remove("flash");
+      void el.offsetWidth;
+      el.classList.add("flash");
+    }
+
+    /* ---------- lifeOS in miniature (sample data only) ---------- */
+    (function () {
+      var root = document.getElementById("lifeos-demo");
+      if (!root) return;
+      function $(id) { return document.getElementById(id); }
+      var SESSION = 25 * 60, EINK_DELAY = 750, VS = "\uFE0E";
+      var names = ["Finish lab report", "Call the dentist", "Refactor parser", "Water the plants"];
+      var state, tick = null, einkTimer = null, einkMinutes = null;
+      var log = $("demo-log"), first = log.querySelector("p").textContent;
+      var focusKey = root.querySelector("[data-act='focus']");
+      var kindleTasks = root.querySelectorAll(".pg-task");
+
+      function fresh() { return { done: [false, false, false, true], running: false, endsAt: 0, left: SESSION }; }
+      function doneText() {
+        return state.done.filter(function (d) { return d; }).length + " of " + names.length + " done";
+      }
+      function clock(s) {
+        var m = Math.floor(s / 60), r = s % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+      }
+      function minutes() { return Math.ceil(state.left / 60); }
+
+      function write(text) {
+        var p = document.createElement("p");
+        p.textContent = text;
+        log.appendChild(p);
+        while (log.children.length > 5) log.removeChild(log.firstElementChild);
+      }
+
+      /* the fast clients: Stream Deck and phone */
+      function renderTime() {
+        var t = clock(state.left);
+        $("d-timer").textContent = (state.running ? "▶" + VS + " focus " : "■" + VS + " idle ") + t;
+        $("p-focus").textContent = state.running ? "▶" + VS + " focus session " + t : "■" + VS + " no focus session";
+      }
+      function render() {
+        root.querySelectorAll("[data-task]").forEach(function (b) {
+          var i = +b.getAttribute("data-task"), d = state.done[i];
+          b.setAttribute("aria-pressed", d ? "true" : "false");
+          b.querySelector("[aria-hidden]").textContent = (d ? "☑" : "☐") + VS;
+          var s = b.querySelector(".k-state");
+          if (s) s.textContent = d ? "✓ done" : "task " + (i + 1);
+        });
+        $("d-count").textContent = $("p-count").textContent = doneText();
+        focusKey.classList.toggle("on", state.running);
+        focusKey.setAttribute("aria-label", state.running ? "Stop focus session" : "Start focus session");
+        focusKey.querySelector(".k-glyph").textContent = (state.running ? "■" : "▶") + VS;
+        focusKey.querySelector(".k-state").textContent = state.running ? "stop" : "start";
+        $("p-focus").classList.toggle("on", state.running);
+        renderTime();
+        refreshKindle();
+      }
+
+      /* the slow client: the Kindle draws whatever is true when its refresh lands */
+      function drawKindle() {
+        for (var i = 0; i < names.length; i++) {
+          kindleTasks[i].classList.toggle("done", state.done[i]);
+          kindleTasks[i].firstElementChild.textContent = (state.done[i] ? "☑" : "☐") + VS;
+        }
+        $("k-count").textContent = doneText();
+        $("k-left").textContent = minutes() + " min left";
+        $("k-list").hidden = state.running;
+        $("k-lock").hidden = !state.running;
+        $("k-sync").textContent = "// in sync";
+        einkFlash($("k-paper"));
+      }
+      function refreshKindle() {
+        einkMinutes = minutes();
+        $("k-sync").textContent = "// refreshing…";
+        clearTimeout(einkTimer);
+        einkTimer = setTimeout(drawKindle, EINK_DELAY);
+      }
+
+      function stopClock() { clearInterval(tick); tick = null; state.running = false; state.left = SESSION; }
+      function onTick() {
+        state.left = Math.max(0, Math.ceil((state.endsAt - Date.now()) / 1000));
+        if (state.left === 0) {
+          stopClock();
+          write("database → end_session() → ok → 3 clients notified");
+          return render();
+        }
+        renderTime();
+        if (minutes() !== einkMinutes) refreshKindle();
+      }
+
+      root.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest("button") : null;
+        if (!b) return;
+        var act = b.getAttribute("data-act");
+        if (b.hasAttribute("data-task")) {
+          var i = +b.getAttribute("data-task");
+          state.done[i] = !state.done[i];
+          write(b.getAttribute("data-from") + " → " + (state.done[i] ? "complete_task" : "reopen_task") +
+            "('" + names[i] + "') → ok → 3 clients notified");
+          render();
+        } else if (act === "focus") {
+          if (state.running) {
+            stopClock();
+            write("stream-deck → stop_session() → ok → 3 clients notified");
+          } else {
+            state.running = true;
+            state.endsAt = Date.now() + SESSION * 1000;
+            tick = setInterval(onTick, 250);
+            write("stream-deck → start_session('25 min') → ok → 3 clients notified");
+          }
+          render();
+        } else if (act === "sound" || act === "screens") {
+          write("stream-deck → " + act + "() → ok → handled on the PC, nothing to sync");
+        } else if (act === "reset") {
+          stopClock();
+          state = fresh();
+          log.textContent = "";
+          write(first);
+          render();
+        }
+      });
+      state = fresh();
+    })();
+
+    /* ---------- drawn mocks: agent office, focus cam, kindle ---------- */
+    (function () {
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+      function paused() { return document.hidden || (still && still.matches); }
+
+      /* agent office: one robot changes status every three seconds */
+      (function () {
+        var office = document.getElementById("office");
+        if (!office) return;
+        var tags = { working: "● working", needs: "! needs you", done: "✓ done", error: "× error", idle: "– idle" };
+        /* loops back to the drawn state, and someone always needs me */
+        var script = [[3, "needs"], [1, "working"], [5, "working"], [4, "working"], [2, "idle"], [0, "needs"], [3, "done"],
+          [5, "error"], [1, "needs"], [0, "working"], [3, "working"], [2, "working"], [5, "idle"], [4, "error"], [2, "done"]];
+        var bots = office.querySelectorAll(".bot"), n = 0;
+        setInterval(function () {
+          if (paused()) return;
+          var step = script[n++ % script.length], b = bots[step[0]], s = step[1];
+          b.setAttribute("data-s", s);
+          b.querySelector(".bot-tag").textContent = tags[s];
+          b.querySelector(".lid").textContent = tags[s].charAt(0);
+        }, 3000);
+      })();
+
+      /* focus cam: the playhead sweeps a sample session */
+      (function () {
+        var bar = document.getElementById("cam-bar");
+        if (!bar) return;
+        var cam = document.getElementById("cam"), head = document.getElementById("cam-head");
+        var sig = document.getElementById("cam-sig"), out = document.getElementById("cam-state");
+        var read = {
+          desk: ["face ✓ hands ✓ phone ✗", "at desk"], look: ["face ✗ hands ✓ phone ✗", "looking away"],
+          phone: ["face ✓ hands ✓ phone ✓", "on phone"], away: ["face ✗ hands ✗ phone ✗", "away"]
+        };
+        var segs = [].map.call(bar.children, function (i) { return [i.getAttribute("data-s"), parseFloat(i.style.width)]; });
+        var pos = 14, cur = "desk";
+        setInterval(function () {
+          if (paused()) return;
+          pos = (pos + 0.35) % 100;
+          head.style.left = pos + "%";
+          var acc = 0, s = "desk";
+          for (var i = 0; i < segs.length; i++) { acc += segs[i][1]; if (pos < acc) { s = segs[i][0]; break; } }
+          if (s === cur) return;
+          cur = s;
+          cam.setAttribute("data-s", s);
+          sig.textContent = read[s][0];
+          out.textContent = "state: " + read[s][1];
+        }, 100);
+      })();
+
+      /* kindle: picture frame or lock-in page */
+      (function () {
+        var btn = document.getElementById("kd-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          var on = btn.getAttribute("aria-pressed") !== "true";
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+          btn.querySelector(".box").textContent = on ? "[x]" : "[ ]";
+          document.getElementById("kd-pic").style.display = on ? "none" : "";
+          document.getElementById("kd-lock").hidden = !on;
+          einkFlash(document.getElementById("kd-paper"));
+        });
+      })();
     })();
 
     /* ---------- mobile nav ---------- */
