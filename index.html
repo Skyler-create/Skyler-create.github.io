@@ -839,11 +839,6 @@
     .cam { position: relative; border: 1px solid #6d7e95; border-radius: 8px; background: #0e141b; overflow: hidden; }
     .cam > span { position: absolute; top: 7px; left: 10px; font-size: 10.5px; }
     .cam svg { width: 100%; height: auto; }
-    .cam g[data-pose] { display: none; }
-    .cam[data-s="desk"] g[data-pose~="desk"], .cam[data-s="look"] g[data-pose~="look"],
-    .cam[data-s="phone"] g[data-pose~="phone"], .cam[data-s="away"] g[data-pose~="away"] { display: block; }
-    .cam-read { color: var(--text); padding: 9px 0 12px; font-size: 12px; }
-    .cam-read b { font-weight: 600; white-space: nowrap; }
     .tl { position: relative; padding-top: 12px; }
     .tl-bar { display: flex; height: 26px; border: 1px solid #8b9bb0; border-radius: 4px; overflow: hidden; }
     .tl-bar i { display: block; border-right: 1px solid #8b9bb0; }
@@ -894,11 +889,21 @@
       .dblog-lines { min-height: 100px; font-size: 12px; line-height: 1.7; }
       .exhibit { padding: 22px 16px 16px; }
       .mock-in { padding: 13px 11px; }
-      .cam-read { min-height: 57px; }
       .office { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .idx-row { grid-template-columns: 1fr; gap: 4px; }
     }
-    @media (min-width: 641px) and (max-width: 820px) { nav.links { gap: 15px; } }
+    .logo, nav.links > * { white-space: nowrap; }
+    @media (min-width: 641px) and (max-width: 920px) { nav.links { gap: 15px; } }
+    @media (min-width: 641px) and (max-width: 860px) {
+      .navbar { padding: 0 20px; }
+      nav.links { gap: 12px; }
+      nav.links a .idx { display: none; }
+    }
+    @media (min-width: 641px) and (max-width: 700px) {
+      nav.links { gap: 8px; }
+      nav.links a, .term-btn { font-size: 12.5px; }
+      .logo .cursor-block { display: none; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .paper.flash, .mock-svg .sig, .typeline .caret, .logo .cursor-block { animation: none; }
       .bot .body, .key, .proj, .exhibit { transition: none; }
@@ -906,6 +911,185 @@
       .progress { display: none; }
       .stat-tile, .stat-tile .go, .pillar, .btn, nav.links, nav.links.open { transition: none; }
       .stat-tile:hover, .stat-tile:hover .go, .pillar:hover, .btn:hover { transform: none; }
+    }
+
+    /* ---------- Labs: shared pieces (assets/labs/*.js rely on these) ---------- */
+    .lab-btn {
+      font-family: var(--mono); font-size: 13px; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--line2); border-radius: 8px;
+      padding: 9px 14px; min-height: 40px; cursor: pointer;
+      transition: color .15s, border-color .15s, background .15s;
+    }
+    .lab-btn:hover { color: var(--text); border-color: var(--muted); }
+    .lab-btn[aria-pressed="true"] { color: var(--text); font-weight: 600; background: var(--surface2); border-color: var(--text); }
+    .lab-btn:disabled { opacity: .5; cursor: not-allowed; }
+    .lab-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .lab-readout {
+      font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--text);
+      background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+      padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .lab-cap { font-family: var(--mono); font-size: 12px; color: var(--faint-text); }
+    .lab-label { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    /* flagship stages, inline under the two featured columns */
+    .lab-panel { grid-column: 1 / -1; min-width: 0; position: relative; z-index: 1; border-top: 1px solid var(--line2); padding-top: 22px; }
+    .lab-panel[hidden] { display: none; }
+    .lab-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; }
+    .lab-head h4 { font-family: var(--disp); font-size: 18px; font-weight: 600; line-height: 1.35; }
+    .lab-toggle { flex: none; }
+    .lab-panel .lab-stage { margin-top: 18px; min-height: 320px; min-width: 0; }
+    /* room kept for the demo, so the page does not grow when it mounts */
+    @media (min-width: 941px) { #stage-twin { min-height: 800px; } #stage-arcvision { min-height: 640px; } }
+    .try-btn { align-self: flex-start; margin-top: 16px; color: var(--text); }
+    .play-mark { color: var(--text); }
+
+    /* dialogs: one for the small labs, one for the terminal */
+    dialog:not([open]) { display: none; }
+    .lab-dialog, .term {
+      margin: auto; padding: 0; max-width: none; overflow: hidden; color: var(--text);
+      background: var(--bg2); border: 1px solid var(--line2); border-radius: 16px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    }
+    .lab-dialog { width: min(960px, 94vw); max-height: 92vh; }
+    .lab-dialog::backdrop, .term::backdrop { background: rgba(4, 7, 10, 0.78); }
+    .dlg-in { display: flex; flex-direction: column; max-height: calc(92vh - 2px); }
+    .dlg-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 18px;
+      padding: 20px 24px 16px; border-bottom: 1px solid var(--line2);
+    }
+    .dlg-head h2 { font-family: var(--disp); font-size: 21px; font-weight: 600; line-height: 1.3; }
+    .dlg-head p { font-size: 14.5px; line-height: 1.55; color: var(--muted); margin-top: 4px; max-width: 70ch; }
+    .dlg-head .lab-btn { flex: none; }
+    .dlg-body { padding: 20px 24px 24px; overflow: auto; overscroll-behavior: contain; min-height: 0; }
+    .lab-inline { grid-column: 1 / -1; background: var(--bg2); border: 1px solid var(--line2); border-radius: 16px; min-width: 0; }
+    .lab-inline .dlg-in { max-height: none; }
+
+    /* ---------- Terminal ---------- */
+    .term-btn {
+      font-family: var(--mono); font-size: 13.5px; font-weight: 600; line-height: 1.65; color: var(--muted);
+      background: none; border: 1px solid var(--line2); border-radius: 8px; padding: 7px 11px; cursor: pointer;
+      transition: color .15s, border-color .15s;
+    }
+    .term-btn:hover { color: var(--text); border-color: var(--muted); }
+    .term-btn .wide { display: none; }
+    .term-hint {
+      position: absolute; left: 28px; bottom: 8px; padding: 6px 0; min-height: 36px;
+      font-family: var(--mono); font-size: 12.5px; color: var(--faint-text); background: none; border: 0; cursor: pointer;
+    }
+    .term-hint:hover { color: var(--text); }
+    .term-hint kbd {
+      font-family: inherit; color: var(--text); border: 1px solid var(--line2); border-bottom-width: 2px;
+      border-radius: 4px; padding: 1px 7px; background: var(--surface);
+    }
+    .term-hint .touch { display: none; }
+    .term { width: min(780px, 94vw); background: #0a0e13; border-radius: 12px; }
+    .term-in { display: flex; flex-direction: column; height: min(520px, 78vh); font-family: var(--mono); font-size: 13px; line-height: 1.7; }
+    .term-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 7px 8px 7px 16px; background: var(--surface2); border-bottom: 1px solid var(--line2);
+    }
+    .term-bar h2 { font: inherit; font-weight: 600; color: var(--text); }
+    .term-bar .lab-btn { font-size: 12.5px; padding: 6px 12px; min-height: 36px; }
+    .term-out { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 14px 16px 6px; color: var(--muted); }
+    .term-out p { overflow-wrap: anywhere; white-space: pre-wrap; }
+    .term-out .t-cmd { color: var(--text); margin-top: 8px; }
+    .term-out .t-cmd:first-child { margin-top: 0; }
+    .term-out .t-cmd span, .term-form label { color: var(--accent); }
+    .term-out b { color: var(--text); font-weight: 600; }
+    .term-out a { text-decoration: underline; text-underline-offset: 3px; }
+    .term-out .t-row { display: grid; grid-template-columns: 21ch minmax(0, 1fr); gap: 0 12px; }
+    .t-mark { display: inline-block; width: 2.4ch; }
+    .term-form { display: flex; align-items: center; gap: 9px; padding: 10px 16px 12px; border-top: 1px solid var(--line); }
+    .term-form label { flex: none; }
+    .term-form input {
+      flex: 1; min-width: 0; font: inherit; color: var(--text); background: none; border: 0; outline: 0;
+      padding: 5px 0; caret-color: var(--amber);
+    }
+    .term-form:focus-within { box-shadow: inset 0 0 0 2px var(--faint); }
+
+    @media (hover: none), (max-width: 640px) {
+      .term-hint .keys-hint { display: none; }
+      .term-hint .touch { display: inline; }
+    }
+    @media (max-height: 800px) and (min-width: 641px) {
+      .hero-inner { padding-bottom: 40px; }
+      .term-hint { bottom: 1px; }
+    }
+    @media (max-width: 640px) {
+      .lab-panel { margin: 0 -22px; }
+      .lab-head { padding: 0 22px; flex-wrap: wrap; }
+      .dlg-head { padding: 16px 14px 14px; gap: 12px; }
+      .dlg-body { padding: 14px 14px 18px; }
+      .term-btn .wide { display: inline; }
+      .term { margin-top: 5vh; }
+      .term-in { height: min(460px, 64vh); font-size: 12.5px; }
+      .term-form input { font-size: 16px; } /* 16px stops iOS zooming in */
+      .term-out .t-row { grid-template-columns: 18ch minmax(0, 1fr); }
+    }
+
+    /* ---------- Agent Office, clickable ---------- */
+    button.bot {
+      display: block; width: 100%; background: none; border: 1px solid transparent; border-radius: 10px;
+      padding: 4px 2px 8px; color: inherit; cursor: pointer; line-height: inherit; font-size: inherit;
+    }
+    button.bot:hover { border-color: #6d7e95; }
+    .bot .bot-name { display: block; }
+    .bot[data-s="working"] .body { animation: typing .7s ease-in-out infinite; }
+    .bot[data-s="working"] .lid { animation: blink 1.4s steps(1) infinite; }
+    @keyframes typing { 50% { transform: translateY(2.5px); } }
+    .office-feed { border-top: 1px solid var(--line2); padding: 10px 14px 12px; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+    .feed-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+    .feed-head b { color: var(--text); font-weight: 600; }
+    .feed-lines { min-height: 114px; }
+    .feed-lines p { display: grid; grid-template-columns: 10ch 9ch minmax(0, 1fr); gap: 0 10px; margin-top: 3px; }
+    .feed-lines p:last-child, .feed-lines p span:first-child { color: var(--text); }
+
+    /* ---------- Focus Cam simulator ---------- */
+    @media (min-width: 941px) { #focus-cam { grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); } }
+    .cam > .cam-clock { left: auto; right: 10px; color: var(--text); }
+    .cam g[data-pose] { display: none; }
+    .cam[data-a="desk"] g[data-pose~="desk"], .cam[data-a="look"] g[data-pose~="look"],
+    .cam[data-a="hand"] g[data-pose~="hand"], .cam[data-a="pdesk"] g[data-pose~="pdesk"],
+    .cam[data-a="lap"] g[data-pose~="lap"], .cam[data-a="away"] g[data-pose~="away"],
+    .cam[data-a="dark"] g[data-pose~="dark"], .cam[data-off] g[data-pose~="off"] { display: block; }
+    .cam .fig, .cam .hd, .cam .fc { transition: transform .35s ease, opacity .35s ease; }
+    .cam[data-a="look"] .hd { transform: translateX(-9px); }
+    .cam[data-a="look"] .fc { transform: translateX(-12px); }
+    .cam[data-a="lap"] .hd { transform: translateY(13px); }
+    .cam[data-a="lap"] .fc { transform: translateY(9px); }
+    .cam[data-a="away"] .fig { transform: translateX(-70px); opacity: 0; }
+    .cam svg text { font-family: var(--mono); font-size: 13px; fill: var(--text); stroke: none; }
+    .cam-raw { font-size: 11.5px; color: var(--text); padding: 9px 0 0; white-space: pre-wrap; min-height: 27px; }
+    .cam-now { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 14px; padding: 6px 0 8px; }
+    .cam-now b { font-family: var(--disp); font-size: 22px; font-weight: 700; line-height: 1.35; color: var(--text); white-space: nowrap; }
+    .cam-now b span { display: inline-block; min-width: 1.15em; }
+    .cam-now .tally b { font: inherit; font-weight: 600; }
+    .count-bar { height: 9px; border: 1px solid #8b9bb0; border-radius: 3px; overflow: hidden; margin-top: 4px; }
+    .count-bar i { display: block; height: 100%; width: 0; background: var(--text); }
+    .cam-rule { color: var(--text); border-left: 3px solid var(--muted); padding: 1px 0 1px 10px; margin: 11px 0 12px; min-height: 53px; }
+    .cam-rule span { display: block; color: var(--muted); }
+    .cam-ctl { margin: 0 0 14px; }
+    .cam-ctl .lab-row { gap: 6px; margin-top: 6px; }
+    .cam-ctl .lab-btn { font-size: 12px; padding: 8px 10px; }
+    .cam-ctl .lab-row + .lab-row { border-top: 1px dashed var(--line2); padding-top: 9px; margin-top: 9px; }
+    .pat-off { background:
+      repeating-linear-gradient(45deg, #8b9bb0 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(-45deg, #8b9bb0 0 1px, transparent 1px 5px); }
+
+    @media (max-width: 640px) {
+      .feed-lines p { grid-template-columns: 10ch minmax(0, 1fr); }
+      .feed-lines p span:last-child { grid-column: 1 / -1; }
+      .feed-lines { min-height: 132px; }
+      .cam-raw { min-height: 44px; }
+      .cam-rule { min-height: 71px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bot[data-s="working"] .body, .bot[data-s="working"] .lid { animation: none; }
+      .cam .fig, .cam .hd, .cam .fc, .lab-btn, .term-btn { transition: none; }
+    }
+    @media print {
+      .lab-panel, .try-btn, .term-btn, .term-hint, dialog, .cam-ctl, .cam-rule, .cam-count, .cam-clock, .office-feed { display: none !important; }
     }
 
     /* ---------- Print ---------- */
@@ -957,6 +1141,7 @@
         <a href="#projects"><span class="idx">03.</span>projects</a>
         <a href="#beyond"><span class="idx">04.</span>beyond</a>
         <a href="#contact"><span class="idx">05.</span>contact</a>
+        <button class="term-btn" type="button" aria-label="Open terminal" hidden>&gt;_<span class="wide"> terminal</span></button>
         <a class="resume-btn" href="/assets/resume/Skyler_Lang_Resume.pdf" target="_blank" rel="noopener">resume.pdf</a>
       </nav>
     </div>
@@ -1026,6 +1211,7 @@
             <span class="lab">on this page</span>
           </a>
         </div>
+        <button class="term-hint" type="button" hidden><span class="keys-hint">psst — press <kbd>`</kbd> for a terminal</span><span class="touch">tap &gt;_ for a terminal</span></button>
       </div>
       <a class="scroll-cue" href="#about">↓ scroll</a>
     </section>
@@ -1407,6 +1593,13 @@
               </defs>
             </svg>
           </div>
+          <div class="lab-panel" hidden>
+            <div class="lab-head">
+              <h4>Break it: cut a cable, then see which check catches it</h4>
+              <button class="lab-btn lab-toggle" type="button" aria-expanded="true" aria-controls="stage-twin">[-] hide</button>
+            </div>
+            <div class="lab-stage" id="stage-twin" data-lab="twin"></div>
+          </div>
         </div>
 
         <!-- Featured 2: ArcVision AI -->
@@ -1460,6 +1653,13 @@
               <text x="36" y="64" fill="#8b9bb0" font-size="12">MISSES  3 ✗</text>
               <text x="240" y="30" fill="#8291a6" font-size="10.5" text-anchor="middle">one camera · no sensors</text>
             </svg>
+          </div>
+          <div class="lab-panel" hidden>
+            <div class="lab-head">
+              <h4>Play: take a few shots and watch the tracker call them</h4>
+              <button class="lab-btn lab-toggle" type="button" aria-expanded="true" aria-controls="stage-arcvision">[-] hide</button>
+            </div>
+            <div class="lab-stage" id="stage-arcvision" data-lab="arcvision"></div>
           </div>
         </div>
 
@@ -1637,7 +1837,7 @@
             </div>
             <figure class="mock">
               <div class="office" id="office">
-              <div class="bot" data-s="working">
+              <button type="button" class="bot" data-s="working">
                 <svg viewBox="0 0 120 112" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
                   <path d="M60 46 116 77 60 108 4 77Z" fill="#121924" stroke="#2a3648"/>
                   <g class="body" stroke="#8b9bb0">
@@ -1656,10 +1856,10 @@
                   <path d="M41 84h38" stroke="#8b9bb0" stroke-width="2.4"/>
                   <text class="lid" x="60" y="77.5" fill="#dce5f0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">●</text>
                 </svg>
-                <div class="bot-name">builder</div>
+                <span class="bot-name">builder</span>
                 <span class="bot-tag">● working</span>
-              </div>
-              <div class="bot" data-s="needs">
+              </button>
+              <button type="button" class="bot" data-s="needs">
                 <svg viewBox="0 0 120 112" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
                   <path d="M60 46 116 77 60 108 4 77Z" fill="#121924" stroke="#2a3648"/>
                   <g class="body" stroke="#8b9bb0">
@@ -1678,10 +1878,10 @@
                   <path d="M41 84h38" stroke="#8b9bb0" stroke-width="2.4"/>
                   <text class="lid" x="60" y="77.5" fill="#dce5f0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">!</text>
                 </svg>
-                <div class="bot-name">researcher</div>
+                <span class="bot-name">researcher</span>
                 <span class="bot-tag">! needs you</span>
-              </div>
-              <div class="bot" data-s="done">
+              </button>
+              <button type="button" class="bot" data-s="done">
                 <svg viewBox="0 0 120 112" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
                   <path d="M60 46 116 77 60 108 4 77Z" fill="#121924" stroke="#2a3648"/>
                   <g class="body" stroke="#8b9bb0">
@@ -1700,10 +1900,10 @@
                   <path d="M41 84h38" stroke="#8b9bb0" stroke-width="2.4"/>
                   <text class="lid" x="60" y="77.5" fill="#dce5f0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">✓</text>
                 </svg>
-                <div class="bot-name">planner</div>
+                <span class="bot-name">planner</span>
                 <span class="bot-tag">✓ done</span>
-              </div>
-              <div class="bot" data-s="working">
+              </button>
+              <button type="button" class="bot" data-s="working">
                 <svg viewBox="0 0 120 112" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
                   <path d="M60 46 116 77 60 108 4 77Z" fill="#121924" stroke="#2a3648"/>
                   <g class="body" stroke="#8b9bb0">
@@ -1722,10 +1922,10 @@
                   <path d="M41 84h38" stroke="#8b9bb0" stroke-width="2.4"/>
                   <text class="lid" x="60" y="77.5" fill="#dce5f0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">●</text>
                 </svg>
-                <div class="bot-name">reviewer</div>
+                <span class="bot-name">reviewer</span>
                 <span class="bot-tag">● working</span>
-              </div>
-              <div class="bot" data-s="error">
+              </button>
+              <button type="button" class="bot" data-s="error">
                 <svg viewBox="0 0 120 112" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
                   <path d="M60 46 116 77 60 108 4 77Z" fill="#121924" stroke="#2a3648"/>
                   <g class="body" stroke="#8b9bb0">
@@ -1744,10 +1944,10 @@
                   <path d="M41 84h38" stroke="#8b9bb0" stroke-width="2.4"/>
                   <text class="lid" x="60" y="77.5" fill="#dce5f0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">×</text>
                 </svg>
-                <div class="bot-name">inbox</div>
+                <span class="bot-name">inbox</span>
                 <span class="bot-tag">× error</span>
-              </div>
-              <div class="bot" data-s="idle">
+              </button>
+              <button type="button" class="bot" data-s="idle">
                 <svg viewBox="0 0 120 112" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
                   <path d="M60 46 116 77 60 108 4 77Z" fill="#121924" stroke="#2a3648"/>
                   <g class="body" stroke="#8b9bb0">
@@ -1766,11 +1966,15 @@
                   <path d="M41 84h38" stroke="#8b9bb0" stroke-width="2.4"/>
                   <text class="lid" x="60" y="77.5" fill="#dce5f0" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">–</text>
                 </svg>
-                <div class="bot-name">scribe</div>
+                <span class="bot-name">scribe</span>
                 <span class="bot-tag">– idle</span>
+              </button>
               </div>
+              <div class="office-feed">
+                <div class="feed-head"><span>// status feed</span><b>waiting on you: <span id="office-wait">1</span></b></div>
+                <div class="feed-lines" id="office-feed" role="log" aria-live="off" aria-label="Agent status feed"></div>
               </div>
-              <figcaption>// drawn mock · sample data</figcaption>
+              <figcaption>// drawn mock · sample data · click a robot</figcaption>
             </figure>
           </div>
           <!-- exhibit: focus-cam -->
@@ -1787,31 +1991,55 @@
               <div class="tools">Raspberry Pi 5 · IMX708 camera · MediaPipe · Python · edge functions</div>
             </div>
             <figure class="mock">
-              <div class="mock-in">
-                <div class="cam" id="cam" data-s="desk">
-                  <span>camera view, on the Pi</span>
-                  <svg viewBox="0 0 400 190" fill="none" stroke="#8b9bb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <div class="mock-in" id="cam-sim">
+                <div class="cam" id="cam" data-a="desk">
+                  <span>camera view, on the Pi</span><span class="cam-clock">demo clock ×5</span>
+                  <svg viewBox="0 -14 400 204" fill="none" stroke="#8b9bb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M30 160h340M60 160v30M340 160v30" stroke="#6d7e95"/>
                     <path d="M282 160v-10M262 150h40M250 92h64v50h-64z" stroke="#6d7e95"/>
-                    <g data-pose="away"><path d="M168 160v-52q0-14 14-14h36q14 0 14 14v52" stroke-dasharray="5 5" stroke="#6d7e95"/></g>
-                    <g data-pose="desk look phone"><path d="M200 92v16M156 160q2-46 44-52 42 6 44 52"/></g>
-                    <g data-pose="desk look"><path d="M158 146q-12 6-14 13M242 146q12 6 14 13"/></g>
-                    <g data-pose="desk phone"><circle cx="200" cy="66" r="26"/></g>
-                    <g data-pose="look"><circle cx="200" cy="66" r="26"/><path d="M174 64l-9 6 9 4"/></g>
-                    <g data-pose="phone"><path d="M242 146q6-20-6-38M158 146q-12 6-14 13"/><rect x="226" y="74" width="19" height="33" rx="3" transform="rotate(-12 235 90)" stroke="#dce5f0"/><rect x="214" y="62" width="44" height="56" stroke="#dce5f0" stroke-width="1.3" stroke-dasharray="4 3"/></g>
-                    <g data-pose="desk phone" fill="#57e6a9" stroke="none"><circle cx="190" cy="61" r="2.3"/><circle cx="210" cy="61" r="2.3"/><circle cx="200" cy="70" r="2.3"/><circle cx="192" cy="79" r="2.3"/><circle cx="208" cy="79" r="2.3"/><circle cx="200" cy="82" r="2.3"/></g>
-                    <g data-pose="look" fill="#57e6a9" stroke="none"><circle cx="180" cy="61" r="2.3"/><circle cx="172" cy="70" r="2.3"/><circle cx="181" cy="79" r="2.3"/></g>
-                    <g data-pose="desk look" fill="#57e6a9" stroke="none"><circle cx="144" cy="157" r="2.3"/><circle cx="138" cy="151" r="2.3"/><circle cx="150" cy="150" r="2.3"/><circle cx="256" cy="157" r="2.3"/><circle cx="262" cy="151" r="2.3"/><circle cx="250" cy="150" r="2.3"/></g>
-                    <g data-pose="phone" fill="#57e6a9" stroke="none"><circle cx="144" cy="157" r="2.3"/><circle cx="138" cy="151" r="2.3"/><circle cx="150" cy="150" r="2.3"/><circle cx="236" cy="108" r="2.3"/><circle cx="229" cy="103" r="2.3"/><circle cx="243" cy="102" r="2.3"/></g>
-                    <g data-pose="desk phone"><path d="M166 32h12M166 32v12M234 32h-12M234 32v12M166 100v-12M166 100h12M234 100v-12M234 100h-12" stroke="#dce5f0" stroke-width="1.3"/></g>
+                    <g data-pose="away"><path d="M168 160v-52q0-14 14-14h36q14 0 14 14v52" stroke-dasharray="5 5" stroke="#6d7e95"/><text x="200" y="134" text-anchor="middle">nobody</text></g>
+                    <g class="fig">
+                      <path d="M200 92v16M156 160q2-46 44-52 42 6 44 52"/>
+                      <g data-pose="desk look pdesk"><path d="M158 146q-12 6-14 13M242 146q12 6 14 13"/><path d="M144 157h.01M138 151h.01M150 150h.01M256 157h.01M262 151h.01M250 150h.01" stroke="#57e6a9" stroke-width="4.6"/></g>
+                      <g data-pose="lap"><path d="M160 138q-3 14 6 22M240 138q3 14-6 22"/></g>
+                      <g data-pose="hand"><path d="M242 146q6-20-6-38M158 146q-12 6-14 13"/><rect x="226" y="74" width="19" height="33" rx="3" transform="rotate(-12 235 90)" stroke="#dce5f0" fill="#0e141b"/><rect x="214" y="62" width="44" height="56" stroke="#dce5f0" stroke-width="1.3" stroke-dasharray="4 3"/><path d="M144 157h.01M138 151h.01M150 150h.01M236 108h.01M229 103h.01M243 102h.01" stroke="#57e6a9" stroke-width="4.6"/><text x="240" y="54">phone + hand</text></g>
+                      <g class="hd">
+                        <circle cx="200" cy="66" r="26" fill="#0e141b"/>
+                        <g data-pose="look"><path d="M174 62l-9 7 10 3"/></g>
+                        <g class="fc" fill="#57e6a9" stroke="none"><circle cx="192" cy="61" r="2.3"/><circle cx="208" cy="61" r="2.3"/><circle cx="200" cy="69" r="2.3"/><circle cx="194" cy="77" r="2.3"/><circle cx="206" cy="77" r="2.3"/><circle cx="200" cy="80" r="2.3"/></g>
+                        <path d="M166 32h12M166 32v12M234 32h-12M234 32v12M166 100v-12M166 100h12M234 100v-12M234 100h-12" stroke="#dce5f0" stroke-width="1.3"/>
+                      </g>
+                    </g>
+                    <g data-pose="pdesk"><rect x="82" y="152" width="34" height="7" rx="2.5" stroke="#dce5f0" fill="#0e141b"/><rect x="75" y="143" width="48" height="23" stroke="#dce5f0" stroke-width="1.3" stroke-dasharray="4 3"/><text x="99" y="135" text-anchor="middle">phone</text></g>
+                    <g data-pose="dark"><path d="M0-14h400v204H0z" fill="#020304" stroke="none"/><text x="200" y="100" text-anchor="middle">lens covered</text></g>
+                    <g data-pose="off"><path d="M0-14h400v204H0z" fill="#0b0f14" stroke="none"/><path d="m186 60 28 28m0-28-28 28"/><text x="200" y="118" text-anchor="middle">no signal: unplugged</text></g>
                   </svg>
                 </div>
-                <div class="cam-read"><span id="cam-sig">face ✓ hands ✓ phone ✗</span> → <b id="cam-state">state: at desk</b></div>
+                <div class="cam-raw" id="cam-sig">person ✓  face ✓  hands 2  phone ✗  luma 118</div>
+                <div class="cam-now"><b id="cam-state"><span aria-hidden="true">●</span>AT DESK</b><span class="tally">focused <b id="cam-focus">00:00</b> · strikes <b id="cam-strikes">0</b></span></div>
+                <div class="cam-count"><span id="cam-count">no countdown running</span><div class="count-bar" aria-hidden="true"><i id="cam-fill"></i></div></div>
+                <div class="cam-rule"><span>rule that fired:</span><div id="cam-rule" aria-live="polite">the last 2 s of frames agree → AT DESK</div></div>
+                <div class="cam-ctl" id="cam-ctl" hidden>
+                  <span class="lab-label" id="cam-ask">try to fool it: what does the person do?</span>
+                  <div class="lab-row" role="group" aria-labelledby="cam-ask">
+                    <button class="lab-btn" type="button" data-a="desk" aria-pressed="true">work at the desk</button>
+                    <button class="lab-btn" type="button" data-a="look" aria-pressed="false">glance away</button>
+                    <button class="lab-btn" type="button" data-a="hand" aria-pressed="false">phone in hand</button>
+                    <button class="lab-btn" type="button" data-a="pdesk" aria-pressed="false">phone on the desk</button>
+                    <button class="lab-btn" type="button" data-a="lap" aria-pressed="false">phone in lap</button>
+                    <button class="lab-btn" type="button" data-a="away" aria-pressed="false">walk away</button>
+                    <button class="lab-btn" type="button" data-a="dark" aria-pressed="false">cover the lens</button>
+                  </div>
+                  <div class="lab-row">
+                    <button class="lab-btn" type="button" id="cam-plug" aria-pressed="false"><span class="box">[ ]</span> unplug the Pi</button>
+                    <button class="lab-btn" type="button" id="cam-reset">↺&#xFE0E; reset</button>
+                  </div>
+                </div>
                 <div class="tl">
-                  <div class="tl-bar" id="cam-bar"><i class="pat-desk" data-s="desk" style="width:26%"></i><i class="pat-look" data-s="look" style="width:7%"></i><i class="pat-desk" data-s="desk" style="width:20%"></i><i class="pat-phone" data-s="phone" style="width:11%"></i><i class="pat-desk" data-s="desk" style="width:14%"></i><i class="pat-away" data-s="away" style="width:12%"></i><i class="pat-desk" data-s="desk" style="width:10%"></i></div>
+                  <div class="tl-bar" id="cam-bar"><i class="pat-desk" style="width:26%"></i><i class="pat-look" style="width:7%"></i><i class="pat-desk" style="width:20%"></i><i class="pat-phone" style="width:11%"></i><i class="pat-desk" style="width:14%"></i><i class="pat-away" style="width:12%"></i><i class="pat-desk" style="width:10%"></i></div>
                   <div class="tl-head" id="cam-head" style="left:14%"></div>
                 </div>
-                <div class="tl-key"><span><i class="pat-desk"></i>at desk</span><span><i class="pat-look"></i>looking away</span><span><i class="pat-phone"></i>on phone</span><span><i class="pat-away"></i>away</span></div>
+                <div class="tl-key"><span><i class="pat-desk"></i>at desk</span><span><i class="pat-look"></i>looking away</span><span><i class="pat-phone"></i>on phone</span><span><i class="pat-away"></i>away</span><span><i class="pat-off"></i>offline</span></div>
                 <div class="pi-out"><span class="nb">Pi</span><span class="wire">only {state, confidence} leaves the Pi — never a frame</span><span class="nb">lifeOS</span></div>
               </div>
               <figcaption>// drawn mock · sample data</figcaption>
@@ -1918,6 +2146,7 @@
           <button class="filter" type="button" data-filter="sw" aria-pressed="false"><span class="box">[ ]</span>systems &amp; software</button>
           <button class="filter" type="button" data-filter="hw" aria-pressed="false"><span class="box">[ ]</span>hardware &amp; embedded</button>
           <button class="filter" type="button" data-filter="ml" aria-pressed="false"><span class="box">[ ]</span>ml &amp; ai</button>
+          <button class="filter" type="button" data-filter="play" aria-pressed="false" hidden><span class="box">[ ]</span>playable</button>
         </div>
         <p class="filter-count" id="filter-count" aria-live="polite"></p>
 
@@ -1969,6 +2198,7 @@
               camera-based block pick-and-place.</p>
             <div class="win">→ sees a block, plans a path, picks it up</div>
             <div class="tools">Python · kinematics · path planning · UR3</div>
+            <button class="try-btn lab-btn" type="button" data-lab="arm" aria-haspopup="dialog" hidden>▶&#xFE0E; move the arm</button>
           </div>
           <div class="proj reveal" id="fpga-filter" data-cat="hw">
             <div class="proj-top">
@@ -1988,6 +2218,7 @@
               grayscale) and the pixel math behind them.</p>
             <div class="win">→ filters toggle and stack live from the board switches</div>
             <div class="tools">SystemVerilog · Vivado · SPI · VGA</div>
+            <button class="try-btn lab-btn" type="button" data-lab="fpga" aria-haspopup="dialog" hidden>▶&#xFE0E; flip the switches</button>
           </div>
           <div class="proj reveal" id="wireless-guitar" data-cat="hw">
             <div class="proj-top">
@@ -2013,6 +2244,7 @@
               soldered it up, and plugged a guitar into it.</p>
             <div class="win">→ it works, and it sounds good</div>
             <div class="tools">analog design · schematic · PCB layout · soldering</div>
+            <button class="try-btn lab-btn" type="button" data-lab="pedal" aria-haspopup="dialog" hidden>▶&#xFE0E; turn the gain up</button>
           </div>
           <div class="proj reveal" id="smart-glasses" data-cat="hw sw">
             <div class="proj-top">
@@ -2027,6 +2259,7 @@
               on the device and what is only inferred.</p>
             <div class="win">→ photo, video, audio and image pull over BLE; 24 protocol tests</div>
             <div class="tools">Python · bleak · BLE GATT · protocol analysis</div>
+            <button class="try-btn lab-btn" type="button" data-lab="glasses" aria-haspopup="dialog" hidden>▶&#xFE0E; build a frame</button>
           </div>
           <div class="proj reveal" id="quorum" data-cat="ml sw">
             <div class="proj-top">
@@ -2041,6 +2274,7 @@
               the price actually did. The likeliest result is no edge, and the log will show it either way.</p>
             <div class="win">→ paper trading only, every prompt and vote in SQLite</div>
             <div class="tools">Python · SQLite · Alpaca paper API · Claude · Gemini</div>
+            <button class="try-btn lab-btn" type="button" data-lab="quorum" aria-haspopup="dialog" hidden>▶&#xFE0E; run a vote</button>
           </div>
           <div class="proj reveal" id="cipher" data-cat="sw">
             <div class="proj-top">
@@ -2054,6 +2288,7 @@
               solved together. Tested end to end by two automated browser players, which caught two sync bugs.</p>
             <div class="win">→ installable PWA with realtime two-player sync</div>
             <div class="tools">Next.js · React · Supabase Realtime · Tailwind · Playwright</div>
+            <button class="try-btn lab-btn" type="button" data-lab="cipher" aria-haspopup="dialog" hidden>▶&#xFE0E; play a round</button>
           </div>
           <div class="proj reveal" id="pocket-oracle" data-cat="hw ml">
             <div class="proj-top">
@@ -2098,6 +2333,7 @@
               an always-on camera stream, and two-way audio over WebRTC so you can talk through it.</p>
             <div class="win">→ drive it, see through it, talk through it</div>
             <div class="tools">Raspberry Pi · Python · Flask · WebRTC · GPIO</div>
+            <button class="try-btn lab-btn" type="button" data-lab="rover" aria-haspopup="dialog" hidden>▶&#xFE0E; drive it</button>
           </div>
         </div>
       </div>
@@ -2207,6 +2443,35 @@
     </div>
   </footer>
 
+  <dialog class="lab-dialog" id="lab-dialog" aria-labelledby="lab-dlg-title" aria-describedby="lab-dlg-blurb">
+    <div class="dlg-in">
+      <div class="dlg-head">
+        <div>
+          <h2 id="lab-dlg-title">Lab</h2>
+          <p id="lab-dlg-blurb"></p>
+        </div>
+        <button class="lab-btn dlg-close" type="button">[x] close</button>
+      </div>
+      <div class="dlg-body"><div class="lab-stage"></div></div>
+    </div>
+  </dialog>
+
+  <dialog class="term" id="terminal" aria-labelledby="term-title">
+    <div class="term-in">
+      <div class="term-bar">
+        <h2 id="term-title">skyler@uiuc: ~</h2>
+        <button class="lab-btn" type="button" id="term-close">[x] close</button>
+      </div>
+      <div class="term-out" id="term-out" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0"></div>
+      <form class="term-form" id="term-form">
+        <label for="term-input">skyler@uiuc:~$<span class="sr-only"> command</span></label>
+        <input id="term-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      </form>
+    </div>
+  </dialog>
+
+  <script defer src="/assets/labs/featured.js"></script>
+  <script defer src="/assets/labs/labs.js"></script>
   <script>
     /* ---------- typed line ---------- */
     (function () {
@@ -2346,6 +2611,11 @@
     /* ---------- opening a project link: land on it again until late fonts have settled the layout ---------- */
     (function () {
       var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      var lab = /^#try-([\w-]+)$/.exec(location.hash);
+      if (lab) {
+        el = document.querySelector("[data-lab='" + lab[1] + "']");
+        if (el) el = el.closest(".lab-panel, .proj");
+      }
       var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
       if (!el || !document.getElementById("projects").contains(el) || (nav && nav.type !== "navigate")) return;
       var moved = false;
@@ -2494,48 +2764,252 @@
       var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
       function paused() { return document.hidden || (still && still.matches); }
 
-      /* agent office: one robot changes status every three seconds */
+      /* true while the element is on screen; the mocks hold still when nobody is looking */
+      function watch(el) {
+        var w = { on: true };
+        if (el && "IntersectionObserver" in window) {
+          w.on = false;
+          new IntersectionObserver(function (en) { w.on = en[en.length - 1].isIntersecting; }).observe(el);
+        }
+        return w;
+      }
+
+      /* agent office: one robot changes status every three seconds, and each one is a button */
       (function () {
         var office = document.getElementById("office");
         if (!office) return;
+        var feed = document.getElementById("office-feed"), waiting = document.getElementById("office-wait");
+        var seen = watch(office);
         var tags = { working: "● working", needs: "! needs you", done: "✓ done", error: "× error", idle: "– idle" };
+        var hints = { working: "Ask how it is going", needs: "Answer it", done: "Hand it a task", error: "Hand it a task", idle: "Hand it a task" };
+        var says = {
+          builder: { working: "refactoring the parser, tests first", needs: "keep the old module name or change it?", done: "parser refactored, tests pass", error: "the sample build failed", idle: "nothing queued" },
+          researcher: { working: "comparing two sources", needs: "which of the two sources should I trust?", done: "summary written, sources listed", error: "a source page did not load", idle: "nothing queued" },
+          planner: { working: "splitting the lab report into steps", needs: "figures first or text first?", done: "lab report plan is ready", error: "two steps depend on each other", idle: "nothing queued" },
+          reviewer: { working: "reading the parser diff", needs: "one risky line: block it or note it?", done: "diff read, two small notes", error: "the diff does not apply", idle: "nothing queued" },
+          inbox: { working: "sorting the sample inbox", needs: "archive the newsletters?", done: "sample inbox sorted", error: "the sample inbox timed out", idle: "nothing queued" },
+          scribe: { working: "writing up the meeting notes", needs: "one page or two?", done: "notes filed", error: "the notes file is locked", idle: "nothing queued" }
+        };
         /* loops back to the drawn state, and someone always needs me */
         var script = [[3, "needs"], [1, "working"], [5, "working"], [4, "working"], [2, "idle"], [0, "needs"], [3, "done"],
           [5, "error"], [1, "needs"], [0, "working"], [3, "working"], [2, "working"], [5, "idle"], [4, "error"], [2, "done"]];
-        var bots = office.querySelectorAll(".bot"), n = 0;
-        setInterval(function () {
-          if (paused()) return;
-          var step = script[n++ % script.length], b = bots[step[0]], s = step[1];
+        var bots = office.querySelectorAll(".bot"), n = 0, timers = [], quietUntil = 0, handed = 0;
+
+        function nameOf(b) { return b.querySelector(".bot-name").textContent; }
+        function report(b) {
+          var s = b.getAttribute("data-s"), name = nameOf(b), p = document.createElement("p");
+          [name, s === "needs" ? "needs_you" : s, "\u201C" + says[name][s] + "\u201D"].forEach(function (t) {
+            var c = document.createElement("span");
+            c.textContent = t + " ";
+            p.appendChild(c);
+          });
+          feed.appendChild(p);
+          while (feed.children.length > 3) feed.removeChild(feed.firstElementChild);
+        }
+        function label(b) {
+          var s = b.getAttribute("data-s");
+          b.setAttribute("aria-label", nameOf(b) + ": " + tags[s].slice(2) + ". " + hints[s]);
+        }
+        function count() { waiting.textContent = office.querySelectorAll(".bot[data-s='needs']").length; }
+        function set(b, s) {
+          if (b.getAttribute("data-s") === s) return;
           b.setAttribute("data-s", s);
           b.querySelector(".bot-tag").textContent = tags[s];
           b.querySelector(".lid").textContent = tags[s].charAt(0);
+          label(b);
+          count();
+          report(b);
+        }
+
+        bots.forEach(function (b, i) {
+          label(b);
+          b.addEventListener("click", function () {
+            var was = b.getAttribute("data-s");
+            quietUntil = Date.now() + 10000;
+            /* announce what the visitor caused, not the idle loop */
+            feed.setAttribute("aria-live", "polite");
+            if (was === "working") return report(b);
+            var next = was !== "needs" && handed++ % 2 === 0 ? "needs" : "done";
+            set(b, "working");
+            clearTimeout(timers[i]);
+            timers[i] = setTimeout(function () { timers[i] = 0; set(b, next); }, 3600 + i * 250);
+          });
+        });
+        [4, 2, 1].forEach(function (i) { report(bots[i]); });
+        count();
+
+        setInterval(function () {
+          if (paused() || !seen.on || Date.now() < quietUntil) return;
+          feed.setAttribute("aria-live", "off");
+          var step = script[n++ % script.length];
+          if (!timers[step[0]]) set(bots[step[0]], step[1]);
         }, 3000);
       })();
 
-      /* focus cam: the playhead sweeps a sample session */
+      /* focus cam: the real decision rules, run on a drawn person */
       (function () {
-        var bar = document.getElementById("cam-bar");
-        if (!bar) return;
-        var cam = document.getElementById("cam"), head = document.getElementById("cam-head");
-        var sig = document.getElementById("cam-sig"), out = document.getElementById("cam-state");
-        var read = {
-          desk: ["face ✓ hands ✓ phone ✗", "at desk"], look: ["face ✗ hands ✓ phone ✗", "looking away"],
-          phone: ["face ✓ hands ✓ phone ✓", "on phone"], away: ["face ✗ hands ✗ phone ✗", "away"]
+        var sim = document.getElementById("cam-sim");
+        if (!sim) return;
+        function $(id) { return document.getElementById(id); }
+        var cam = $("cam"), bar = $("cam-bar"), plug = $("cam-plug"), acts = $("cam-ctl").querySelectorAll("[data-a]");
+        var seen = watch(sim);
+        var FPS = 3, SPEED = 5, DT = 1 / FPS;
+        var WINDOW = 2 * FPS;      /* frames that vote on the state: the last 2 seconds */
+        var DOWN = 15, NO_FACE = 10, GRACE = { away: 20, phone: 10 };
+        var DARK = 20, STALE = 3;  /* brightness floor and heartbeat age, picked for this demo */
+        var SPAN = 240;            /* seconds the timeline holds before it starts to slide */
+
+        /* what one frame shows for each thing the person can do */
+        var sees = {
+          desk: { person: 1, face: 1, hands: 2, luma: 118 },
+          look: { person: 1, face: 1, turned: 1, hands: 2, luma: 118 },
+          hand: { person: 1, face: 1, hands: 2, phone: 1, touch: 1, luma: 121 },
+          pdesk: { person: 1, face: 1, hands: 2, phone: 1, luma: 119 },
+          lap: { person: 1, face: 1, down: 1, hands: 0, luma: 117 },
+          away: { hands: 0, luma: 112 },
+          dark: { hands: 0, luma: 3 }
         };
-        var segs = [].map.call(bar.children, function (i) { return [i.getAttribute("data-s"), parseFloat(i.style.width)]; });
-        var pos = 14, cur = "desk";
+        var names = { desk: ["●", "AT DESK"], look: ["◐", "LOOKING AWAY"], phone: ["▮", "ON PHONE"], away: ["○", "AWAY"], off: ["×", "OFFLINE"] };
+        var rules = {
+          desk: "the last 2 s of frames agree → AT DESK. One odd frame cannot flip it.",
+          still: "phone in view, but it touches no hand and no face → still AT DESK",
+          look: "face turned away → LOOKING AWAY. Logged, never a strike: reading a paper textbook looks the same.",
+          down: "head down → LOOKING AWAY for now. 15 s of it will count as ON PHONE.",
+          touch: "the phone touches a hand → ON PHONE",
+          lap: "looked down for 15 s → ON PHONE, even with no phone in view",
+          nobody: "nobody in view → AWAY",
+          noface: "somebody in view but no face for 10 s → AWAY",
+          dark: "dark picture → AWAY. A covered lens never reads as at the desk.",
+          off: "stale heartbeat → OFFLINE, never \u201Clocked in\u201D"
+        };
+        var act, off, state, why, frames, down, noFace, held, struck, strikes, focused, beat, segs, n;
+
+        /* one frame in, one [state, reason] out */
+        function classify(o) {
+          noFace = o.person && !o.face ? noFace + DT : 0;
+          down = o.down ? down + DT : 0;
+          if (o.luma < DARK) return ["away", "dark"];
+          if (!o.person) return ["away", "nobody"];
+          if (o.phone && o.touch) return ["phone", "touch"];
+          if (!o.face) return noFace >= NO_FACE ? ["away", "noface"] : ["look", "look"];
+          if (o.down) return down >= DOWN ? ["phone", "lap"] : ["look", "down"];
+          if (o.turned) return ["look", "look"];
+          return ["desk", o.phone ? "still" : "desk"];
+        }
+        function show(s, reason) {
+          if (s === state && reason === why) return;
+          if (s !== state) { held = 0; struck = false; }
+          state = s;
+          why = reason;
+          $("cam-rule").textContent = rules[reason];
+        }
+        function vote() {
+          var tally = {};
+          frames.forEach(function (f) { tally[f[1]] = (tally[f[1]] || 0) + 1; });
+          frames.forEach(function (f) { if (tally[f[1]] > WINDOW / 2) show(f[0], f[1]); });
+        }
+        function step() {
+          n++;
+          if (off) {
+            beat += DT;
+            frames = [];
+            down = noFace = 0;
+            if (beat >= STALE) show("off", "off");
+          } else {
+            beat = 0;
+            frames.push(classify(sees[act]));
+            if (frames.length > WINDOW) frames.shift();
+            vote();
+            held += DT;
+            if (state === "desk") focused += DT;
+            if (GRACE[state] && !struck && held >= GRACE[state]) {
+              struck = true;
+              strikes++;
+              $("cam-rule").textContent = GRACE[state] + " s " + names[state][1] + " → strike " + strikes;
+            }
+          }
+          var last = segs[segs.length - 1], total = 0;
+          if (last && last[0] === state) last[1] += DT; else segs.push([state, DT]);
+          segs.forEach(function (s) { total += s[1]; });
+          if (total > SPAN) {
+            segs[0][1] -= total - SPAN;
+            if (segs[0][1] <= 0) segs.shift();
+          }
+        }
+
+        function mark(v) { return v ? "✓" : "✗"; }
+        function count(text, have, need) {
+          $("cam-count").textContent = text;
+          $("cam-fill").style.width = Math.min(100, have / need * 100) + "%";
+        }
+        function draw() {
+          var o = sees[act], s, i, total = 0;
+          $("cam-sig").textContent = off ? "no frames · last heartbeat " + Math.floor(beat) + " s ago" :
+            "person " + mark(o.person) + "  face " + mark(o.face) + (o.turned ? " turned" : o.down ? " down" : "") +
+            "  hands " + o.hands + "  phone " + mark(o.phone) + "  luma " + (o.luma + n % 3);
+          s = names[state];
+          if ($("cam-state").lastChild.nodeValue !== s[1]) {
+            $("cam-state").firstElementChild.textContent = s[0];
+            $("cam-state").lastChild.nodeValue = s[1];
+          }
+          s = Math.floor(focused);
+          $("cam-focus").textContent = ("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + s % 60).slice(-2);
+          $("cam-strikes").textContent = strikes + (strikes ? " " + "✕✕✕✕✕".slice(0, strikes) : "");
+          if (GRACE[state]) {
+            i = names[state][1].toLowerCase() + " ";
+            count(struck ? i + Math.floor(held) + " s · strike counted" :
+              i + Math.floor(held) + " / " + GRACE[state] + " s → strike", held, GRACE[state]);
+          } else if (state !== "off" && down) count("looking down " + Math.min(DOWN, Math.floor(down)) + " / " + DOWN + " s → on phone", down, DOWN);
+          else if (state !== "off" && noFace) count("no face " + Math.min(NO_FACE, Math.floor(noFace)) + " / " + NO_FACE + " s → away", noFace, NO_FACE);
+          else count("no countdown running", 0, 1);
+
+          while (bar.children.length > segs.length) bar.removeChild(bar.lastChild);
+          while (bar.children.length < segs.length) bar.appendChild(document.createElement("i"));
+          for (i = 0; i < segs.length; i++) {
+            bar.children[i].className = "pat-" + segs[i][0];
+            bar.children[i].style.width = segs[i][1] / SPAN * 100 + "%";
+            total += segs[i][1];
+          }
+          $("cam-head").style.left = total / SPAN * 100 + "%";
+        }
+
+        function choose(a) {
+          act = a;
+          cam.setAttribute("data-a", a);
+          acts.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-a") === a ? "true" : "false"); });
+        }
+        function unplug(v) {
+          off = v;
+          beat = 0;
+          if (v) cam.setAttribute("data-off", ""); else cam.removeAttribute("data-off");
+          plug.setAttribute("aria-pressed", v ? "true" : "false");
+          plug.querySelector(".box").textContent = v ? "[x]" : "[ ]";
+        }
+        function reset() {
+          choose("desk");
+          unplug(false);
+          state = why = "";
+          frames = []; segs = [];
+          down = noFace = held = strikes = focused = n = 0;
+          struck = false;
+          show("desk", "desk");
+          draw();
+        }
+
+        acts.forEach(function (b) { b.addEventListener("click", function () { choose(b.getAttribute("data-a")); draw(); }); });
+        plug.addEventListener("click", function () { unplug(!off); draw(); });
+        $("cam-reset").addEventListener("click", reset);
+        $("cam-ctl").hidden = false;
+        reset();
+
+        var then = Date.now(), owed = 0;
         setInterval(function () {
-          if (paused()) return;
-          pos = (pos + 0.35) % 100;
-          head.style.left = pos + "%";
-          var acc = 0, s = "desk";
-          for (var i = 0; i < segs.length; i++) { acc += segs[i][1]; if (pos < acc) { s = segs[i][0]; break; } }
-          if (s === cur) return;
-          cur = s;
-          cam.setAttribute("data-s", s);
-          sig.textContent = read[s][0];
-          out.textContent = "state: " + read[s][1];
-        }, 100);
+          var now = Date.now(), real = Math.min(0.5, (now - then) / 1000);
+          then = now;
+          if (document.hidden || !seen.on) return;
+          for (owed += real * SPEED; owed >= DT; owed -= DT) step();
+          draw();
+        }, 80);
       })();
 
       /* kindle: picture frame or lock-in page */
@@ -2551,6 +3025,402 @@
           einkFlash(document.getElementById("kd-paper"));
         });
       })();
+    })();
+
+    /* ---------- dialogs: a click on the backdrop closes, a drag that merely ends there does not ---------- */
+    function backdropCloses(dlg) {
+      var down = null;
+      dlg.addEventListener("mousedown", function (e) { down = e.target; });
+      dlg.addEventListener("click", function (e) { if (e.target === dlg && down === dlg) dlg.close(); });
+    }
+
+    /* ---------- labs: the playable demos. Each lives in assets/labs/ and registers itself; one that is missing stays hidden ---------- */
+    window.SkyLabs = window.SkyLabs || { _labs: {}, register: function (n, d) { this._labs[n] = d; }, get: function (n) { return this._labs[n]; } };
+    var playShell = (function () {
+      var stages = {}, tries = {};
+      var shell = { projects: [], labs: [], play: play };
+
+      function lab(name) {
+        var d = window.SkyLabs.get(name);
+        return d && typeof d.mount === "function" ? d : null;
+      }
+      function call(d, method) {
+        try { if (typeof d[method] === "function") d[method](); }
+        catch (e) { console.warn("lab " + method + ":", e); }
+      }
+      function mount(d, el) {
+        var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        try { d.mount(el, { reducedMotion: !!still }); return true; }
+        catch (e) { console.warn("lab mount:", e); return false; }
+      }
+
+      /* flagship stages: inline, mounted when they come near, paused when out of sight */
+      function stage(panel) {
+        var box = panel.querySelector(".lab-stage"), btn = panel.querySelector(".lab-toggle");
+        var name = box.getAttribute("data-lab"), d = lab(name);
+        if (!d) return;
+        var open, seen = false, mounted = false, live = false, timer;
+        function sync() {
+          var want = open && seen;
+          if (!mounted || want === live) return;
+          live = want;
+          call(d, want ? "resume" : "pause");
+        }
+        function start() {
+          if (mounted || !open) return;
+          mounted = live = true;
+          if (!mount(d, box)) { panel.hidden = true; return; }
+          sync();
+        }
+        function set(v) {
+          open = v;
+          box.hidden = !v;
+          btn.textContent = v ? "[-] hide" : "[+] show";
+          btn.setAttribute("aria-expanded", v ? "true" : "false");
+          sync();
+        }
+        panel.hidden = false;
+        set(!(window.matchMedia && window.matchMedia("(max-width: 640px)").matches));
+        btn.addEventListener("click", function () { seen = !open; set(!open); start(); });
+        stages[name] = function () {
+          set(true);
+          start();
+          panel.scrollIntoView();
+          btn.focus({ preventScroll: true });
+        };
+        if (!("IntersectionObserver" in window)) { seen = true; return start(); }
+        new IntersectionObserver(function (en) {
+          clearInterval(timer);
+          if (mounted || !en[en.length - 1].isIntersecting) return;
+          /* wait for the scroll to rest: a page on its way elsewhere should not grow under itself */
+          var y = window.scrollY, tries = 0;
+          timer = setInterval(function () {
+            if (window.scrollY !== y && ++tries < 8) { y = window.scrollY; return; }
+            clearInterval(timer);
+            start();
+          }, 150);
+        }, { rootMargin: "300px 0px" }).observe(panel);
+        new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; sync(); }).observe(box);
+      }
+
+      /* the small labs share one dialog (or open under the card where <dialog> is missing) */
+      var dlg = document.getElementById("lab-dialog"), inner = dlg.querySelector(".dlg-in"), body = dlg.querySelector(".lab-stage");
+      var modal = typeof dlg.showModal === "function", inline = null, current = null, from = null;
+      function clean() {
+        if (current) call(current, "unmount");
+        current = null;
+        body.textContent = "";
+      }
+      function finish() {
+        clean();
+        if (inline) { dlg.appendChild(inner); inline.parentNode.removeChild(inline); inline = null; }
+        if (/^#try-/.test(location.hash)) history.replaceState(history.state, "", location.pathname + location.search);
+        if (!from) return;
+        var r = from.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) from.scrollIntoView({ block: "center", behavior: "instant" });
+        from.focus({ preventScroll: true });
+        from = null;
+      }
+      function close() { if (modal) dlg.close(); else if (inline) finish(); }
+      function openLab(name) {
+        var d = lab(name), btn = tries[name];
+        if (current === d) return;
+        if (inline) finish(); else clean();
+        current = d;
+        from = btn;
+        document.getElementById("lab-dlg-title").textContent = d.title || name;
+        document.getElementById("lab-dlg-blurb").textContent = d.blurb || "";
+        if (!modal) {
+          inline = document.createElement("div");
+          inline.className = "lab-inline";
+          inline.appendChild(inner);
+          var card = btn.closest(".proj");
+          card.parentNode.insertBefore(inline, card.nextSibling);
+        } else if (!dlg.open) dlg.showModal();
+        body.parentNode.scrollTop = 0;
+        if (!mount(d, body)) body.textContent = "This demo did not start. The rest of the page still works.";
+      }
+      if (modal) { dlg.addEventListener("close", finish); backdropCloses(dlg); }
+      inner.querySelector(".dlg-close").addEventListener("click", close);
+
+      /* go to a lab from anywhere else on the page: the hash, the terminal */
+      function bring(card) {
+        if (card.hidden) document.querySelector(".filter[data-filter='all']").click();
+        card.classList.add("visible");
+        card.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+      function play(name) {
+        if (stages.hasOwnProperty(name)) { stages[name](); return true; }
+        if (!tries.hasOwnProperty(name)) return false;
+        bring(tries[name].closest(".proj"));
+        openLab(name);
+        return true;
+      }
+      function fromHash() {
+        var m = /^#try-([\w-]+)$/.exec(location.hash);
+        if (m) play(m[1]); else if (current) close();
+      }
+
+      /* the lab files are deferred, so they have registered by now */
+      document.addEventListener("DOMContentLoaded", function () {
+        var playable = { "lifeos": "", "agent-office": "", "focus-cam": "", "kindle": "" }, n = 0;
+        document.querySelectorAll(".lab-panel").forEach(stage);
+        Object.keys(stages).forEach(function (name) { playable[name] = name; });
+        document.querySelectorAll(".try-btn").forEach(function (b) {
+          var name = b.getAttribute("data-lab"), card = b.closest(".proj");
+          if (!lab(name)) return;
+          tries[name] = b;
+          playable[card.id] = name;
+          card.setAttribute("data-cat", card.getAttribute("data-cat") + " play");
+          b.setAttribute("aria-label", b.textContent.replace(/^\W+/, "") + ": " + card.querySelector("h4").firstChild.nodeValue.trim());
+          b.hidden = false;
+          b.addEventListener("click", function () { openLab(name); });
+        });
+        document.querySelector(".filter[data-filter='play']").hidden = !Object.keys(tries).length;
+        shell.labs = Object.keys(stages).concat(Object.keys(tries));
+
+        document.querySelectorAll("#proj-index .idx-row").forEach(function (row) {
+          var group = row.querySelector(".idx-label").textContent;
+          row.querySelectorAll("a").forEach(function (a) {
+            if (a.hidden) return;
+            var id = a.getAttribute("href").slice(1), can = playable.hasOwnProperty(id);
+            shell.projects.push({ id: id, name: a.textContent, group: group, playable: can, lab: playable[id] || "" });
+            if (!can) return;
+            n++;
+            a.insertAdjacentHTML("afterbegin", '<span class="play-mark" aria-hidden="true">▶\uFE0E </span>');
+            a.insertAdjacentHTML("beforeend", '<span class="sr-only"> (playable)</span>');
+          });
+        });
+        document.getElementById("proj-counts").textContent += " · " + n + " you can play with";
+
+        fromHash();
+        window.addEventListener("hashchange", fromHash);
+      });
+      return shell;
+    })();
+
+    /* ---------- terminal: press ` ---------- */
+    (function () {
+      var dlg = document.getElementById("terminal");
+      if (!dlg || typeof dlg.showModal !== "function") return;
+      var out = document.getElementById("term-out"), input = document.getElementById("term-input");
+      var hist = [], at = 0, opener = null, next = null;
+      var SECTIONS = ["about", "experience", "projects", "beyond", "contact"], PROMPT = "skyler@uiuc:~$";
+      function one(sel) { return document.querySelector(sel); }
+      function text(el) { return el.textContent.replace(/\s+/g, " ").trim(); }
+
+      /* printing: strings and nodes only, never markup */
+      function say(cls) {
+        var p = document.createElement("p");
+        if (cls) p.className = cls;
+        [].slice.call(arguments, 1).forEach(function (x) { p.appendChild(typeof x === "string" ? document.createTextNode(x) : x); });
+        out.appendChild(p);
+      }
+      function el(tag, t) { var e = document.createElement(tag); e.textContent = t; return e; }
+      function row(a, b, mark) {
+        var name = el("b", a);
+        if (mark !== undefined) {
+          var m = el("span", mark ? "▶\uFE0E" : "");
+          m.className = "t-mark";
+          name.insertBefore(m, name.firstChild);
+        }
+        say("t-row", name, el("span", b));
+      }
+      function link(a, label) {
+        var l = el("a", label || text(a));
+        l.href = a.getAttribute("href");
+        if (a.target) { l.target = "_blank"; l.rel = "noopener"; }
+        return l;
+      }
+      function leave(then) { next = then || null; dlg.close(); }
+
+      function places() { return playShell.projects.map(function (p) { return p.id; }).concat(SECTIONS); }
+      function groups() {
+        var g = [];
+        playShell.projects.forEach(function (p) { if (g.indexOf(p.group) < 0) g.push(p.group); });
+        return g;
+      }
+      function listing(p) { row(p.id, p.name, p.playable); }
+      function pick(pool, want) {
+        if (pool.indexOf(want) >= 0) return want;
+        var hits = want ? pool.filter(function (x) { return x.indexOf(want) === 0; }) : [];
+        return hits.length === 1 ? hits[0] : null;
+      }
+      /* a real click on a real link, so the deep-link code (and its filter reset) does the work */
+      function jump(id) {
+        var a = el("a", "");
+        a.href = "#" + id;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+      function contact() {
+        document.querySelectorAll(".contact-ctas a").forEach(function (a) {
+          var href = a.getAttribute("href");
+          if (/^mailto:/.test(href)) say("", "email     ", link(a));
+          else if (/^http/.test(href)) say("", (text(a).toLowerCase() + "          ").slice(0, 10), link(a, href.replace(/^https?:\/\/(www\.)?|\/$/g, "")));
+        });
+      }
+      function open(arg) {
+        var id = pick(places(), arg.replace(/^#/, ""));
+        if (!arg) return say("", "open what? try 'ls projects', or: open " + SECTIONS.join("|"));
+        if (!id) return say("", "no such place: " + arg + ". try 'ls projects'");
+        leave(function () { jump(id); });
+      }
+
+      var commands = {
+        help: function () {
+          row("ls", "the three groups of builds");
+          row("ls projects", "every build; ▶\uFE0E marks the playable ones");
+          row("open <id>", "jump to a build or a section (cd works too)");
+          row("play <lab>", "start a demo; 'play' alone lists them");
+          row("whoami", "the one-line version");
+          row("cat about", "the short version (also: cat education.txt)");
+          row("stack", "tools, by area");
+          row("resume", "open the PDF in a new tab");
+          row("contact", "email, LinkedIn, GitHub");
+          row("clear, exit", "wipe the screen, close the terminal");
+          say("", "Tab completes, ↑ and ↓ recall, Esc closes.");
+        },
+        ls: function (arg) {
+          if (!arg) {
+            groups().forEach(function (g) {
+              row(g + "/", playShell.projects.filter(function (p) { return p.group === g; }).length + " builds");
+            });
+            return say("", "'ls projects' lists them all");
+          }
+          var a = arg.replace(/\/$/, ""), g = groups().filter(function (x) { return x.toLowerCase() === a; })[0];
+          if (a !== "projects" && !g) return say("", "ls: no such directory: " + arg + ". try 'ls projects'");
+          playShell.projects.forEach(function (p) { if (!g || p.group === g) listing(p); });
+        },
+        open: open,
+        cd: open,
+        play: function (arg) {
+          var own = playShell.projects.filter(function (p) { return p.playable; });
+          if (!arg) {
+            playShell.labs.forEach(function (n) { row(n, window.SkyLabs.get(n).title || n, true); });
+            own.forEach(function (p) { if (!p.lab) row(p.id, p.name, true); });
+            return;
+          }
+          var name = pick(playShell.labs, arg), id = name ? null : pick(own.map(function (p) { return p.id; }), arg);
+          if (id) name = own.filter(function (p) { return p.id === id; })[0].lab;
+          if (name) return leave(function () { playShell.play(name); });
+          if (id) return leave(function () { jump(id === "lifeos" ? "lifeos-demo" : id); });
+          say("", "no such lab: " + arg + ". 'play' lists them");
+        },
+        whoami: function () { say("", text(one(".kicker .out"))); },
+        cat: function (arg) {
+          if (/^about(\.txt|\.md)?$/.test(arg)) return say("", text(one(".about-text p")));
+          if (/^education(\.txt)?$/.test(arg)) {
+            var c = one(".edu-line").cloneNode(true), chips = [].map.call(c.querySelectorAll(".chip"), text);
+            c.removeChild(c.querySelector(".mono"));
+            c.removeChild(c.querySelector(".chips"));
+            return say("", text(c) + " " + chips.join(", "));
+          }
+          say("", arg ? "cat: " + arg + ": no such file. there is about and education.txt" : "cat what? about, or education.txt");
+        },
+        resume: function () {
+          var a = one(".resume-btn");
+          window.open(a.href, "_blank", "noopener");
+          say("", "opening ", link(a), " in a new tab");
+        },
+        contact: contact,
+        email: contact,
+        stack: function () {
+          document.querySelectorAll(".pillar").forEach(function (p) {
+            say("", el("b", text(p.querySelector("h3"))));
+            say("", "  " + text(p.querySelector(".tools")));
+          });
+        },
+        sudo: function (arg) {
+          if (arg !== "hire skyler") return say("", "skyler is not in the sudoers file. This incident will be reported.");
+          say("", "[sudo] permission granted.");
+          contact();
+        },
+        clear: function () { out.textContent = ""; },
+        exit: function () { leave(); }
+      };
+
+      function run(raw) {
+        var words = raw.trim().split(/\s+/), name = words[0].toLowerCase();
+        say("t-cmd", el("span", PROMPT), " " + raw.trim());
+        if (!name) return;
+        hist.push(raw.trim());
+        if (commands.hasOwnProperty(name)) commands[name](words.slice(1).join(" ").toLowerCase());
+        else say("", "command not found: " + words[0] + ". try 'help'");
+      }
+
+      /* true when Tab did something; otherwise Tab moves focus as usual */
+      function complete() {
+        var v = input.value.replace(/^\s+/, "").toLowerCase(), cut = v.lastIndexOf(" ") + 1;
+        var head = v.slice(0, cut).trim(), part = v.slice(cut), pool = [];
+        if (!v) return false;
+        if (!head) pool = Object.keys(commands);
+        else if (head === "open" || head === "cd") pool = places();
+        else if (head === "play") pool = playShell.labs.concat(playShell.projects.filter(function (p) { return p.playable && !p.lab; }).map(function (p) { return p.id; }));
+        else if (head === "ls") pool = ["projects"];
+        else if (head === "cat") pool = ["about", "education.txt"];
+        else if (head === "sudo") pool = ["hire"];
+        else if (head === "sudo hire") pool = ["skyler"];
+        var hits = pool.filter(function (x) { return x.indexOf(part) === 0; });
+        if (!hits.length) return false;
+        var common = hits.reduce(function (a, b) { while (b.indexOf(a) !== 0) a = a.slice(0, -1); return a; });
+        input.value = v.slice(0, cut) + common + (hits.length === 1 ? " " : "");
+        if (hits.length > 1 && common === part) { say("", hits.join("  ")); out.scrollTop = out.scrollHeight; }
+        return true;
+      }
+
+      function show(e) {
+        if (document.querySelector("dialog[open]")) return;
+        opener = e && e.currentTarget && e.currentTarget.focus ? e.currentTarget : null;
+        if (!out.firstChild) {
+          var labs = playShell.labs, demo = labs.indexOf("arcvision") >= 0 ? "arcvision" : labs[0] || "focus-cam";
+          say("", "Welcome. Type 'help', or try: ls projects · play " + demo + " · sudo hire skyler");
+        }
+        dlg.showModal();
+        input.focus();
+      }
+
+      document.querySelectorAll(".term-btn, .term-hint").forEach(function (b) {
+        b.hidden = false;
+        b.addEventListener("click", show);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "`" || e.ctrlKey || e.metaKey || e.altKey) return;
+        var t = e.target;
+        if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || document.querySelector("dialog[open]")) return;
+        e.preventDefault();
+        show();
+      });
+      document.getElementById("term-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = input.value;
+        input.value = "";
+        run(v);
+        at = hist.length;
+        out.scrollTop = out.scrollHeight;
+      });
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Tab" && !e.shiftKey) { if (complete()) e.preventDefault(); return; }
+        if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+        e.preventDefault();
+        at = Math.max(0, Math.min(hist.length, at + (e.key === "ArrowUp" ? -1 : 1)));
+        input.value = hist[at] || "";
+      });
+      out.addEventListener("click", function (e) {
+        if (!e.target.closest("a") && !String(window.getSelection())) input.focus();
+      });
+      document.getElementById("term-close").addEventListener("click", function () { leave(); });
+      backdropCloses(dlg);
+      dlg.addEventListener("close", function () {
+        var then = next, b = opener;
+        next = opener = null;
+        if (then) return then();
+        if (!b) return; /* opened with the key: the browser puts focus back */
+        /* the nav button is out of sight once the mobile menu has folded away */
+        if (getComputedStyle(b).visibility === "hidden") b = document.querySelector(".hamburger");
+        b.focus({ preventScroll: true });
+      });
     })();
 
     /* ---------- experience: long bullet lists fold on small screens only ---------- */
@@ -2606,7 +3476,7 @@
         btn.textContent = open ? "✕" : "☰";
       }
       btn.addEventListener("click", function () { set(!nav.classList.contains("open")); });
-      nav.querySelectorAll("a").forEach(function (a) {
+      nav.querySelectorAll("a, .term-btn").forEach(function (a) {
         a.addEventListener("click", function () { set(false); });
       });
       document.addEventListener("keydown", function (e) {
