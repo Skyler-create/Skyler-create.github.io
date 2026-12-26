@@ -349,7 +349,6 @@
     .more-bullets summary::-webkit-details-marker { display: none; }
     .more-bullets summary:hover { color: var(--text); }
     .more-bullets[open] .when-closed, .more-bullets:not([open]) .when-open { display: none; }
-    @media (min-width: 941px) { .more-bullets summary { display: none; } }
     .job-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 14px; }
 
     .job-date { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 5px; }
@@ -1239,15 +1238,13 @@
               networking background, inherited topology code from an engineer who had left the company, and was
               asked for a proof of concept. I delivered a complete tool that boots scaled-down virtual copies of
               AI cluster networks. At <b>JPC in Taiwan</b>, I proposed the company's first AI inspection system,
-              built it, and it stayed on the production line after I left. Now I'm doing it for myself with
-              <a href="https://arcvisionai.com" target="_blank" rel="noopener"><b>ArcVision AI</b></a>, my
-              computer-vision basketball shot tracker.
+              built it, and it stayed on the production line after I left.
             </p>
             <p class="pull" aria-hidden="true">proof over polish</p>
             <p>
               I care about <b>proof over polish</b>: LLDP tables, converged BGP sessions, TTL-verified pings,
-              oscilloscope traces. If I claim something works, I can show you the evidence. That extends to how I
-              work — I use AI tools aggressively in my workflow, and verify everything they produce, because I've
+              oscilloscope traces. If I claim something works, I can show you the evidence. I use AI tools
+                aggressively, and verify everything they produce, because I've
               watched them be confidently wrong.
             </p>
           </div>
@@ -1609,11 +1606,9 @@
             <h3>ArcVision AI — Every make. Every miss. Counted. <a class="anchor" href="#arcvision" aria-label="Link to ArcVision AI">#</a></h3>
             <p class="desc">
               A computer-vision basketball shot tracker that calls makes and misses from <b>single-camera
-                video</b>. I fine-tuned a 3-class YOLOv8n detector on video I shot and labeled myself, then built
-              the Python/OpenCV pipeline around it: a custom centroid tracker that keeps the ball's identity
-              through occlusion, and a make/miss classifier on its trajectory. When accuracy stalled at 73%, I
-              traced the ceiling to classifier logic and ground-truth errors rather than the detector, and
-              fixed both.
+                video</b>. I fine-tuned a 3-class YOLOv8n detector on video I shot and labeled myself, then
+                  wrote the Python/OpenCV tracker and make/miss classifier around it. When accuracy stalled at
+                  73%, the cause was classifier logic and ground-truth errors, not the detector. I fixed both.
             </p>
             <div class="proof">
               <span class="chip">0.982 mAP50 detector</span>
@@ -1671,16 +1666,15 @@
             <h3>lifeOS — one database, five things plugged into it <a class="anchor" href="#lifeos" aria-label="Link to lifeOS">#</a></h3>
             <p class="desc">
               A personal operating system I have run my days on since mid-2026. <b>Postgres is the single source of
-                truth</b> for tasks, goals, calendar and focus sessions; the logic lives in SQL functions, triggers,
-              pg_cron jobs and edge functions, not in any one client. Everything else is a surface on top, and each
-              one writes through a narrow, deliberate path.
+                truth</b> for tasks, goals, calendar and focus sessions, and the logic lives in the database,
+                  not in any one client. Everything else is a surface on top.
             </p>
             <ul class="eco-list">
-              <li><b>Phone PWA</b> — morning brief, day plan, evening reflection, two-way calendar sync</li>
-              <li><b>Kindle on my desk</b> — an e-ink display drawn by a Raspberry Pi</li>
-              <li><b>Stream Deck +</b> — keys, dials and a spoken conversation with Claude</li>
-              <li><b>Focus Cam</b> — a Pi camera that checks I am actually at the desk</li>
-              <li><b>Agent Office</b> — a 3D room where my AI agents report in</li>
+              <li><b>Phone PWA</b> — brief, plan, reflection, calendar sync</li>
+              <li><b>Kindle</b> — an e-ink desk display</li>
+              <li><b>Stream Deck +</b> — keys, dials and voice</li>
+              <li><b>Focus Cam</b> — checks I am actually at the desk</li>
+              <li><b>Agent Office</b> — a 3D room for my AI agents</li>
             </ul>
             <div class="proof">
               <span class="chip">~40 SQL functions</span>
@@ -1828,10 +1822,9 @@
               <div class="proj-top"><span class="proj-folder">~/lifeos/agent-office</span></div>
               <span class="status">status: <b>in daily use</b></span>
               <h4>Agent Office — a 3D room for my AI agents <a class="anchor" href="#agent-office" aria-label="Link to Agent Office">#</a></h4>
-              <p>Every AI agent I run is a robot at a desk in a live three.js office. Each agent reports one line of
-                status (working, needs you, done, error) into Postgres; the page reads it and moves the robots, so
-                one glance shows which of 16 agents is busy and which is waiting on me. Claude Code hooks report
-                every coding session automatically, and each session gets its own office.</p>
+              <p>Every AI agent I run is a robot at a desk in a live three.js office. Each reports one line of
+                status into Postgres, so a glance shows who is busy and who is waiting on me. Claude Code hooks
+                report coding sessions automatically.</p>
               <div class="win">→ 16 agents on the roster, no framework, its own test rigs</div>
               <div class="tools">TypeScript · three.js · Vite · Supabase · Claude Code hooks</div>
             </div>
@@ -1984,8 +1977,7 @@
               <span class="status">status: <b>in daily use</b></span>
               <h4>Focus Cam — a camera that keeps me honest <a class="anchor" href="#focus-cam" aria-label="Link to Focus Cam">#</a></h4>
               <p>A camera on a Raspberry Pi 5 watches my desk during a focus session and classifies what it sees:
-                at desk, away, on phone, looking away. It runs MediaPipe face, hand and object models on the Pi, and
-                strikes feed back into lifeOS. No frame ever leaves the Pi or touches its disk; only states and
+                at desk, away, on phone, looking away. Strikes feed back into lifeOS. No frame ever leaves the Pi or touches its disk; only states and
                 numbers do.</p>
               <div class="win">→ 3 fps on about 10% of the Pi's CPU, 133 tests</div>
               <div class="tools">Raspberry Pi 5 · IMX708 camera · MediaPipe · Python · edge functions</div>
@@ -2051,10 +2043,9 @@
               <div class="proj-top"><span class="proj-folder">~/lifeos/kindle</span></div>
               <span class="status">status: <b>in daily use</b></span>
               <h4>Kindle Desk Display <a class="anchor" href="#kindle" aria-label="Link to Kindle Desk Display">#</a></h4>
-              <p>A jailbroken Kindle Paperwhite as an e-ink desk display. A Python server on the Pi renders a
-                1072×1448 grayscale page; a shell script on the Kindle fetches and draws it, sleeping between fetches
-                on battery. It started as a tappable lifeOS dashboard (finish a task, log a goal, start a focus
-                session from the e-ink screen) and is now a picture frame that flips to a lock-in page while I work.</p>
+              <p>A jailbroken Kindle Paperwhite as an e-ink desk display. A Pi renders each page and a shell
+                script on the Kindle fetches and draws it. It started as a tappable lifeOS dashboard and is now
+                a picture frame that flips to a lock-in page while I work.</p>
               <div class="win">→ every tap writes through one guarded edge function</div>
               <div class="tools">jailbroken Kindle · shell · Python · Pillow · Raspberry Pi</div>
             </div>
@@ -2097,9 +2088,9 @@
               <div class="proj-top"><span class="proj-folder">~/lifeos/stream-deck</span></div>
               <span class="status">status: <b>in daily use</b></span>
               <h4>Stream Deck + Voice Assistant <a class="anchor" href="#stream-deck" aria-label="Link to Stream Deck + Voice Assistant">#</a></h4>
-              <p>A Stream Deck + plugin: keys and dials for tasks, focus sessions, sound and window layouts across
-                three monitors. One key starts a spoken conversation with Claude that can read and update lifeOS,
-                with speech-to-text, turn detection and the voice all running locally, so no audio leaves the PC.</p>
+              <p>Keys and dials for tasks, focus sessions, sound and window layouts. One key starts a spoken
+                conversation with Claude that can read and update lifeOS, with speech and voice running locally
+                so no audio leaves the PC.</p>
               <div class="win">→ about 330 presses logged in its first week</div>
               <div class="tools">JavaScript · Elgato SDK · Python · faster-whisper · Silero · Kokoro</div>
             </div>
@@ -2158,8 +2149,8 @@
             </div>
             <span class="status">status: <b>coursework, complete</b></span>
             <h4>RISC-V Operating System <a class="anchor" href="#riscv-os" aria-label="Link to RISC-V Operating System">#</a></h4>
-            <p>Completed a full operating system for RISC-V in C for ECE 391, including the VirtIO block device
-              drivers, the virtual-memory subsystem, and fixes for filesystem concurrency bugs.</p>
+            <p>A full operating system for RISC-V in C: VirtIO block drivers, virtual memory, and fixes for
+              filesystem concurrency bugs.</p>
             <div class="win">→ kernel code that boots, pages, and reads disk</div>
             <div class="tools">C · RISC-V · VirtIO · virtual memory · GDB</div>
           </div>
@@ -2170,8 +2161,8 @@
             </div>
             <span class="status">status: <b>shipped to production</b></span>
             <h4>Solder-Defect Inspection <a class="anchor" href="#solder-inspect" aria-label="Link to Solder-Defect Inspection">#</a></h4>
-            <p>JPC's first AI optical-inspection system: a YOLO detector trained on self-labeled images that flags
-              insufficient-solder joints on cable assemblies before UV cure, while rework is still possible.</p>
+            <p>JPC's first AI optical-inspection system: a YOLO detector that flags insufficient-solder joints
+              before UV cure, while rework is still possible.</p>
             <div class="win">→ 99% mAP@0.5, adopted on the production line</div>
             <div class="tools">PyTorch · YOLO · Roboflow · OpenCV</div>
           </div>
@@ -2213,9 +2204,8 @@
             </div>
             <span class="status">status: <b>coursework, complete</b></span>
             <h4>FPGA Image Filter Pipeline <a class="anchor" href="#fpga-filter" aria-label="Link to FPGA Image Filter Pipeline">#</a></h4>
-            <p>ECE 385 final project, built with a partner: the FPGA reads a 320x240, 24-bit image off a micro-SD
-              card and draws it pixel by pixel to a VGA display. I wrote the filters (tint, contrast,
-              grayscale) and the pixel math behind them.</p>
+            <p>ECE 385 final project, with a partner: an FPGA reads an image off a micro-SD card and draws it
+              pixel by pixel. I wrote the filters.</p>
             <div class="win">→ filters toggle and stack live from the board switches</div>
             <div class="tools">SystemVerilog · Vivado · SPI · VGA</div>
             <button class="try-btn lab-btn" type="button" data-lab="fpga" aria-haspopup="dialog" hidden>▶&#xFE0E; flip the switches</button>
@@ -2227,9 +2217,8 @@
             </div>
             <span class="status">status: <b>front end validated</b></span>
             <h4>Wireless Guitar System <a class="anchor" href="#wireless-guitar" aria-label="Link to Wireless Guitar System">#</a></h4>
-            <p>The analog front end and digitization chain for a wireless guitar link: NE5534 low-noise preamp and
-              an MCP3008 ADC over SPI into an ATmega328. Prototyped on breadboard, validated on an
-              oscilloscope, then laid out as a schematic and PCB in KiCad.</p>
+            <p>The analog front end and digitization chain for a wireless guitar link: breadboard, oscilloscope,
+              then a PCB in KiCad.</p>
             <div class="win">→ front end validated on the bench</div>
             <div class="tools">NE5534 · MCP3008 · SPI · ATmega328 · KiCad</div>
           </div>
@@ -2253,10 +2242,8 @@
             </div>
             <span class="status">status: <b>working on hardware</b></span>
             <h4>Smart-Glasses Protocol, Reverse-Engineered <a class="anchor" href="#smart-glasses" aria-label="Link to Smart-Glasses Protocol, Reverse-Engineered">#</a></h4>
-            <p>I wanted to drive a pair of camera glasses from Python without the vendor app, so I recovered their
-              Bluetooth LE protocol: the frame format, the CRC-16/MODBUS check, the command set, and the chunked
-              image transfer. Then I wrote a library and CLI on top, with a written record of what is confirmed
-              on the device and what is only inferred.</p>
+            <p>I recovered the Bluetooth LE protocol of a pair of camera glasses so Python can drive them
+              without the vendor app.</p>
             <div class="win">→ photo, video, audio and image pull over BLE; 24 protocol tests</div>
             <div class="tools">Python · bleak · BLE GATT · protocol analysis</div>
             <button class="try-btn lab-btn" type="button" data-lab="glasses" aria-haspopup="dialog" hidden>▶&#xFE0E; build a frame</button>
@@ -2268,10 +2255,8 @@
             </div>
             <span class="status">status: <b>experiment running</b></span>
             <h4>quorum — Do LLMs Agree on Anything Useful? <a class="anchor" href="#quorum" aria-label="Link to quorum">#</a></h4>
-            <p>A measurement project. Once per trading day, different LLMs see identical market data and vote
-              independently; a paper order fires only when they all agree with enough confidence, behind
-              hard-coded risk rails the models cannot override. Every vote is logged and later scored against what
-              the price actually did. The likeliest result is no edge, and the log will show it either way.</p>
+            <p>Different LLMs vote daily on identical market data, and a paper order fires only if they all
+              agree. The likeliest result is no edge, and the log will show it either way.</p>
             <div class="win">→ paper trading only, every prompt and vote in SQLite</div>
             <div class="tools">Python · SQLite · Alpaca paper API · Claude · Gemini</div>
             <button class="try-btn lab-btn" type="button" data-lab="quorum" aria-haspopup="dialog" hidden>▶&#xFE0E; run a vote</button>
@@ -2283,9 +2268,8 @@
             </div>
             <span class="status">status: <b>working v1</b></span>
             <h4>Cipher — a Daily Puzzle for Two <a class="anchor" href="#cipher" aria-label="Link to Cipher">#</a></h4>
-            <p>Each day a coded message appears, and the key is split in half between two players, so neither can
-              solve it alone. Realtime shared input, forgiving answer matching, and an archive of everything
-              solved together. Tested end to end by two automated browser players, which caught two sync bugs.</p>
+            <p>A daily coded message whose key is split between two players, so neither can solve it alone. Two
+              automated browser players test it end to end.</p>
             <div class="win">→ installable PWA with realtime two-player sync</div>
             <div class="tools">Next.js · React · Supabase Realtime · Tailwind · Playwright</div>
             <button class="try-btn lab-btn" type="button" data-lab="cipher" aria-haspopup="dialog" hidden>▶&#xFE0E; play a round</button>
@@ -2297,9 +2281,8 @@
             </div>
             <span class="status">status: <b>working sketch</b></span>
             <h4>Pocket Claude Oracle <a class="anchor" href="#pocket-oracle" aria-label="Link to Pocket Claude Oracle">#</a></h4>
-            <p>A pocket-sized Claude terminal on an M5Stack Cardputer (ESP32-S3, 512 KB of RAM, no PSRAM): type a
-              question on the tiny keyboard and the answer scrolls up the screen over Wi-Fi. A LoRa and GPS cap is
-              waiting on top for off-grid messaging next.</p>
+            <p>A pocket-sized Claude terminal on an M5Stack Cardputer: type a question on the tiny keyboard and
+              the answer scrolls up the screen.</p>
             <div class="win">→ an LLM client that fits in 512 KB of RAM</div>
             <div class="tools">ESP32-S3 · Arduino · M5Unified · ArduinoJson · LoRa SX1262</div>
           </div>
@@ -2316,9 +2299,8 @@
             </div>
             <span class="status">status: <b>experiment</b></span>
             <h4>Guitar-Tone Dataset Rig <a class="anchor" href="#tone-rig" aria-label="Link to Guitar-Tone Dataset Rig">#</a></h4>
-            <p>Can a model learn what a multi-effects pedal's knobs sound like? Scripts write patch files for a
-              Zoom G1X Four, play the same dry riffs through each patch and record the result through an audio
-              interface, building a labeled tone dataset; notebooks train a tone classifier on it.</p>
+            <p>Can a model learn what a multi-effects pedal's knobs sound like? Scripts write patches, play the
+              same dry riffs through each and record a labeled dataset.</p>
             <div class="win">→ a pedal, an audio interface and a script doing the knob-twiddling</div>
             <div class="tools">Python · sounddevice · scikit-learn · Jupyter · Zoom G1X Four</div>
           </div>
@@ -2329,8 +2311,8 @@
             </div>
             <span class="status">status: <b>weekend build</b></span>
             <h4>Browser-Driven Pi Rover <a class="anchor" href="#pi-rover" aria-label="Link to Browser-Driven Pi Rover">#</a></h4>
-            <p>A Raspberry Pi rover you drive from a web page: motor control with safety stops and speed control,
-              an always-on camera stream, and two-way audio over WebRTC so you can talk through it.</p>
+            <p>A Raspberry Pi rover you drive from a web page, with an always-on camera stream and two-way audio
+              so you can talk through it.</p>
             <div class="win">→ drive it, see through it, talk through it</div>
             <div class="tools">Raspberry Pi · Python · Flask · WebRTC · GPIO</div>
             <button class="try-btn lab-btn" type="button" data-lab="rover" aria-haspopup="dialog" hidden>▶&#xFE0E; drive it</button>
@@ -2366,9 +2348,8 @@
           <div class="beyond-card reveal">
             <svg class="glyph" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="10.5"/><path d="M22 11.5v21M11.5 22h21M14.7 14.5q5 7.5 0 15M29.3 14.5q-5 7.5 0 15"/><path class="hot" d="m7 14-5 8 5 8M37 14l5 8-5 8"/></svg>
             <h4>I teach — code, and jump shots</h4>
-            <p>I cofounded a coding club in Taipei and taught a year-long Python curriculum to about 30 students, ran
-              Scratch camps at underprivileged elementary schools, and published a basketball course that 1,500+
-              strangers on the internet took and rated 4.4★. If I can explain a closeout to a 12-year-old, I can
+            <p>I cofounded a coding club in Taipei, taught Python to about 30 students for a year, and published
+              a basketball course that 1,500+ strangers took and rated 4.4★. If I can explain a closeout to a 12-year-old, I can
               explain a design review to anyone.</p>
             <span class="stat"><a href="https://www.udemy.com/user/skyler-lang/" target="_blank"
                 rel="noopener">1,500+ students on Udemy · 4.4★</a></span>
@@ -3423,17 +3404,17 @@
       });
     })();
 
-    /* ---------- experience: long bullet lists fold on small screens only ---------- */
+    /* ---------- experience: bullets past the second fold away; they open for print and without JS ---------- */
     (function () {
-      var lists = document.querySelectorAll(".more-bullets");
-      if (!lists.length || !window.matchMedia) return;
-      var mq = window.matchMedia("screen and (max-width: 940px)");
-      function set(open) { lists.forEach(function (d) { d.open = open; }); }
-      function sync() { set(!mq.matches); }
-      sync();
-      if (mq.addEventListener) mq.addEventListener("change", sync);
-      window.addEventListener("beforeprint", function () { set(true); });
-      window.addEventListener("afterprint", sync);
+      var lists = document.querySelectorAll(".more-bullets"), was = [];
+      if (!lists.length) return;
+      lists.forEach(function (d) { d.open = false; });
+      window.addEventListener("beforeprint", function () {
+        was = []; lists.forEach(function (d) { was.push(d.open); d.open = true; });
+      });
+      window.addEventListener("afterprint", function () {
+        lists.forEach(function (d, i) { if (i < was.length) d.open = was[i]; });
+      });
     })();
 
     /* ---------- copy email (the button only shows where the Clipboard API exists) ---------- */
